@@ -278,9 +278,9 @@ function initBarista() {
 
     function menuResultCard(item) {
         const featured = ['signature', 'bestseller'];
-        // Signature and bestseller lead, so the two-tag limit never drops them.
+        // Signature and bestseller lead. Every tag shows: dropping one could hide "halal".
         const tags = (item.tags || []).filter((tag) => config.terms.tag?.[tag])
-            .sort((a, b) => featured.includes(b) - featured.includes(a)).slice(0, 2)
+            .sort((a, b) => featured.includes(b) - featured.includes(a))
             .map((tag) => pill(term('tag', tag), featured.includes(tag) ? 'accent' : '')).join('');
         const el = tile(`
             ${photo(item.image_url, item.name)}
