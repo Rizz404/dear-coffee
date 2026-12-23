@@ -607,3 +607,13 @@
         transition: none;
     }
 }
+/* Six sitting times read two to a line, so a seating result stays short. */
+.chat-pills[data-slots] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: stretch;
+}
+
+.chat-pills[data-slots] .chat-slot {
+    padding-inline: 6px;
+}

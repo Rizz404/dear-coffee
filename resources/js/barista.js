@@ -277,8 +277,11 @@ function initBarista() {
     }
 
     function menuResultCard(item) {
-        const tags = (item.tags || []).filter((tag) => config.terms.tag?.[tag]).slice(0, 2)
-            .map((tag) => pill(term('tag', tag), ['signature', 'bestseller'].includes(tag) ? 'accent' : '')).join('');
+        const featured = ['signature', 'bestseller'];
+        // Signature and bestseller lead, so the two-tag limit never drops them.
+        const tags = (item.tags || []).filter((tag) => config.terms.tag?.[tag])
+            .sort((a, b) => featured.includes(b) - featured.includes(a)).slice(0, 2)
+            .map((tag) => pill(term('tag', tag), featured.includes(tag) ? 'accent' : '')).join('');
         const el = tile(`
             ${photo(item.image_url, item.name)}
             <div class="chat-tile-body">
