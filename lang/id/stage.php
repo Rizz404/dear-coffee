@@ -28,10 +28,6 @@ return [
         'tour_staff' => 'Mari, saya antar Anda bertemu tim kami.',
         'tour_reservation' => 'Mari, saya bantu reservasi meja Anda.',
         'tour_home' => 'Mari saya antar kembali ke meja kasir.',
-        'listen' => 'Dengarkan',
-        'stop' => 'Berhenti',
-        'skip' => 'Lewati',
-        'speaks' => 'sedang berbicara',
     ],
     'terms' => [
         'category' => [
@@ -168,8 +164,6 @@ return [
         'counter' => 'meja kasir',
         'intro' => 'Kopi segar, tempat duduk hangat, suasana akrab. Biarkan saya mengurus detailnya.',
         'explore' => 'Jelajahi kafe',
-        'available' => 'Siap membantu sepanjang hari',
-        'assistant' => 'Barista AI Anda',
         'back' => 'Kembali ke kasir',
         'opens' => 'Buka',
         'closes' => 'Tutup',

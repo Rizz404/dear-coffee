@@ -10,7 +10,7 @@
  * resources/css/theme.css.
  *
  * The guest-facing stage (resources/css/presentation.css and the cafe-stage
- * views) is an illustrated scene with its own art direction and is not
+ * views) keeps its own colours in resources/css/stage/tokens.css and is not
  * scanned. This is a source lint, not proof that the UI is accessible.
  *
  * Usage: node scripts/check-ui-conventions.mjs [--root <dir>]

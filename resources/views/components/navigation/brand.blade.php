@@ -4,6 +4,6 @@
 ])
 
 <div {{ $attributes }}>
-    <p class="font-display text-base font-semibold text-primary">{{ $name }}</p>
+    <p class="font-display text-lg leading-tight font-black">{{ $name }}</p>
     <p class="text-xs text-muted">{{ $caption }}</p>
 </div>

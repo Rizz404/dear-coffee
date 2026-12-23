@@ -13,13 +13,7 @@ export default defineConfig({
                     weights: [700, 900],
                 }),
                 bunny('Red Hat Text', {
-                    weights: [400, 600],
-                }),
-                bunny('DM Sans', {
-                    weights: [400, 500, 600],
-                }),
-                bunny('Fraunces', {
-                    weights: [400, 600],
+                    weights: [400, 500, 600, 700],
                 }),
             ],
         }),

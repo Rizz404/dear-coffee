@@ -24,7 +24,7 @@
 
     <div x-show="isOpen" x-cloak x-on:keydown.escape.window="close()" class="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div class="fixed inset-0 bg-overlay" x-on:click="close()" aria-hidden="true"></div>
-        <div role="alertdialog" aria-modal="true" class="relative w-full max-w-sm rounded-card bg-surface p-5 text-left shadow-xl">
+        <div role="alertdialog" aria-modal="true" class="relative w-full max-w-sm border-[3px] border-grout bg-surface p-5 text-left">
             <p class="text-sm text-text">{{ $message }}</p>
             <div class="mt-5 flex justify-end gap-2">
                 <x-ui.button variant="secondary" size="sm" x-on:click="close()">{{ $cancelLabel }}</x-ui.button>

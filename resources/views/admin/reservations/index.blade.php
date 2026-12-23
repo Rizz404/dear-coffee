@@ -1,8 +1,8 @@
 <x-layouts.admin title="Reservations">
-    <div class="mb-4 flex gap-2 text-sm">
+    <div class="mb-4 flex flex-wrap gap-2 text-sm font-semibold">
         @foreach (['' => 'All', 'pending' => 'Pending', 'confirmed' => 'Confirmed', 'cancelled' => 'Cancelled'] as $value => $label)
             <a href="{{ route('admin.reservations.index', $value ? ['status' => $value] : []) }}"
-                class="rounded-full px-3 py-1 {{ $status === $value || (! $status && $value === '') ? 'bg-primary text-on-primary' : 'border border-border-strong bg-surface text-muted' }}">
+                class="inline-flex min-h-9 items-center rounded-full px-4 {{ $status === $value || (! $status && $value === '') ? 'bg-primary text-on-primary' : 'border-[1.5px] border-border-strong bg-surface text-text hover:bg-surface-muted' }}">
                 {{ $label }}
             </a>
         @endforeach

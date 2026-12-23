@@ -458,7 +458,6 @@ function initBarista() {
         if (newChatButton) newChatButton.disabled = busy || !ready;
         if (micButton) micButton.disabled = disabled;
         root.setAttribute('aria-busy', String(busy));
-        document.body.classList.toggle('is-thinking', busy);
         if (thinkingIndicator) {
             thinkingIndicator.hidden = !(busy && ready); // loading the history is not "thinking"
         }

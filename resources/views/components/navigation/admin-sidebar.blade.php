@@ -3,7 +3,7 @@
     'items',
 ])
 
-<nav class="space-y-1 text-sm" aria-label="Admin">
+<nav class="grid gap-[3px] border-b-[3px] border-grout bg-grout text-sm" aria-label="Admin">
     @foreach ($items as $item)
         @php
             $section = str_ends_with($item['route'], '.index') ? substr($item['route'], 0, -5) : $item['route'];
@@ -12,7 +12,7 @@
         <a
             href="{{ route($item['route']) }}"
             @if ($current) aria-current="page" @endif
-            class="block rounded-control px-3 py-2 {{ $current ? 'bg-primary text-on-primary' : 'text-muted hover:bg-surface-hover' }}"
+            class="block px-4 py-3.5 font-display font-bold {{ $current ? 'bg-accent text-on-accent' : 'bg-surface text-text hover:bg-surface-hover' }}"
         >{{ $item['label'] }}</a>
     @endforeach
 </nav>

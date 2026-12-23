@@ -28,10 +28,6 @@ return [
         'tour_staff' => 'Let me bring you to our team.',
         'tour_reservation' => 'Let me help you reserve a table.',
         'tour_home' => 'Let me walk you back to the counter.',
-        'listen' => 'Listen',
-        'stop' => 'Stop',
-        'skip' => 'Skip',
-        'speaks' => 'is speaking',
     ],
     'terms' => [
         'category' => [
@@ -168,8 +164,6 @@ return [
         'counter' => 'the counter',
         'intro' => 'Fresh coffee, warm seats, good company. Let me take care of the details.',
         'explore' => 'Explore the cafe',
-        'available' => 'Here to help, all day',
-        'assistant' => 'Your AI barista',
         'back' => 'Back to the counter',
         'opens' => 'Opens',
         'closes' => 'Closes',

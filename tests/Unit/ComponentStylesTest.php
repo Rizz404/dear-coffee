@@ -17,7 +17,7 @@ class ComponentStylesTest extends TestCase
 
     public function test_an_unknown_variant_falls_back_to_the_primary_button(): void
     {
-        $this->assertStringContainsString('bg-primary', ComponentStyles::button('nonsense', 'nonsense'));
+        $this->assertStringContainsString('bg-accent', ComponentStyles::button('nonsense', 'nonsense'));
     }
 
     public function test_alerts_and_badges_fall_back_to_a_known_tone(): void

@@ -9,20 +9,20 @@ namespace App\Support\Ui;
  */
 final class ComponentStyles
 {
-    private const BUTTON_BASE = 'inline-flex items-center justify-center gap-2 rounded-control font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60';
+    private const BUTTON_BASE = 'inline-flex items-center justify-center gap-2 rounded-control font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60';
 
     /** @var array<string, string> */
     private const BUTTON_VARIANTS = [
-        'primary' => 'bg-primary text-on-primary hover:bg-primary-hover',
-        'secondary' => 'border border-border-strong bg-surface text-muted hover:bg-surface-muted',
+        'primary' => 'bg-accent text-on-accent hover:bg-accent-hover',
+        'secondary' => 'border-[1.5px] border-border-strong bg-surface text-text hover:bg-surface-muted',
         'danger' => 'bg-danger text-on-primary hover:bg-danger-hover',
         'ghost' => 'text-muted hover:bg-surface-hover',
     ];
 
     /** @var array<string, string> */
     private const BUTTON_SIZES = [
-        'sm' => 'px-3 py-1.5 text-sm',
-        'md' => 'px-4 py-2 text-sm',
+        'sm' => 'px-3 py-1.5 text-sm min-h-9',
+        'md' => 'px-4 py-2 text-sm min-h-11',
     ];
 
     /** @var array<string, string> */

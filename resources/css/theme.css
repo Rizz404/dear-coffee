@@ -4,46 +4,62 @@
  * introduce colors in those views, in resources/js/ui, or in other
  * stylesheets (npm run lint:ui checks it).
  *
- * The guest-facing stage (presentation.css and the cafe-stage views) is an
- * illustrated scene with its own art direction and is exempt.
+ * The guest-facing stage (presentation.css and the cafe-stage views) keeps
+ * its own colours in resources/css/stage/tokens.css and is exempt.
  */
 
 @theme {
-    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Red Hat Text', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-display: 'Red Hat Display', ui-sans-serif, system-ui, sans-serif;
 
-    /* Brand: dark roast on warm milk. */
-    --color-primary: #451a03;
-    --color-primary-hover: #78350f;
-    --color-canvas: #fffbeb99;
-    --color-surface: #ffffff;
-    --color-surface-muted: #fafaf9;
-    --color-surface-hover: #fffbeb80;
-    --color-text: #1c1917;
-    --color-muted: #78716c;
-    --color-subtle: #a8a29e;
-    --color-border: #e7e5e4;
-    --color-border-strong: #d6d3d1;
+    /* Brand: cement-tile green and turmeric on glaze white, grout between. */
+    --color-primary: #0e5a47;
+    --color-primary-hover: #093f32;
+    --color-accent: #e8a91d;
+    --color-accent-hover: #cf9310;
+    --color-canvas: #dfe6e2;
+    --color-grout: #c3cdc7;
+    --color-surface: #f4f6f2;
+    --color-surface-muted: #e3ebe6;
+    --color-surface-hover: #d8e8e0;
+    --color-text: #14241f;
+    --color-muted: #40524b;
+    --color-subtle: #56665f;
+    --color-border: #cdd8d2;
+    --color-border-strong: #8ea198;
 
-    --color-success: #047857;
-    --color-success-soft: #ecfdf5;
-    --color-success-border: #a7f3d0;
-    --color-warning: #92400e;
-    --color-warning-soft: #fef3c7;
-    --color-warning-border: #fcd34d;
-    --color-danger: #b91c1c;
-    --color-danger-hover: #991b1b;
-    --color-danger-soft: #fef2f2;
-    --color-danger-border: #fecaca;
+    --color-success: #0e5a47;
+    --color-success-soft: #d8e8e0;
+    --color-success-border: #a9c9bb;
+    --color-warning: #6b4a05;
+    --color-warning-soft: #fbf0d3;
+    --color-warning-border: #eccb78;
+    --color-danger: #a3302a;
+    --color-danger-hover: #85241f;
+    --color-danger-soft: #fbeae8;
+    --color-danger-border: #e5b3ae;
+    --color-info: #2440a8;
+    --color-info-soft: #e1e5f6;
 
-    --color-overlay: rgb(28 25 23 / 0.5);
+    --color-overlay: rgb(20 36 31 / 0.55);
 
-    --radius-control: 0.5rem;
-    --radius-card: 0.75rem;
+    --radius-control: 0.5625rem;
+    --radius-card: 0px;
 }
 
 @theme inline {
     --color-on-primary: var(--color-surface);
-    --color-focus: var(--color-primary-hover);
+    --color-on-accent: var(--color-text);
+    --color-focus: var(--color-info);
+}
+
+/* The name of the motif, so admin views can lay a tile without knowing its path. */
+@utility tile-motif {
+    background: url('../images/tiles/bean.svg') center / 3.5rem 3.5rem;
+}
+
+/* Large tiles for a whole floor behind a single card. */
+@utility tile-floor {
+    background: url('../images/tiles/bean.svg') center / 11rem 11rem;
 }

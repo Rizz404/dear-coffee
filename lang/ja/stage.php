@@ -28,10 +28,6 @@ return [
         'tour_staff' => 'スタッフのもとへご案内します。',
         'tour_reservation' => 'テーブルのご予約をお手伝いします。',
         'tour_home' => 'カウンターへご案内します。',
-        'listen' => '音声で聞く',
-        'stop' => '停止',
-        'skip' => 'スキップ',
-        'speaks' => '話しています',
     ],
     'terms' => [
         'category' => [
@@ -168,8 +164,6 @@ return [
         'counter' => 'ようこそ',
         'intro' => '淹れたてのコーヒー、居心地のいい席。細かなことは私にお任せください。',
         'explore' => 'お店のご案内',
-        'available' => '一日中お手伝いします',
-        'assistant' => 'AIバリスタ',
         'back' => 'カウンターに戻る',
         'opens' => '開店',
         'closes' => '閉店',

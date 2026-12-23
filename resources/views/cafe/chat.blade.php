@@ -1,6 +1,5 @@
         <div id="barista-app"
             class="stage-chat"
-            data-inline="true"
             data-label-connection-error="{{ $stageCopy['connection_error'] }}"
             data-cafe-slug="{{ $cafe->slug }}"
             data-locale="{{ $locale }}"
