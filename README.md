@@ -1,13 +1,16 @@
 # Dear Coffee
 
-Situs kafe interaktif dengan **AI Barista**. Tamu menjelajahi kafe seperti berdiri di depan meja kasir (menu, tempat duduk, fasilitas, informasi, reservasi meja) sambil mengobrol dengan barista AI. Barista menjawab dari data kafe yang terkontrol, mencari menu sesuai selera atau kebutuhan diet, mengecek ketersediaan meja, membuat permintaan reservasi, dan menyerahkan percakapan ke tim bila perlu. Staf mengelola semuanya lewat panel admin.
+Situs demo sebuah kafe fiktif dengan **AI Barista** sebagai pusatnya. Tamu mengobrol dengan barista AI, sementara menu, tempat duduk, fasilitas, informasi, dan reservasi meja mengelilingi percakapan itu. Barista menjawab dari data kafe yang terkontrol, mencari menu sesuai selera atau kebutuhan diet, mengecek ketersediaan meja, membuat permintaan reservasi, dan menyerahkan percakapan ke tim bila perlu. Staf mengelola semuanya lewat panel admin.
 
 Satu aplikasi bisa melayani beberapa kafe. Setiap kafe punya halaman sendiri di `/{cafeSlug}`.
+
+Dear Coffee diturunkan dari Cafe AI. Database, logika bisnis, dan nama route dipertahankan; identitas dan seluruh tampilan dibuat baru.
 
 ## Fitur
 
 ### Sisi tamu
-- **Halaman bertema "stage"**: meja kasir, menu, tempat duduk, fasilitas, info kafe, tim, dan reservasi. Latarnya ilustrasi SVG dengan karakter barista, lengkap dengan narrator dan efek suara (tombol bisa dimatikan).
+- **Lantai tegel**: meja kasir, menu, tempat duduk, fasilitas, info kafe, tim, dan reservasi disusun seperti lantai tegel semen. Obrolan menempati ubin polos terbesar; di ponsel ia mengisi beranda dan bisa dibuka dari ubin kuning di halaman lain.
+- **Efek suara** kecil setelah aksi tamu (bisa dimatikan).
 - **Tiga bahasa**: Indonesia (`id`), Inggris (`en`), dan Jepang (`ja`), dipilih lewat parameter `?lang=`.
 - **Menu**: daftar per kategori (kopi, non-kopi, teh, makanan, camilan, dessert) dengan harga, tag diet, alergen, dan penanda "habis".
 - **Tempat duduk**: area indoor, outdoor, bar, dan ruang privat, lengkap dengan kapasitas, fasilitas, dan biaya reservasi.
@@ -15,6 +18,7 @@ Satu aplikasi bisa melayani beberapa kafe. Setiap kafe punya halaman sendiri di 
   - Tahu di halaman mana tamu berada (menu atau area duduk yang sedang dilihat, form reservasi yang sedang diisi), jadi bisa menjawab "menu ini".
   - Menjawab dalam bahasa yang ditulis tamu.
   - Menampilkan kartu menu, area duduk, dan ketersediaan langsung di dalam chat.
+  - Pertanyaan bisa diketik atau diucapkan lewat mikrofon (pengenalan suara bawaan browser). Balasan hanya berupa teks.
 - **Reservasi meja**: pilih tanggal dan sesi 2 jam, jumlah tamu, area duduk, lalu kirim permintaan reservasi (status awal `pending`). Tidak ada pembayaran di muka.
 - **Demo mesin kopi**: pilih kopi, konfirmasi satu cangkir, lalu pantau antrean dan animasi pembuatan sampai siap diambil. Pesanan tersimpan terpisah dari reservasi dan hanya dapat diakses melalui sesi pemesan.
 
@@ -68,7 +72,7 @@ Kode ada di [app/Modules/Assistant/](app/Modules/Assistant) (model, prompt, tool
 - PHP 8.3+ (dikembangkan di 8.4), Laravel 13
 - SQLite sebagai database bawaan. Session, cache, dan queue memakai driver `database`
 - Vite 8 dan Tailwind CSS 4 untuk frontend, dengan JavaScript vanilla (tanpa framework) di `resources/js/`
-- Font Fraunces dan DM Sans (Bunny Fonts), ilustrasi SVG di `public/images/`
+- Font Red Hat Display dan Red Hat Text (Bunny Fonts), motif tegel SVG di `resources/images/tiles/`, ilustrasi menu dan tempat duduk di `public/images/`
 - LLM lokal lewat HTTP (endpoint kompatibel OpenAI)
 - PHPUnit 12 untuk tes, Laravel Pint untuk format kode
 
@@ -170,26 +174,29 @@ app/
     Menu/ Seating/ Knowledge/ Reservation/ Operations/
   Policies/             satu kafe hanya mengelola datanya sendiri
   Support/              SearchText, Text, Ui/ (kelas gaya komponen)
-config/                 cafe.php (bahasa, scene), assistant.php (anggaran AI)
+config/                 cafe.php (bahasa), assistant.php (anggaran AI)
 database/
   factories/            satu factory per model
   migrations/           skema (kafe, menu, tempat duduk, knowledge, percakapan, reservasi)
   seeders/              satu seeder per model, dipanggil berurutan oleh DatabaseSeeder
 deploy/                 contoh nginx, PHP, supervisor, dan env produksi
 lang/{id,en,ja}/        semua teks panggung tamu, validasi reservasi, dan pesan handover
-public/images/          scenes/, character/, barista/, menu/, seating/ (ilustrasi SVG)
+public/images/          scenes/, menu/, seating/ (ilustrasi SVG)
 resources/
-  css/                  theme.css (satu-satunya sumber token), base.css, presentation.css (panggung)
-  js/                   app.js (satu Alpine.start), stage, narrator, barista, reservation, sound, shared/, ui/
+  css/                  theme.css (token admin), base.css, presentation.css + stage/ (lantai tegel; warna di stage/tokens.css)
+  images/tiles/         dua motif tegel
+  js/                   app.js (satu Alpine.start), stage, barista, reservation, coffee-order, sound, shared/, ui/
   views/                halaman tamu (cafe/), admin (admin/), components/{layouts,ui,navigation}
 scripts/                check-ui-conventions.mjs (npm run lint:ui)
 tests/
   Feature/, Unit/, Support/, js/
 ```
 
-## Mengganti ilustrasi
+## Desain dan ilustrasi
 
-Semua gambar adalah SVG di `public/images/`. Latar scene ada di `scenes/`, karakter barista (WebP/SVG transparan) di `character/`, avatar bulat di `barista/avatar.webp`. Gambar menu dan area duduk diacu dari kolom `image_url` (path di bawah `public/` atau URL penuh), jadi foto asli bisa dipakai langsung dari panel admin. Pemetaan scene ke gambar ada di [config/cafe.php](config/cafe.php) (`scenes`).
+Aturan visual (warna, huruf, grid ubin, komponen) dicatat di [DESIGN.md](DESIGN.md).
+
+Gambar menu dan area duduk diacu dari kolom `image_url` (path di bawah `public/` atau URL penuh), jadi foto asli bisa dipakai langsung dari panel admin. Ilustrasi SVG bawaan di `public/images/` masih warisan Cafe AI. Motif tegel ada di `resources/images/tiles/` dan `public/favicon.svg`.
 
 ## Pengujian
 
