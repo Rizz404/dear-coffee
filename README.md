@@ -1,4 +1,4 @@
-# Cafe AI
+# Dear Coffee
 
 Situs kafe interaktif dengan **AI Barista**. Tamu menjelajahi kafe seperti berdiri di depan meja kasir (menu, tempat duduk, fasilitas, informasi, reservasi meja) sambil mengobrol dengan barista AI. Barista menjawab dari data kafe yang terkontrol, mencari menu sesuai selera atau kebutuhan diet, mengecek ketersediaan meja, membuat permintaan reservasi, dan menyerahkan percakapan ke tim bila perlu. Staf mengelola semuanya lewat panel admin.
 
@@ -91,7 +91,7 @@ Isi data demo (hanya jalan di environment `local` dan `testing`):
 php artisan db:seed
 ```
 
-Seeder membuat kafe demo **Cafe AI** (slug `cafe-ai`) dengan 16 menu, 4 area duduk, inventori meja untuk 60 hari ke depan, dan knowledge items dalam tiga bahasa.
+Seeder membuat kafe demo **Dear Coffee** (slug `dear-coffee`) dengan 16 menu, 4 area duduk, inventori meja untuk 60 hari ke depan, dan knowledge items dalam tiga bahasa.
 
 ### Menjalankan
 
@@ -104,13 +104,13 @@ Perintah ini menjalankan semua proses development lewat `php artisan dev`. Dafta
 | Halaman         | URL                             |
 | --------------- | ------------------------------- |
 | Halaman pembuka | `http://localhost:8000/`        |
-| Kafe demo       | `http://localhost:8000/cafe-ai` |
+| Kafe demo       | `http://localhost:8000/dear-coffee` |
 | Admin           | `http://localhost:8000/admin`   |
 
 Akun admin demo (hanya untuk lokal, jangan dipakai di produksi):
 
 ```
-email    : owner@cafeai.test
+email    : owner@dearcoffee.test
 password : password
 ```
 
@@ -131,7 +131,7 @@ Kalau perlu, ubah juga `APP_NAME`, `APP_URL`, dan `APP_TIMEZONE` (bawaan `Asia/J
 ### Mencoba barista dari terminal
 
 ```bash
-php artisan barista:chat cafe-ai --locale=id
+php artisan barista:chat dear-coffee --locale=id
 ```
 
 Pilihan `--locale` adalah `id`, `en`, atau `ja`. Cara ini berguna untuk menguji loop tool-calling tanpa membuka browser.

@@ -17,5 +17,5 @@
             </a>
         @endforeach
     </nav>
-    <span class="stage-menu-footer">{{ $stageCopy['available'] }} · CAFE AI</span>
+    <span class="stage-menu-footer">{{ $stageCopy['available'] }} · DEAR COFFEE</span>
 </aside>
