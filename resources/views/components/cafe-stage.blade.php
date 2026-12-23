@@ -30,6 +30,12 @@
 
         {{ $welcome }}
 
+        {{ $slot }}
+
+        <div data-chat-widget>
+            @include('cafe.chat')
+        </div>
+
 @if(! $nav)
 @elseif($sidebar)
         {{ $sidebar }}
@@ -44,12 +50,6 @@
             </nav>
         </aside>
 @endif
-
-        {{ $slot }}
-
-        <div data-chat-widget>
-            @include('cafe.chat')
-        </div>
 
         <div class="stage-floor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 

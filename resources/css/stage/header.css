@@ -17,8 +17,10 @@
     overflow: hidden;
     font: 900 clamp(24px, 2.4vw, 36px)/1.1 var(--font-display);
     letter-spacing: -.02em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: -webkit-box;
+    flex-shrink: 0;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 .stage-place {
