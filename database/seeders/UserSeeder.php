@@ -11,7 +11,7 @@ class UserSeeder extends Seeder
     /**
      * The demo cafe owner's email, used by the other seeders to look them up.
      */
-    public const OWNER_EMAIL = 'owner@cafeai.test';
+    public const OWNER_EMAIL = 'owner@dearcoffee.test';
 
     public function run(): void
     {

@@ -28,11 +28,11 @@ class CafeKnowledgeItemSeeder extends Seeder
     {
         return [
             [
-                'category' => CafeKnowledgeItem::CATEGORY_GENERAL, 'title' => 'Tentang Cafe AI', 'tags' => ['about', 'cerita', 'story'], 'image_url' => null,
-                'body' => 'Cafe AI adalah kafe di Kemang yang menyajikan kopi single origin Nusantara, dapur rumahan, dan roti yang dipanggang setiap pagi. Kami buka setiap hari pukul 08.00 sampai 22.00.',
+                'category' => CafeKnowledgeItem::CATEGORY_GENERAL, 'title' => 'Tentang Dear Coffee', 'tags' => ['about', 'cerita', 'story'], 'image_url' => null,
+                'body' => 'Dear Coffee adalah kafe di Kemang yang menyajikan kopi single origin Nusantara, dapur rumahan, dan roti yang dipanggang setiap pagi. Kami buka setiap hari pukul 08.00 sampai 22.00.',
                 'translations' => [
-                    'en' => ['title' => 'About Cafe AI', 'body' => 'Cafe AI is a cafe in Kemang serving single-origin Indonesian coffee, a homestyle kitchen and bread baked every morning. We are open every day from 08:00 to 22:00.'],
-                    'ja' => ['title' => 'Cafe AIについて', 'body' => 'Cafe AIはクマンにあるカフェで、インドネシア産シングルオリジンのコーヒー、家庭的なキッチン、毎朝焼くパンをご用意しています。毎日8:00〜22:00に営業しています。'],
+                    'en' => ['title' => 'About Dear Coffee', 'body' => 'Dear Coffee is a cafe in Kemang serving single-origin Indonesian coffee, a homestyle kitchen and bread baked every morning. We are open every day from 08:00 to 22:00.'],
+                    'ja' => ['title' => 'Dear Coffeeについて', 'body' => 'Dear Coffeeはクマンにあるカフェで、インドネシア産シングルオリジンのコーヒー、家庭的なキッチン、毎朝焼くパンをご用意しています。毎日8:00〜22:00に営業しています。'],
                 ],
             ],
             [

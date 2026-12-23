@@ -10,7 +10,7 @@ class CafeSeeder extends Seeder
     /**
      * The demo cafe's name, used by the other seeders to look it up.
      */
-    public const NAME = 'Cafe AI';
+    public const NAME = 'Dear Coffee';
 
     public function run(): void
     {
@@ -31,8 +31,8 @@ class CafeSeeder extends Seeder
                 'longitude' => 106.8130,
                 'phone' => '+62 21 7123 4567',
                 'whatsapp' => '6281234567890',
-                'email' => 'hello@cafeai.test',
-                'instagram' => '@cafeai.demo',
+                'email' => 'hello@dearcoffee.test',
+                'instagram' => '@dearcoffee.demo',
                 'timezone' => 'Asia/Jakarta',
                 'currency' => 'IDR',
                 'default_locale' => 'id',
