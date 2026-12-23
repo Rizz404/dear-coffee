@@ -12,7 +12,7 @@ import incomingUrl from '../audio/incoming.mp3';
 import sentUrl from '../audio/sent.mp3';
 import thankYouUrl from '../audio/thank-you.mp3';
 
-const STORAGE_KEY = 'cafe_sound';
+const STORAGE_KEY = 'dearcoffee_sound';
 const VOLUME = 0.6;
 
 const sources = {

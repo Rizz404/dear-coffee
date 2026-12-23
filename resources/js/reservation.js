@@ -33,8 +33,8 @@ function initReservationWizard() {
         currency: root.dataset.currency,
         today: root.dataset.today,
         maxDays: Number(root.dataset.maxDays),
-        draftKey: `reservation_draft_${root.dataset.cafeSlug}`,
-        tokenKey: `barista_token_${root.dataset.cafeSlug}`,
+        draftKey: `dearcoffee_reservation_draft_${root.dataset.cafeSlug}`,
+        tokenKey: `dearcoffee_token_${root.dataset.cafeSlug}`,
     };
 
     const fieldStep = {

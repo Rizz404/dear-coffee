@@ -606,7 +606,7 @@ function initBarista() {
 
         if (pageScene === 'reservation') {
             try {
-                const draft = JSON.parse(sessionStorage.getItem(`reservation_draft_${root.dataset.cafeSlug}`) || 'null');
+                const draft = JSON.parse(sessionStorage.getItem(`dearcoffee_reservation_draft_${root.dataset.cafeSlug}`) || 'null');
                 const { reservation_date, time_slot, guests, occasion, seating_area_slug } = draft?.values || {};
                 context.reservation = { reservation_date, time_slot, guests, occasion, seating_area_slug };
                 if (seating_area_slug) context.selected_seating_area = seating_area_slug;
@@ -815,7 +815,7 @@ function initBarista() {
     newChatButton?.addEventListener('click', startNewChat);
 
     /** Widens the panel on desktop; remembered across pages, ignored where storage is blocked. */
-    const expandedKey = 'barista_chat_expanded';
+    const expandedKey = 'dearcoffee_chat_expanded';
 
     function setExpanded(expanded, { remember = true } = {}) {
         root.classList.toggle('is-expanded', expanded);

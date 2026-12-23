@@ -8,7 +8,7 @@
  * It is handed to the AI barista, which raises it once the next scene is up
  * (or straight away when the guest is already in that scene).
  */
-const TOPIC_KEY = 'barista_pending_topic';
+const TOPIC_KEY = 'dearcoffee_pending_topic';
 
 function initStage() {
     const stage = document.querySelector('.stage');
