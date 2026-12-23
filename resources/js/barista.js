@@ -944,8 +944,9 @@ function initBarista() {
 
         // The guest chose this topic from the menu on the previous scene:
         // let the new scene settle for a beat, then carry on the conversation.
+        // Where the chat would cover the screen they asked to see, it stays closed.
         const topic = window.takePendingBaristaTopic?.();
-        if (topic && ready) window.setTimeout(() => sendMessage(topic), 650);
+        if (topic && ready && isDocked()) window.setTimeout(() => sendMessage(topic), 650);
     });
 }
 
