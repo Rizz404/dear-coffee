@@ -33,7 +33,9 @@ The AI answers from controlled cafe data through a whitelist of tools. Prices wi
 - The coffee machine is a labelled simulation without payment or a physical device.
 - The AI repeats allergen data and never declares a dish safe.
 - Product name: Dear Coffee (slug `dear-coffee`).
-- Undecided: whether typed narration, AI voice and sound effects stay. Do not remove them without confirmation.
+- Scene intros are static text: no typing effect, narrator avatar or read-aloud button.
+- The AI does not speak its replies (text-to-speech removed). Voice input through the microphone stays.
+- Interface sound effects stay, always user-triggered and mutable.
 
 ## Brand Commitments
 
