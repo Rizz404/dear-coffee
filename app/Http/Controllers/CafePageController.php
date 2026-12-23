@@ -34,6 +34,7 @@ class CafePageController extends Controller
             'locale' => $locale,
             'supportedLocales' => config('cafe.locales'),
             'opening' => StageCopy::opening($locale),
+            'demoNote' => StageCopy::copy($locale)['demo_note'],
         ]);
     }
 

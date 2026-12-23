@@ -16,7 +16,9 @@
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: clamp(18px, 3.4vh, 32px) 30px;
+    --pad-x: 30px;
+    --pad-y: clamp(18px, 3.4vh, 32px);
+    padding: var(--pad-y) var(--pad-x);
     background: var(--glaze);
     color: var(--ink);
     scrollbar-width: thin;
@@ -49,39 +51,36 @@
     color: var(--ink-soft);
 }
 
-/* Title on the left, the way back on the right. */
+/* The green title tile, the yellow tile back under it, grout between: the head of every scene. */
 .panel-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px 20px;
+    flex-direction: column;
+    gap: var(--tile-gap);
+    margin: calc(var(--pad-y) * -1) calc(var(--pad-x) * -1) 20px;
+    border-bottom: var(--tile-gap) solid var(--grout);
+    background: var(--grout);
 }
 
 .panel-head > :first-child {
-    min-width: 0;
-    flex: 1 1 14ch;
-}
-
-.panel-close {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 0 16px;
-    border: 1.5px solid var(--ink);
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    transition: background .2s, color .2s;
-}
-
-.panel-close:hover {
-    background: var(--ink);
+    padding: var(--pad-y) var(--pad-x) 20px;
+    background: var(--green);
     color: var(--glaze);
 }
 
+.panel-close {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px var(--pad-x);
+    background: var(--yellow);
+    color: var(--ink);
+    font: 900 15px var(--font-display);
+    transition: background .2s;
+}
+
+.panel-close:hover {
+    background: var(--yellow-deep);
+}
 .stage-action,
 .detail-scene-step,
 .wizard-secondary {

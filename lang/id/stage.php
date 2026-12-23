@@ -2,14 +2,14 @@
 
 return [
     'narration' => [
-        'menu' => 'Inilah menu kami. Ada :count pilihan, mulai dari :price. Buka salah satu, nanti saya ceritakan — atau minta rekomendasi kepada saya.',
-        'menu_one' => 'Inilah menu kami. Ada satu pilihan, seharga :price. Buka untuk saya ceritakan, atau tanyakan apa saja kepada saya.',
+        'menu' => 'Inilah menu kami. Ada :count pilihan, mulai dari :price. Buka salah satu untuk melihat detailnya, atau minta rekomendasi kepada saya.',
+        'menu_one' => 'Inilah menu kami. Ada satu pilihan, seharga :price. Buka untuk melihat detailnya, atau tanyakan apa saja kepada saya.',
         'item_serving' => 'Disajikan :serving.',
         'item_allergens' => 'Mengandung: :list.',
         'item_sold_out' => 'Untuk saat ini sedang habis.',
         'item_price' => 'Harganya :price.',
-        'seating' => 'Pilih tempat favorit Anda. Ada :count area duduk, mulai dari :first. Buka salah satunya, nanti saya antar berkeliling — atau sebutkan tanggal dan jumlah tamu.',
-        'seating_one' => 'Inilah area duduk kami, :first. Buka untuk saya antar berkeliling, atau sebutkan tanggal dan jumlah tamu.',
+        'seating' => 'Pilih tempat favorit Anda. Ada :count area duduk, mulai dari :first. Buka salah satunya untuk melihat foto dan detailnya, atau sebutkan tanggal dan jumlah tamu.',
+        'seating_one' => 'Inilah area duduk kami, :first. Buka untuk melihat foto dan detailnya, atau sebutkan tanggal dan jumlah tamu.',
         'seat_guests' => 'Muat :min sampai :max tamu.',
         'seat_guests_one' => 'Muat maksimal :max tamu.',
         'seat_fee' => 'Biaya reservasi meja :fee.',
@@ -157,12 +157,12 @@ return [
         'email_cafe' => 'Email kafe',
         'reserve_table' => 'Reservasi ini',
         'team' => 'Tim',
-        'menu_heading_chat' => 'Mulai dari sini',
     ],
     'copy' => [
         'welcome' => 'Selamat datang di',
         'counter' => 'meja kasir',
         'intro' => 'Kopi segar, tempat duduk hangat, suasana akrab. Biarkan saya mengurus detailnya.',
+        'demo_note' => 'Demo portofolio. Kafe ini fiktif.',
         'explore' => 'Jelajahi kafe',
         'back' => 'Kembali ke kasir',
         'opens' => 'Buka',

@@ -35,7 +35,6 @@
             <div class="min-w-0">
                 <p class="detail-price">{{ $cafe->currency }} {{ number_format((float) $menuItem->price, 0, ',', '.') }}</p>
                 <p class="mt-1 text-sm text-stone-500">{{ $stageCopy['price_note'] }}</p>
-                <p class="mt-4 leading-relaxed text-stone-600">{{ $menuItem->translatedDescription($locale) }}</p>
 
                 <div class="mt-5 flex flex-wrap gap-2">
                     @if ($menuItem->category === \App\Models\MenuItem::CATEGORY_COFFEE && $menuItem->is_active && ! $menuItem->is_sold_out)

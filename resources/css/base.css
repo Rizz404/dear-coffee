@@ -33,3 +33,47 @@
         top: 1rem;
     }
 }
+
+/* On a phone each table row becomes its own block, so no column or action is off screen. */
+@media (max-width: 39.99rem) {
+    .stack-table,
+    .stack-table tbody,
+    .stack-table tr,
+    .stack-table td {
+        display: block;
+    }
+
+    .stack-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .stack-table tr {
+        padding-block: 0.5rem;
+    }
+
+    .stack-table td {
+        padding-block: 0.25rem;
+        text-align: start;
+    }
+
+    .stack-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--color-subtle);
+    }
+
+    .stack-table td:last-child a,
+    .stack-table td:last-child button[type='button'],
+    .stack-table td:last-child button[type='submit'] {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        min-width: 2.75rem;
+    }
+}

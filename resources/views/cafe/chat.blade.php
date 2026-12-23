@@ -46,8 +46,8 @@
             data-label-call-cafe="{{ $labels['call_cafe'] }}"
             data-label-email-cafe="{{ $labels['email_cafe'] }}"
             data-terms="{{ json_encode(['tag' => $terms['tag'], 'allergen' => $terms['allergen'], 'area_type' => $terms['area_type'], 'feature' => $terms['feature'], 'serving' => $terms['serving']], JSON_UNESCAPED_UNICODE) }}"
-            data-label-menu-heading="{{ $labels['menu_heading_chat'] }}"
             data-label-staff="{{ $labels['team'] }}"
+            data-label-contact-team="{{ $labels['chip_staff'] }}"
             data-label-error="{{ $labels['chat_error'] }}"
             data-label-slow="{{ $labels['chat_slow'] }}"
             data-label-retry="{{ $labels['chat_retry'] }}"
@@ -58,6 +58,7 @@
         >
             <section id="barista-chat-log" class="chat-log" aria-label="{{ $labels['chat_heading'] }}" aria-hidden="true">
                 <header class="chat-log-header">
+                    <i class="chat-motif" aria-hidden="true"></i>
                     <div class="min-w-0 flex-1">
                         <h2 class="chat-log-title">{{ $labels['chat_heading'] }}</h2>
                         <p class="chat-log-subtitle truncate">{{ $labels['chat_subtitle'] }}</p>
@@ -84,7 +85,7 @@
                     @endforeach
                 </div>
 
-                <div data-status-banner class="hidden border-t border-rose-200 bg-rose-50 px-4 py-2 text-xs text-rose-800"></div>
+                <div data-status-banner class="chat-banner hidden"></div>
             </section>
 
             <form data-chat-form data-chat-composer class="chat-bar" aria-hidden="true">

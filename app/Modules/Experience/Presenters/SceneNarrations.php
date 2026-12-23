@@ -38,7 +38,7 @@ final class SceneNarrations
         );
 
         $narrations = $items->mapWithKeys(function (MenuItem $item) use ($templates, $terms, $money, $sentence, $separator, $locale) {
-            $parts = [$item->translatedName($locale).'.', filled($item->translatedDescription($locale)) ? $sentence(trim($item->translatedDescription($locale))) : null];
+            $parts = [filled($item->translatedDescription($locale)) ? $sentence(trim($item->translatedDescription($locale))) : null];
 
             if ($item->serving) {
                 $parts[] = str_replace(':serving', $terms['serving'][$item->serving] ?? Str::headline($item->serving), $templates['item_serving']);
@@ -83,7 +83,7 @@ final class SceneNarrations
         );
 
         $narrations = $areas->mapWithKeys(function (SeatingArea $area) use ($templates, $money, $sentence, $locale) {
-            $parts = [$area->translatedName($locale).'.', filled($area->translatedDescription($locale)) ? $sentence(trim($area->translatedDescription($locale))) : null];
+            $parts = [filled($area->translatedDescription($locale)) ? $sentence(trim($area->translatedDescription($locale))) : null];
 
             $parts[] = $area->min_guests > 1
                 ? str_replace([':min', ':max'], [(string) $area->min_guests, (string) $area->max_guests], $templates['seat_guests'])

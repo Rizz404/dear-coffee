@@ -9,6 +9,15 @@
  */
 const TOPIC_KEY = 'dearcoffee_pending_topic';
 
+/** Brings the current entry of a scrolling strip into view without moving the page. */
+function showCurrent(strip) {
+    const current = strip?.querySelector('[aria-current]');
+    if (!current) return;
+
+    const offset = current.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollLeft += offset - (strip.clientWidth - current.offsetWidth) / 2;
+}
+
 function initStage() {
     const stage = document.querySelector('.stage');
     if (!stage) return;
@@ -72,6 +81,8 @@ function initStage() {
             leave(link.href, link.dataset.tourLine, link.dataset.topic);
         });
     });
+
+    showCurrent(stage.querySelector('.item-nav'));
 
     window.cafeStage = { leave };
 }

@@ -45,9 +45,8 @@
             </div>
 
             <div class="min-w-0">
-                <p class="leading-relaxed text-stone-600">{{ $seatingArea->translatedDescription($locale) }}</p>
 
-                <div class="mt-5 flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-2">
                     <a href="{{ route('cafe.reservation', ['cafeSlug' => $cafe->slug, 'lang' => $locale, 'area' => $seatingArea->slug]) }}" data-stage-exit data-tour-line="{{ $narration['tour_reservation'] }}" class="stage-action">{{ $stageCopy['reserve_area'] }}</a>
                     <button type="button" class="detail-scene-step" data-hero-quick-message="{{ str_replace(':name', $areaName, $stageCopy['ask_area_q']) }}">{{ $stageCopy['ask_area'] }}</button>
                 </div>

@@ -1,7 +1,7 @@
 <x-layouts.guest title="Admin Login">
     <div class="bg-primary p-6 text-on-primary">
-        <h1 class="font-display text-3xl font-black tracking-tight">Cafe Admin</h1>
-        <p class="mt-2 text-sm">Sign in to manage your cafe's AI Barista.</p>
+        <h1 class="font-display text-3xl font-black tracking-tight">{{ config('app.name') }}</h1>
+        <p class="mt-2 text-sm">Cafe admin. Sign in to manage your cafe's AI Barista.</p>
     </div>
 
     <div class="bg-surface p-6">

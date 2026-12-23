@@ -93,7 +93,9 @@
 
     .stage:not([data-scene="home"]) .stage-content {
         grid-area: 2 / 1;
-        padding: 18px 16px 24px;
+        --pad-x: 16px;
+        --pad-y: 18px;
+        padding-bottom: 24px;
     }
 
     .stage-menu {

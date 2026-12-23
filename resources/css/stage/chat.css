@@ -384,3 +384,215 @@
         animation: none;
     }
 }
+
+/* Results inside the conversation are small tiles, side by side with grout between. */
+.chat-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tile-gap);
+    border: var(--tile-gap) solid var(--grout);
+    background: var(--grout);
+}
+
+.chat-tile {
+    display: flex;
+    flex: 1 1 150px;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--glaze);
+}
+
+.chat-tile.is-wide {
+    flex: 1 1 100%;
+    flex-direction: row;
+}
+
+.chat-tile-photo {
+    width: 100%;
+    height: 112px;
+    object-fit: cover;
+}
+
+.chat-tile.is-wide .chat-tile-photo {
+    width: 34%;
+    height: auto;
+    min-height: 140px;
+    flex-shrink: 0;
+}
+
+.chat-tile-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.chat-tile-title {
+    font: 700 16px/1.25 var(--font-display);
+}
+
+.chat-tile-price {
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.chat-tile-price span {
+    font-weight: 400;
+    color: var(--ink-soft);
+}
+
+.chat-tile-text {
+    color: var(--ink-soft);
+}
+
+.chat-tile-label {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.chat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chat-pill {
+    padding: 1px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.chat-pill.is-accent {
+    border-color: var(--yellow);
+    background: var(--yellow);
+}
+
+.chat-pill.is-alert {
+    border-color: var(--alert-line);
+    background: var(--alert-soft);
+    color: var(--alert);
+}
+
+.chat-tile-button,
+.chat-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    border: 1.5px solid var(--ink);
+    background: var(--glaze);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.chat-tile-button {
+    align-self: stretch;
+    margin-top: auto;
+    border-radius: 9px;
+}
+
+.chat-slot {
+    padding: 0 13px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+.chat-tile-button:hover,
+.chat-slot:hover {
+    background: var(--green-soft);
+}
+
+.chat-tile-button.is-primary {
+    border-color: var(--yellow);
+    background: var(--yellow);
+}
+
+.chat-tile.is-done {
+    background: var(--green);
+    color: var(--glaze);
+}
+
+.chat-tile.is-done .chat-tile-text {
+    color: var(--glaze);
+}
+
+.chat-tile.is-notice {
+    background: var(--yellow);
+}
+
+.chat-tile.is-error {
+    background: var(--alert-soft);
+    color: var(--alert);
+}
+
+.chat-team {
+    max-width: min(85%, 56ch);
+    padding: 12px 18px;
+    border-radius: var(--radius-control);
+    background: var(--blue-soft);
+}
+
+.chat-team-name {
+    font: 700 13px var(--font-display);
+    color: var(--blue);
+}
+
+.chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chat-banner {
+    padding: 9px 28px;
+    background: var(--yellow);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Small screens hide the floor, so one motif tile in the chat does its quarter-turn. */
+.chat-motif {
+    display: none;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background: url('../../images/tiles/bean.svg') center / cover;
+    transition: rotate .7s var(--ease-cine);
+}
+
+.stage-chat:has(.chat-thinking:not([hidden])) .chat-motif,
+.stage-chat:has(.chat-mic.is-listening) .chat-motif {
+    rotate: 90deg;
+}
+
+@media (max-width: 899px) {
+    .chat-motif {
+        display: block;
+    }
+
+    .chat-banner {
+        padding-inline: 14px;
+    }
+
+    .chat-tile-button,
+    .chat-slot {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat-motif {
+        transition: none;
+    }
+}

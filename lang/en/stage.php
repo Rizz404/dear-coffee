@@ -2,14 +2,14 @@
 
 return [
     'narration' => [
-        'menu' => 'Here is our menu. We have :count items, from :price. Open any of them and I will tell you more, or ask me for a recommendation.',
-        'menu_one' => 'Here is our menu. We have one item, at :price. Open it and I will tell you more, or ask me anything.',
+        'menu' => 'Here is our menu. We have :count items, from :price. Open one to see its details, or ask me for a recommendation.',
+        'menu_one' => 'Here is our menu. We have one item, at :price. Open it to see its details, or ask me anything.',
         'item_serving' => 'Served :serving.',
         'item_allergens' => 'Contains: :list.',
         'item_sold_out' => 'It is sold out for now.',
         'item_price' => 'It is :price.',
-        'seating' => 'Pick your spot. We have :count seating areas, from :first. Open one and I will show you around, or tell me your date and party size.',
-        'seating_one' => 'Here is our seating area, :first. Open it and I will show you around, or tell me your date and party size.',
+        'seating' => 'Pick your spot. We have :count seating areas, from :first. Open one to see its photos and details, or tell me your date and party size.',
+        'seating_one' => 'Here is our seating area, :first. Open it to see its photos and details, or tell me your date and party size.',
         'seat_guests' => 'It seats :min to :max guests.',
         'seat_guests_one' => 'It seats up to :max guests.',
         'seat_fee' => 'Reserving a table costs :fee.',
@@ -157,12 +157,12 @@ return [
         'email_cafe' => 'Email the cafe',
         'reserve_table' => 'Reserve this',
         'team' => 'Team',
-        'menu_heading_chat' => 'Start here',
     ],
     'copy' => [
         'welcome' => 'Welcome to',
         'counter' => 'the counter',
         'intro' => 'Fresh coffee, warm seats, good company. Let me take care of the details.',
+        'demo_note' => 'Portfolio demo. This cafe is fictional.',
         'explore' => 'Explore the cafe',
         'back' => 'Back to the counter',
         'opens' => 'Opens',

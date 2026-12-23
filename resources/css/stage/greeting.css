@@ -4,7 +4,7 @@
     display: flex;
     grid-area: 2 / 1 / 5 / 4;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 16px;
     min-width: 0;
     min-height: 0;
@@ -26,10 +26,20 @@
     color: var(--yellow);
 }
 
+.stage-welcome h1 + p {
+    margin-top: auto;
+}
+
 .stage-welcome p {
     max-width: 44ch;
     font-size: clamp(15px, 1.4vw, 20px);
     line-height: 1.55;
+}
+
+.stage .stage-demo {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .scene-intro {

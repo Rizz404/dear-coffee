@@ -11,16 +11,16 @@
     <x-ui.table :columns="['Reference', 'Guest', 'Seating', 'When', 'Fee', 'Status', '']" :empty="$reservations->isEmpty()" empty-text="No reservations found.">
         @foreach ($reservations as $reservation)
             <tr>
-                <td class="px-4 py-3 font-mono text-xs">{{ $reservation->reference }}</td>
-                <td class="px-4 py-3">
+                <td data-label="Reference" class="px-4 py-3 font-mono text-xs">{{ $reservation->reference }}</td>
+                <td data-label="Guest" class="px-4 py-3">
                     <p class="font-medium text-text">{{ $reservation->guest_name }}</p>
                     <p class="text-xs text-muted">{{ $reservation->contact_type ? ucfirst($reservation->contact_type).': ' : '' }}{{ $reservation->guest_phone ?? $reservation->guest_email }}</p>
                     @if ($reservation->notes)<p class="mt-1 max-w-xs text-xs italic text-subtle">{{ $reservation->notes }}</p>@endif
                 </td>
-                <td class="px-4 py-3">{{ $reservation->seatingArea->name }}<p class="text-xs text-subtle">{{ $reservation->guests }} guests{{ $reservation->occasion ? ' · '.ucfirst($reservation->occasion) : '' }}</p></td>
-                <td class="px-4 py-3 text-xs text-muted">{{ $reservation->reservation_date->toFormattedDateString() }}<p>{{ $reservation->time_range }}</p></td>
-                <td class="px-4 py-3">{{ (float) $reservation->deposit_total > 0 ? $cafe->currency.' '.number_format((float) $reservation->deposit_total, 0, ',', '.') : 'Free' }}</td>
-                <td class="px-4 py-3">
+                <td data-label="Seating" class="px-4 py-3">{{ $reservation->seatingArea->name }}<p class="text-xs text-subtle">{{ $reservation->guests }} guests{{ $reservation->occasion ? ' · '.ucfirst($reservation->occasion) : '' }}</p></td>
+                <td data-label="When" class="px-4 py-3 text-xs text-muted">{{ $reservation->reservation_date->toFormattedDateString() }}<p>{{ $reservation->time_range }}</p></td>
+                <td data-label="Fee" class="px-4 py-3">{{ (float) $reservation->deposit_total > 0 ? $cafe->currency.' '.number_format((float) $reservation->deposit_total, 0, ',', '.') : 'Free' }}</td>
+                <td data-label="Status" class="px-4 py-3">
                     <x-ui.badge :tone="match ($reservation->status) { 'pending' => 'warning', 'confirmed' => 'success', default => 'neutral' }">{{ ucfirst($reservation->status) }}</x-ui.badge>
                 </td>
                 <td class="px-4 py-3 text-right">

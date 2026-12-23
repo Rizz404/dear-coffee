@@ -27,6 +27,7 @@
                 @endforeach
             </h1>
             <p>{{ $opening['tagline'] }}</p>
+            <p class="stage-demo">{{ $demoNote }}</p>
         </section>
 
         <div class="opening-motifs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>

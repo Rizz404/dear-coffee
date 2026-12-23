@@ -64,8 +64,8 @@ function initBarista() {
             sendWhatsapp: root.dataset.labelSendWhatsapp,
             callCafe: root.dataset.labelCallCafe,
             emailCafe: root.dataset.labelEmailCafe,
-            menuHeading: root.dataset.labelMenuHeading,
             staff: root.dataset.labelStaff,
+            contactTeam: root.dataset.labelContactTeam,
             error: root.dataset.labelError,
             slow: root.dataset.labelSlow,
             retry: root.dataset.labelRetry,
@@ -253,44 +253,41 @@ function initBarista() {
         return wrap;
     }
 
+    /** A run of result tiles, laid with grout between them like the floor. */
     function card(children) {
         const wrap = document.createElement('div');
-        wrap.className = 'flex justify-start';
-        const inner = document.createElement('div');
-        inner.className = 'w-full max-w-[92%] space-y-2';
-        children.forEach((c) => inner.appendChild(c));
-        wrap.appendChild(inner);
+        wrap.className = 'chat-tiles';
+        children.forEach((child) => wrap.appendChild(child));
         return wrap;
     }
 
+    function tile(html, modifier = '') {
+        const el = document.createElement('div');
+        el.className = `chat-tile${modifier ? ` ${modifier}` : ''}`;
+        el.innerHTML = html;
+        return el;
+    }
+
     function pill(text, tone = '') {
-        const tones = {
-            '': 'border-stone-200 bg-stone-50 text-stone-600',
-            alert: 'border-rose-200 bg-rose-50 text-rose-800',
-            accent: 'border-amber-300 bg-amber-50 text-amber-900',
-        };
-        return `<span class="rounded-full border px-2 py-0.5 text-[11px] ${tones[tone]}">${esc(text)}</span>`;
+        return `<span class="chat-pill${tone ? ` is-${tone}` : ''}">${esc(text)}</span>`;
+    }
+
+    function photo(url, alt) {
+        return url ? `<img class="chat-tile-photo" src="${esc(url)}" alt="${esc(alt)}">` : '';
     }
 
     function menuResultCard(item) {
-        const el = document.createElement('div');
-        el.className = 'overflow-hidden rounded-xl border border-stone-200 bg-white';
-        const tags = (item.tags || []).filter((tag) => config.terms.tag?.[tag]).slice(0, 3)
+        const tags = (item.tags || []).filter((tag) => config.terms.tag?.[tag]).slice(0, 2)
             .map((tag) => pill(term('tag', tag), ['signature', 'bestseller'].includes(tag) ? 'accent' : '')).join('');
-        el.innerHTML = `
-            ${item.image_url ? `<img src="${esc(item.image_url)}" alt="${esc(item.name)}" class="aspect-[16/9] w-full object-cover">` : ''}
-            <div class="p-3">
-                <div class="flex items-start justify-between gap-2">
-                    <p class="font-medium text-stone-900">${esc(item.name)}</p>
-                    ${item.is_sold_out ? pill(config.labels.soldOut, 'alert') : ''}
-                </div>
-                <p class="mt-1 text-sm font-semibold text-stone-900">${money(item.price)}</p>
-                ${tags ? `<div class="mt-2 flex flex-wrap gap-1">${tags}</div>` : ''}
-                <button type="button" class="mt-2 w-full rounded-lg border border-stone-300 px-2 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50" data-detail-slug="${esc(item.menu_item_slug)}">
-                    ${esc(config.labels.viewDetails)}
-                </button>
+        const el = tile(`
+            ${photo(item.image_url, item.name)}
+            <div class="chat-tile-body">
+                <p class="chat-tile-title">${esc(item.name)}</p>
+                <p class="chat-tile-price">${money(item.price)}</p>
+                ${tags || item.is_sold_out ? `<p class="chat-pills">${item.is_sold_out ? pill(config.labels.soldOut, 'alert') : ''}${tags}</p>` : ''}
+                <button type="button" class="chat-tile-button" data-detail-slug="${esc(item.menu_item_slug)}">${esc(config.labels.viewDetails)}</button>
             </div>
-        `;
+        `);
         el.querySelector('[data-detail-slug]').addEventListener('click', () => {
             sendMessage(config.labels.itemDetailsQuestion.replace(':item', item.name));
         });
@@ -298,25 +295,19 @@ function initBarista() {
     }
 
     function menuDetailCard(item) {
-        const el = document.createElement('div');
-        el.className = 'overflow-hidden rounded-xl border border-stone-200 bg-white';
         const tags = (item.tags || []).filter((tag) => config.terms.tag?.[tag]).map((tag) => pill(term('tag', tag))).join('');
         const allergens = (item.allergens || []).map((code) => pill(term('allergen', code), 'alert')).join('');
 
-        el.innerHTML = `
-            ${item.image_url ? `<img src="${esc(item.image_url)}" alt="${esc(item.name)}" class="aspect-[16/9] w-full object-cover">` : ''}
-            <div class="p-3">
-                <div class="flex items-start justify-between gap-2">
-                    <p class="font-medium text-stone-900">${esc(item.name)}</p>
-                    ${item.is_sold_out ? pill(config.labels.soldOut, 'alert') : ''}
-                </div>
-                <p class="mt-1 text-xs leading-relaxed text-stone-500">${esc(item.description || '')}</p>
-                <p class="mt-2 text-base font-semibold text-stone-900">${money(item.price)}${item.serving ? ` <span class="text-xs font-normal text-stone-500">· ${esc(term('serving', item.serving))}</span>` : ''}</p>
-                ${tags ? `<div class="mt-2 flex flex-wrap gap-1">${tags}</div>` : ''}
-                ${allergens ? `<div class="mt-2 flex flex-wrap gap-1">${allergens}</div>` : ''}
+        return tile(`
+            ${photo(item.image_url, item.name)}
+            <div class="chat-tile-body">
+                <p class="chat-tile-title">${esc(item.name)}</p>
+                <p class="chat-tile-price">${money(item.price)}${item.serving ? ` <span>· ${esc(term('serving', item.serving))}</span>` : ''}</p>
+                <p class="chat-tile-text">${esc(item.description || '')}</p>
+                ${tags || item.is_sold_out ? `<p class="chat-pills">${item.is_sold_out ? pill(config.labels.soldOut, 'alert') : ''}${tags}</p>` : ''}
+                ${allergens ? `<p class="chat-pills">${allergens}</p>` : ''}
             </div>
-        `;
-        return el;
+        `, 'is-wide');
     }
 
     function feeText(feeValue) {
@@ -324,24 +315,21 @@ function initBarista() {
     }
 
     function seatingResultCard(area, payload) {
-        const el = document.createElement('div');
-        el.className = 'overflow-hidden rounded-xl border border-stone-200 bg-white';
         const capacity = `${area.min_guests > 1 ? `${area.min_guests}–` : ''}${area.max_guests} ${config.labels.guests}`;
-        el.innerHTML = `
-            ${area.thumbnail_url ? `<img src="${esc(area.thumbnail_url)}" alt="${esc(area.name)}" class="aspect-[16/9] w-full object-cover">` : ''}
-            <div class="p-3">
-                <p class="font-medium text-stone-900">${esc(area.name)}</p>
-                <p class="mt-0.5 text-xs text-stone-500">${esc(term('area_type', area.area_type))} · ${esc(capacity)}</p>
-                <p class="mt-1 text-xs text-stone-500">${esc(feeText(area.reservation_fee))}</p>
-                <p class="mt-2 text-[11px] font-semibold uppercase tracking-wide text-stone-400">${esc(config.labels.availableSlots)} · ${esc(formatDate(payload.date))}</p>
-                <div class="mt-1 flex flex-wrap gap-1.5" data-slots></div>
+        const el = tile(`
+            ${photo(area.thumbnail_url, area.name)}
+            <div class="chat-tile-body">
+                <p class="chat-tile-title">${esc(area.name)}</p>
+                <p class="chat-tile-text">${esc(term('area_type', area.area_type))} · ${esc(capacity)}<br>${esc(feeText(area.reservation_fee))}</p>
+                <p class="chat-tile-label">${esc(config.labels.availableSlots)} · ${esc(formatDate(payload.date))}</p>
+                <div class="chat-pills" data-slots></div>
             </div>
-        `;
+        `);
         const slots = el.querySelector('[data-slots]');
         area.available_slots.forEach((slot) => {
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = 'rounded-full border border-stone-300 px-2.5 py-1 text-xs font-medium tabular-nums text-stone-700 hover:bg-amber-50';
+            button.className = 'chat-slot';
             button.textContent = slot.time_range;
             button.addEventListener('click', () => {
                 sendMessage(config.labels.reserveSlotQuestion
@@ -356,23 +344,19 @@ function initBarista() {
     }
 
     function availabilityCard(payload) {
-        const el = document.createElement('div');
-        el.className = 'rounded-xl border border-stone-200 bg-white p-3';
-
         if (!payload.available) {
-            el.innerHTML = `<p class="text-sm text-stone-600">${esc(config.labels.noAvailability)}</p>`;
-            return el;
+            return tile(`<div class="chat-tile-body"><p>${esc(config.labels.noAvailability)}</p></div>`, 'is-wide');
         }
 
         const q = payload.quote;
-        el.innerHTML = `
-            <p class="font-medium text-stone-900">${esc(q.name)}</p>
-            <p class="text-xs text-stone-500">${esc(formatDate(q.date))} · ${esc(q.time_range)}</p>
-            <p class="mt-1 text-sm font-semibold text-stone-900">${esc(feeText(q.reservation_fee))}</p>
-            <button type="button" class="mt-2 w-full rounded-lg bg-stone-900 px-2 py-1.5 text-xs font-medium text-white" data-reserve-slot>
-                ${esc(config.labels.reserveTable)}
-            </button>
-        `;
+        const el = tile(`
+            <div class="chat-tile-body">
+                <p class="chat-tile-title">${esc(q.name)}</p>
+                <p class="chat-tile-text">${esc(formatDate(q.date))} · ${esc(q.time_range)}</p>
+                <p class="chat-tile-price">${esc(feeText(q.reservation_fee))}</p>
+                <button type="button" class="chat-tile-button is-primary" data-reserve-slot>${esc(config.labels.reserveTable)}</button>
+            </div>
+        `, 'is-wide');
         el.querySelector('[data-reserve-slot]').addEventListener('click', () => {
             sendMessage(config.labels.reserveThisSlotQuestion
                 .replace(':area', q.name)
@@ -384,44 +368,56 @@ function initBarista() {
 
     function reservationConfirmationCard(payload) {
         const r = payload.reservation;
-        const el = document.createElement('div');
-        el.className = 'rounded-xl border border-emerald-200 bg-emerald-50 p-3';
-        el.innerHTML = `
-            <p class="text-sm font-semibold text-emerald-900">${esc(config.labels.reservationReceived)}</p>
-            <p class="mt-1 text-xs text-emerald-800">${esc(config.labels.reference)}: ${esc(r.reservation_reference)} · ${esc(r.name)}</p>
-            <p class="text-xs text-emerald-800">${esc(formatDate(r.date))} · ${esc(r.time_range)} · ${esc(r.guests)} ${esc(config.labels.guests)}</p>
-            <p class="mt-1 text-sm font-semibold text-emerald-900">${esc(feeText(r.deposit_total))}</p>
-            <p class="mt-1 text-xs text-emerald-800">${esc(config.labels.reservationPending)}</p>
-        `;
-
         const links = [
             ['whatsapp_url', config.labels.sendWhatsapp],
             ['phone_url', config.labels.callCafe],
             ['email_url', config.labels.emailCafe],
         ].filter(([key]) => payload.handover?.[key]);
 
-        if (links.length) {
-            const row = document.createElement('div');
-            row.className = 'mt-2 flex flex-wrap gap-1.5';
-            links.forEach(([key, label]) => {
-                const link = document.createElement('a');
-                link.href = payload.handover[key];
-                link.target = '_blank';
-                link.rel = 'noopener';
-                link.className = 'rounded-full border border-emerald-300 bg-white px-2.5 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100';
-                link.textContent = label;
-                row.appendChild(link);
-            });
-            el.appendChild(row);
-        }
+        const el = tile(`
+            <div class="chat-tile-body">
+                <p class="chat-tile-title">${esc(config.labels.reservationReceived)}</p>
+                <p class="chat-tile-price">${esc(config.labels.reference)}: ${esc(r.reservation_reference)}</p>
+                <p class="chat-tile-text">${esc(r.name)} · ${esc(formatDate(r.date))} · ${esc(r.time_range)} · ${esc(r.guests)} ${esc(config.labels.guests)}<br>${esc(feeText(r.deposit_total))}</p>
+                <p class="chat-tile-text">${esc(config.labels.reservationPending)}</p>
+                <div class="chat-pills" data-links></div>
+            </div>
+        `, 'is-wide is-done');
+
+        links.forEach(([key, label]) => {
+            const link = document.createElement('a');
+            link.href = payload.handover[key];
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.className = 'chat-slot';
+            link.textContent = label;
+            el.querySelector('[data-links]').appendChild(link);
+        });
 
         return el;
     }
 
+    /** A link to the staff scene that closes the chat on the way there. */
+    function teamLink(className) {
+        const link = document.createElement('a');
+        link.href = config.staffUrl;
+        link.className = className;
+        link.textContent = config.labels.contactTeam;
+        link.addEventListener('click', (event) => {
+            closePanel({ confirmDraft: false, restoreFocus: false });
+
+            if (link.pathname !== window.location.pathname && window.cafeStage) {
+                event.preventDefault();
+                window.cafeStage.leave(link.href);
+            }
+        });
+        return link;
+    }
+
     function handoverCard() {
-        const el = document.createElement('div');
-        el.className = 'rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800';
-        el.textContent = config.labels.handedOver;
+        const el = tile(`<div class="chat-tile-body"><p>${esc(config.labels.handedOver)}</p></div>`, 'is-wide is-notice');
+        el.dataset.handoverCard = '';
+        el.firstElementChild.appendChild(teamLink('chat-slot'));
         return el;
     }
 
@@ -461,15 +457,18 @@ function initBarista() {
         if (thinkingIndicator) {
             thinkingIndicator.hidden = !(busy && ready); // loading the history is not "thinking"
         }
-        document.querySelectorAll('[data-hero-quick-message], [data-ask-ai-button], [data-quick-message]')
+        document.querySelectorAll('[data-hero-quick-message]')
             .forEach((button) => { button.disabled = disabled; });
         if (busy) scrollToBottom();
     }
 
     function showHandedOverBanner() {
         handedOver = true;
-        statusBanner.textContent = config.labels.handedOver;
-        statusBanner.classList.remove('hidden');
+        // The handover card in the log already says it; the banner is for when there is none.
+        if (!messagesEl.querySelector('[data-handover-card]')) {
+            statusBanner.textContent = config.labels.handedOver;
+            statusBanner.classList.remove('hidden');
+        }
         setChatStatus(config.labels.statusWaiting, 'waiting');
         setBusy(busy);
         startPolling();
@@ -541,38 +540,10 @@ function initBarista() {
         }
     }
 
-    function quickMenuCard() {
-        const template = document.querySelector('[data-quick-menu-items]');
-        if (!template) return null;
-
-        const el = document.createElement('div');
-        el.className = 'overflow-hidden rounded-xl border border-stone-200 bg-white';
-
-        const heading = document.createElement('p');
-        heading.className = 'border-b border-stone-100 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-stone-400';
-        heading.textContent = config.labels.menuHeading;
-        el.appendChild(heading);
-
-        const list = document.createElement('div');
-        list.className = 'divide-y divide-stone-100';
-
-        template.content.querySelectorAll('[data-quick-message]').forEach((source) => {
-            const item = document.createElement('button');
-            item.type = 'button';
-            item.className = 'flex w-full items-center justify-between px-3 py-2.5 text-left text-sm text-stone-700 hover:bg-amber-50';
-            item.innerHTML = `<span>${esc(source.textContent)}</span><span class="text-stone-300">›</span>`;
-            item.addEventListener('click', () => sendMessage(source.dataset.quickMessage));
-            list.appendChild(item);
-        });
-
-        el.appendChild(list);
-        return el;
-    }
-
     function staffBubble(text) {
         const el = document.createElement('div');
-        el.className = 'rounded-2xl rounded-bl-sm border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900';
-        el.innerHTML = `<p class="mb-0.5 text-[10px] font-semibold uppercase tracking-wide text-sky-500">${esc(config.labels.staff)}</p>${esc(text)}`;
+        el.className = 'chat-team';
+        el.innerHTML = `<p class="chat-team-name">${esc(config.labels.staff)}</p>${esc(text)}`;
         return el;
     }
 
@@ -609,15 +580,8 @@ function initBarista() {
     function actionChips(actions) {
         if (!actions || !actions.length) return null;
 
-        const itemUrl = (slug) => config.itemUrlTemplate.replace('__SLUG__', encodeURIComponent(slug));
-        const targets = {
-            view_item: [config.labels.viewDetails, (action) => itemUrl(action.item)],
-            staff: [config.labels.staff, () => config.staffUrl],
-        };
-        const chipClass = 'rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50';
-
         const wrap = document.createElement('div');
-        wrap.className = 'flex flex-wrap gap-2 pl-10';
+        wrap.className = 'chat-actions';
 
         actions.forEach((action) => {
             // Booking happens in the conversation itself, so it asks the
@@ -625,19 +589,20 @@ function initBarista() {
             if (action.action === 'reserve') {
                 const button = document.createElement('button');
                 button.type = 'button';
-                button.className = chipClass;
+                button.className = 'chat-slot';
                 button.textContent = config.labels.reserveTable;
                 button.addEventListener('click', () => sendMessage(config.labels.reserveStartQuestion));
                 wrap.appendChild(button);
                 return;
             }
 
-            const target = targets[action.action];
-            if (!target) return;
+            // The staff link lives on the handover card itself.
+            if (action.action !== 'view_item') return;
+
             const link = document.createElement('a');
-            link.href = target[1](action);
-            link.className = chipClass;
-            link.textContent = target[0];
+            link.href = config.itemUrlTemplate.replace('__SLUG__', encodeURIComponent(action.item));
+            link.className = 'chat-slot';
+            link.textContent = config.labels.viewDetails;
             link.addEventListener('click', (event) => {
                 closePanel({ confirmDraft: false, restoreFocus: false });
 
@@ -655,40 +620,19 @@ function initBarista() {
     }
 
     function errorCard(text, err) {
-        const el = document.createElement('div');
-        el.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-900';
-
-        const message = document.createElement('p');
-        message.textContent = err.status === 429 ? config.labels.slow : config.labels.error;
-
-        const actions = document.createElement('div');
-        actions.className = 'mt-3 flex flex-wrap gap-2';
+        const el = tile(`<div class="chat-tile-body"><p>${esc(err.status === 429 ? config.labels.slow : config.labels.error)}</p><div class="chat-pills" data-actions></div></div>`, 'is-wide is-error');
 
         const retry = document.createElement('button');
         retry.type = 'button';
-        retry.className = 'rounded-full bg-stone-900 px-3 py-1.5 text-xs font-medium text-white';
+        retry.className = 'chat-slot';
         retry.textContent = config.labels.retry;
         retry.addEventListener('click', () => {
-            el.remove();
+            el.parentElement.remove();
             sendMessage(text, { retry: true });
         });
 
-        const staff = document.createElement('a');
-        staff.href = config.staffUrl;
-        staff.className = 'rounded-full border border-rose-300 bg-white px-3 py-1.5 text-xs font-medium text-rose-900';
-        staff.textContent = config.labels.staff;
-        staff.addEventListener('click', (event) => {
-            closePanel({ confirmDraft: false, restoreFocus: false });
-
-            if (window.cafeStage) {
-                event.preventDefault();
-                window.cafeStage.leave(staff.href);
-            }
-        });
-
-        actions.append(retry, staff);
-        el.append(message, actions);
-        return el;
+        el.querySelector('[data-actions]').append(retry, teamLink('chat-slot'));
+        return card([el]);
     }
 
     async function sendMessage(text, { retry = false } = {}) {
@@ -728,8 +672,6 @@ function initBarista() {
             guestToken = data.guest_token;
             localStorage.setItem(config.storageKey, guestToken);
             messagesEl.appendChild(bubble('assistant', config.labels.intro));
-            const menu = quickMenuCard();
-            if (menu) messagesEl.appendChild(card([menu]));
             return;
         }
 
@@ -742,8 +684,6 @@ function initBarista() {
 
             if (!data.messages.length) {
                 messagesEl.appendChild(bubble('assistant', config.labels.intro));
-                const menu = quickMenuCard();
-                if (menu) messagesEl.appendChild(card([menu]));
             } else {
                 data.messages.forEach(renderMessage);
             }

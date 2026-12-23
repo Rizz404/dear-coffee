@@ -7,11 +7,11 @@
         @foreach ($seatingAreas as $seatingArea)
             <tr>
                 <td class="px-4 py-3 font-medium text-text">{{ $seatingArea->name }}</td>
-                <td class="px-4 py-3 text-muted">{{ \Illuminate\Support\Str::headline($seatingArea->area_type) }}</td>
-                <td class="px-4 py-3">{{ $seatingArea->min_guests }}–{{ $seatingArea->max_guests }} guests</td>
-                <td class="px-4 py-3">{{ (float) $seatingArea->reservation_fee > 0 ? $cafe->currency.' '.number_format((float) $seatingArea->reservation_fee, 0, ',', '.') : 'Free' }}</td>
-                <td class="px-4 py-3">{{ $seatingArea->images_count }}</td>
-                <td class="px-4 py-3">
+                <td data-label="Type" class="px-4 py-3 text-muted">{{ \Illuminate\Support\Str::headline($seatingArea->area_type) }}</td>
+                <td data-label="Capacity" class="px-4 py-3">{{ $seatingArea->min_guests }}–{{ $seatingArea->max_guests }} guests</td>
+                <td data-label="Fee" class="px-4 py-3">{{ (float) $seatingArea->reservation_fee > 0 ? $cafe->currency.' '.number_format((float) $seatingArea->reservation_fee, 0, ',', '.') : 'Free' }}</td>
+                <td data-label="Images" class="px-4 py-3">{{ $seatingArea->images_count }}</td>
+                <td data-label="Status" class="px-4 py-3">
                     <x-ui.badge :tone="$seatingArea->is_active ? 'success' : 'neutral'">{{ $seatingArea->is_active ? 'Active' : 'Hidden' }}</x-ui.badge>
                 </td>
                 <td class="px-4 py-3 text-right">

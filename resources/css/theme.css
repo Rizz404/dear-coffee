@@ -54,12 +54,19 @@
     --color-focus: var(--color-info);
 }
 
-/* The name of the motif, so admin views can lay a tile without knowing its path. */
+/* Whole tiles with grout between: `round` resizes them so none is cut at an edge. */
 @utility tile-motif {
-    background: url('../images/tiles/bean.svg') center / 3.5rem 3.5rem;
+    background-image: linear-gradient(to right, var(--color-grout) 3px, transparent 3px),
+        linear-gradient(to bottom, var(--color-grout) 3px, transparent 3px), url('../images/tiles/bean.svg');
+    background-size: 3.5rem 3.5rem;
+    background-repeat: round;
 }
 
-/* Large tiles for a whole floor behind a single card. */
 @utility tile-floor {
-    background: url('../images/tiles/bean.svg') center / 11rem 11rem;
+    background-image: linear-gradient(to right, var(--color-grout) 3px, transparent 3px),
+        linear-gradient(to bottom, var(--color-grout) 3px, transparent 3px), url('../images/tiles/bean.svg');
+    background-size: 11rem 11rem;
+    background-repeat: round;
+    background-attachment: fixed;
+    box-shadow: inset -3px -3px 0 var(--color-grout);
 }

@@ -6,7 +6,7 @@
 ])
 
 <div class="overflow-x-auto border-[3px] border-grout bg-surface" tabindex="0">
-    <table class="w-full min-w-[40rem] text-left text-sm">
+    <table class="stack-table w-full text-left text-sm sm:min-w-[40rem]">
         <thead class="border-b-[3px] border-grout bg-surface-muted font-display text-muted">
             <tr>
                 @foreach ($columns as $column)

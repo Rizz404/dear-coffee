@@ -7,9 +7,9 @@
         @foreach ($menuItems as $menuItem)
             <tr>
                 <td class="px-4 py-3 font-medium text-text">{{ $menuItem->name }}@if ($menuItem->is_featured)<x-ui.badge tone="warning" class="ml-2">Featured</x-ui.badge>@endif</td>
-                <td class="px-4 py-3 text-muted">{{ \Illuminate\Support\Str::headline($menuItem->category) }}</td>
-                <td class="px-4 py-3">{{ $cafe->currency }} {{ number_format((float) $menuItem->price, 0, ',', '.') }}</td>
-                <td class="px-4 py-3">
+                <td data-label="Category" class="px-4 py-3 text-muted">{{ \Illuminate\Support\Str::headline($menuItem->category) }}</td>
+                <td data-label="Price" class="px-4 py-3">{{ $cafe->currency }} {{ number_format((float) $menuItem->price, 0, ',', '.') }}</td>
+                <td data-label="Status" class="px-4 py-3">
                     <x-ui.badge :tone="$menuItem->is_active ? 'success' : 'neutral'">{{ $menuItem->is_active ? 'Active' : 'Hidden' }}</x-ui.badge>
                     @if ($menuItem->is_sold_out)
                         <x-ui.badge tone="danger" class="ml-1">Sold out</x-ui.badge>

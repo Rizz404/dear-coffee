@@ -8,9 +8,9 @@
     <x-ui.table :columns="['Category', 'Title', 'Status', '']" :empty="$items->isEmpty()" empty-text="No knowledge base entries yet.">
         @foreach ($items as $item)
             <tr>
-                <td class="px-4 py-3 text-muted">{{ ucfirst($item->category) }}</td>
+                <td data-label="Category" class="px-4 py-3 text-muted">{{ ucfirst($item->category) }}</td>
                 <td class="px-4 py-3 font-medium text-text">{{ $item->title }}</td>
-                <td class="px-4 py-3">
+                <td data-label="Status" class="px-4 py-3">
                     <x-ui.badge :tone="$item->is_active ? 'success' : 'neutral'">{{ $item->is_active ? 'Active' : 'Hidden' }}</x-ui.badge>
                 </td>
                 <td class="px-4 py-3 text-right">
