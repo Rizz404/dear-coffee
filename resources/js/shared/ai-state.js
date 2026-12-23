@@ -1,8 +1,8 @@
 /**
  * The AI character's state: idle, listening, thinking or speaking.
  *
- * The page already marks what the AI is doing with classes (the narrator and the
- * reply voice get `is-speaking`/`is-voicing`, a mic gets `is-listening`); this
+ * The page already marks what the AI is doing with classes (the narrator gets
+ * `is-speaking`, a mic gets `is-listening`); this
  * module watches those, adds what the chat reports through aiState.set(), and
  * publishes the strongest one as `data-ai-state` on the stage:
  * listening > speaking > thinking > idle.
@@ -30,7 +30,7 @@ const MAX_MS = { listening: 30000, thinking: 120000, speaking: 300000 };
 const IDLE_GRACE_MS = 350;
 
 const WATCH = {
-    speaking: '[data-narrator].is-speaking, .is-voicing, [data-chat-voice].is-speaking',
+    speaking: '[data-narrator].is-speaking, [data-chat-voice].is-speaking',
     listening: '[data-chat-mic].is-listening, [data-nav-mic].is-listening, [data-showcase-mic].is-listening',
 };
 
