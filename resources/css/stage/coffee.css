@@ -1,48 +1,68 @@
+/* The coffee machine simulator: flat tile-glaze shapes, the cup filling as the order brews. */
+
+.coffee-number {
+    font: 900 clamp(44px, 6vw, 72px)/1.05 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--green);
+}
+
+.coffee-alert {
+    padding: 12px 16px;
+    border: 1px solid var(--alert-line);
+    border-radius: var(--radius-control);
+    background: var(--alert-soft);
+    color: var(--alert);
+    font-size: 14px;
+}
+
+.coffee-alert[hidden] {
+    display: none;
+}
+
 .coffee-machine {
     position: relative;
-    width: 180px;
-    height: 165px;
-    margin: 24px auto;
+    width: 220px;
+    height: 190px;
+    margin: 22px 0;
+    background: var(--green);
 }
 
 .coffee-machine-spout {
     position: absolute;
     top: 0;
-    left: 30px;
+    left: 50px;
     width: 120px;
-    height: 22px;
-    border-radius: 6px;
-    background: var(--ink);
+    height: 30px;
+    border-radius: 0 0 60px 60px;
+    background: var(--yellow);
 }
 
 .coffee-cup {
     position: absolute;
-    bottom: 15px;
-    left: 35px;
+    bottom: 24px;
+    left: 56px;
     width: 100px;
-    height: 85px;
-    border: 5px solid var(--terra);
-    border-top-width: 3px;
-    border-radius: 5px 5px 28px 28px;
-    background: var(--paper-soft);
+    height: 84px;
+    border-radius: 6px 6px 46px 46px;
+    background: var(--glaze);
 }
 
 .coffee-cup::after {
     content: '';
     position: absolute;
-    top: 8px;
-    right: -32px;
-    width: 28px;
+    top: 10px;
+    right: -26px;
+    width: 26px;
     height: 40px;
-    border: 5px solid var(--terra);
+    border: 7px solid var(--glaze);
     border-left: 0;
-    border-radius: 0 20px 20px 0;
+    border-radius: 0 24px 24px 0;
 }
 
 .coffee-fill {
     position: absolute;
-    inset: 8px 4px 4px;
-    border-radius: 0 0 18px 18px;
+    inset: 8px 7px 7px;
+    border-radius: 2px 2px 40px 40px;
     background: var(--ink);
     transform: scaleY(var(--coffee-progress, 0));
     transform-origin: bottom;
@@ -50,13 +70,13 @@
 }
 
 .coffee-stream {
-    display: none;
     position: absolute;
-    top: 22px;
-    left: 82px;
-    width: 6px;
-    height: 54px;
-    background: var(--terra-deep);
+    top: 30px;
+    left: 106px;
+    display: none;
+    width: 8px;
+    height: 52px;
+    background: var(--yellow);
 }
 
 .coffee-machine[data-state='brewing'] .coffee-stream {
@@ -66,34 +86,35 @@
 
 .coffee-saucer {
     position: absolute;
-    bottom: 7px;
-    left: 20px;
+    bottom: 14px;
+    left: 40px;
     width: 140px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--terra);
+    height: 10px;
+    border-radius: 999px;
+    background: var(--blue);
 }
 
 .coffee-step {
-    padding: 8px 12px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-control);
+    padding: 8px 14px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 999px;
     color: var(--ink-soft);
 }
 
 .coffee-step[aria-current='step'] {
-    border-color: var(--terra);
-    background: var(--terra-soft);
-    color: var(--ink);
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--glaze);
     font-weight: 600;
 }
 
 .coffee-progress {
-    accent-color: var(--terra);
+    max-width: 520px;
+    accent-color: var(--green);
 }
 
 @keyframes coffee-pour {
-    from { opacity: .5; }
+    from { opacity: .55; }
     to { opacity: 1; }
 }
 

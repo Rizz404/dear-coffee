@@ -1,7 +1,6 @@
-{{-- On the seating scenes the side card becomes the area index, so the guest can step between areas without going back. --}}
+{{-- On the seating scenes the bottom row becomes the area index, so the guest can step between areas without going back. --}}
 <aside class="stage-menu" aria-label="{{ $labels['seating_heading'] }}">
-    <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="stage-menu-back"><span aria-hidden="true">‹</span> {{ $stageCopy['explore'] }}</a>
-    <p class="stage-eyebrow">{{ $labels['seating_heading'] }}</p>
+    <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="stage-menu-back">{{ $stageCopy['back'] }}</a>
     <nav class="item-nav">
         @foreach ($seatingAreas as $item)
             <a href="{{ route('cafe.seating-area', ['cafeSlug' => $cafe->slug, 'areaSlug' => $item->slug, 'lang' => $locale]) }}"
@@ -17,5 +16,4 @@
             </a>
         @endforeach
     </nav>
-    <span class="stage-menu-footer">{{ $stageCopy['available'] }} · DEAR COFFEE</span>
 </aside>

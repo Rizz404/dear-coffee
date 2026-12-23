@@ -1,7 +1,8 @@
-<section class="stage-content stage-panel-right @container" aria-label="{{ $wizard['title'] }}">
-    <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="panel-close" aria-label="{{ $stageCopy['back'] }}"><span aria-hidden="true">×</span></a>
-    <p class="stage-eyebrow">{{ $cafe->name }}</p>
-    <h2>{{ $wizard['title'] }}</h2>
+<section class="stage-content @container" aria-label="{{ $wizard['title'] }}">
+    <div class="panel-head">
+        <h2>{{ $wizard['title'] }}</h2>
+        <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="panel-close">{{ $stageCopy['back'] }}</a>
+    </div>
 
     <div class="wizard" data-wizard
         data-quote-url="{{ route('reservation.quote', $cafe->slug) }}"
@@ -122,20 +123,20 @@
 
                 <div class="wizard-actions">
                     <button type="button" class="wizard-secondary" data-wizard-back hidden>{{ $wizard['back'] }}</button>
-                    <button type="button" class="stage-action" data-wizard-next>{{ $wizard['next'] }} <span aria-hidden="true">→</span></button>
+                    <button type="button" class="stage-action" data-wizard-next>{{ $wizard['next'] }}</button>
                     <button type="submit" class="stage-action" data-wizard-submit hidden>{{ $wizard['submit'] }}</button>
                 </div>
             </form>
         </div>
 
         <div class="wizard-done" data-wizard-done hidden>
-            <p class="stage-eyebrow">{{ $wizard['done_title'] }}</p>
+            <h3 class="wizard-done-title">{{ $wizard['done_title'] }}</h3>
             <p class="wizard-reference-label">{{ $wizard['reference'] }}</p>
             <p class="wizard-reference" data-done-reference></p>
             <p class="wizard-status">{{ $wizard['awaiting'] }}</p>
             <p class="mt-4 max-w-md text-sm leading-relaxed text-stone-600">{{ $wizard['done_hint'] }}</p>
             <div class="mt-6 flex flex-wrap gap-3">
-                <a class="stage-action" data-done-whatsapp target="_blank" rel="noopener" hidden>{{ $wizard['send_whatsapp'] }} <span aria-hidden="true">↗</span></a>
+                <a class="stage-action" data-done-whatsapp target="_blank" rel="noopener" hidden>{{ $wizard['send_whatsapp'] }}</a>
                 <a class="wizard-secondary" data-done-phone hidden>{{ $wizard['call_cafe'] }}</a>
                 <a class="wizard-secondary" data-done-email hidden>{{ $wizard['email_cafe'] }}</a>
             </div>

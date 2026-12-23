@@ -1,9 +1,8 @@
-{{-- On the menu scenes the side card becomes the menu index, so the guest can step between dishes without going back. --}}
+{{-- On the menu scenes the bottom row becomes the menu index, so the guest can step between dishes without going back. --}}
 <aside class="stage-menu" aria-label="{{ $labels['menu_heading'] }}">
-    <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="stage-menu-back"><span aria-hidden="true">‹</span> {{ $stageCopy['explore'] }}</a>
-    <p class="stage-eyebrow">{{ $labels['menu_heading'] }}</p>
+    <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="stage-menu-back">{{ $stageCopy['back'] }}</a>
     @if ($lastOrder = session('coffee_orders.'.$cafe->id))
-        <a href="{{ route('coffee-orders.show', ['cafeSlug' => $cafe->slug, 'reference' => $lastOrder, 'lang' => $locale]) }}" class="stage-menu-back">{{ __('coffee.track') }} →</a>
+        <a href="{{ route('coffee-orders.show', ['cafeSlug' => $cafe->slug, 'reference' => $lastOrder, 'lang' => $locale]) }}" class="stage-menu-back stage-menu-track">{{ __('coffee.track') }}</a>
     @endif
     <nav class="item-nav">
         @foreach ($menuItems->groupBy('category') as $category => $group)
@@ -23,5 +22,4 @@
             @endforeach
         @endforeach
     </nav>
-    <span class="stage-menu-footer">{{ $stageCopy['available'] }} · DEAR COFFEE</span>
 </aside>

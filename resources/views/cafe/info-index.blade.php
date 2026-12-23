@@ -11,11 +11,12 @@
 @endphp
 <x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :nav-items="$navItems" :terms="$terms" :nav="false" :title="$labels['info_heading'].' · '.$cafe->name">
     <div class="stage-panels">
-        <section class="stage-content info-panel @container" aria-label="{{ $labels['info_heading'] }}">
-            <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="panel-close" aria-label="{{ $stageCopy['back'] }}"><span aria-hidden="true">×</span></a>
-            <p class="stage-eyebrow">{{ $cafe->name }}</p>
-            <h2>{{ $labels['info_heading'] }}</h2>
-            @include('cafe.narrator', ['text' => $sceneNarrations['info'], 'key' => 'info', 'inline' => true])
+        <section class="stage-content @container" aria-label="{{ $labels['info_heading'] }}">
+            <div class="panel-head">
+                <h2>{{ $labels['info_heading'] }}</h2>
+                <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="panel-close">{{ $stageCopy['back'] }}</a>
+            </div>
+            @include('cafe.narrator', ['text' => $sceneNarrations['info']])
 
             @if ($about)
                 <p class="mt-4 leading-relaxed text-stone-600">{{ $about }}</p>
@@ -27,7 +28,6 @@
                     <span class="info-stay-label">{{ $stageCopy['opens'] }}</span>
                     <span class="info-stay-time">{{ substr($cafe->opening_time ?? '', 0, 5) ?: '—' }}</span>
                 </div>
-                <div class="info-stay-divider" aria-hidden="true"></div>
                 <div class="info-stay-item">
                     <span class="info-stay-label">{{ $stageCopy['closes'] }}</span>
                     <span class="info-stay-time">{{ substr($cafe->closing_time ?? '', 0, 5) ?: '—' }}</span>
@@ -69,7 +69,7 @@
                                 <div class="info-list">
                                     @foreach ($infoItems[$category] as $item)
                                         <details class="info-row">
-                                            <summary><span>{{ $item->translatedTitle($locale) }}</span><span aria-hidden="true" class="info-row-chevron">›</span></summary>
+                                            <summary><span>{{ $item->translatedTitle($locale) }}</span></summary>
                                             <p>{{ $item->translatedBody($locale) }}</p>
                                         </details>
                                     @endforeach
@@ -84,14 +84,14 @@
                 <div class="info-list">
                     @foreach ($infoItems[$only] as $item)
                         <details class="info-row">
-                            <summary><span>{{ $item->translatedTitle($locale) }}</span><span aria-hidden="true" class="info-row-chevron">›</span></summary>
+                            <summary><span>{{ $item->translatedTitle($locale) }}</span></summary>
                             <p>{{ $item->translatedBody($locale) }}</p>
                         </details>
                     @endforeach
                 </div>
             @endif
 
-            <button type="button" data-hero-quick-message="{{ $labels['nav_info_q'] }}" class="stage-action mt-8">{{ $stageCopy['info_ask'] }} <span aria-hidden="true">↗</span></button>
+            <button type="button" data-hero-quick-message="{{ $labels['nav_info_q'] }}" class="stage-action mt-8">{{ $stageCopy['info_ask'] }}</button>
         </section>
     </div>
 </x-cafe-stage>
