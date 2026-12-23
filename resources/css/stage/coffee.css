@@ -19,11 +19,27 @@
     display: none;
 }
 
+.coffee-layout {
+    display: grid;
+    gap: 8px 32px;
+}
+
+@container (min-width: 36rem) {
+    .coffee-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .coffee-layout > :first-child {
+        grid-column: 1 / -1;
+    }
+}
+
 .coffee-machine {
     position: relative;
     width: 220px;
     height: 190px;
-    margin: 22px 0;
+    margin: 16px 0;
     background: var(--green);
 }
 
@@ -109,8 +125,26 @@
 }
 
 .coffee-progress {
+    appearance: none;
+    height: 14px;
     max-width: 520px;
-    accent-color: var(--green);
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: var(--glaze-soft);
+}
+
+.coffee-progress::-webkit-progress-bar {
+    background: var(--glaze-soft);
+}
+
+.coffee-progress::-webkit-progress-value {
+    background: var(--green);
+    transition: width .6s ease;
+}
+
+.coffee-progress::-moz-progress-bar {
+    background: var(--green);
 }
 
 @keyframes coffee-pour {

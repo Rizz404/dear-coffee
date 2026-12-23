@@ -1,6 +1,6 @@
-<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :nav-items="$navItems" :terms="$terms" :title="__('coffee.title').' · '.$cafe->name">
+<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :nav-items="$navItems" :terms="$terms" :nav="false" :title="__('coffee.title').' · '.$cafe->name">
     <div class="stage-panels">
-        <section class="stage-content" aria-label="{{ __('coffee.title') }}">
+        <section class="stage-content @container" aria-label="{{ __('coffee.title') }}">
             <div class="panel-head">
                 <h2>{{ __('coffee.simulation') }}</h2>
                 <a href="{{ route('cafe.menu', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" class="panel-close">{{ __('coffee.back') }}</a>
@@ -24,10 +24,13 @@
                     data-ready="{{ __('coffee.ready') }}"
                     data-retry="{{ __('coffee.retry') }}"
                     data-expired="{{ __('coffee.expired') }}">
+                    <div class="coffee-layout">
+                    <div>
                     <p class="mt-6 text-sm text-stone-500">{{ __('coffee.number') }}</p>
                     <p class="coffee-number">{{ $snapshot['number'] }}</p>
                     <p class="mt-3 font-semibold">{{ $order->item_name }}</p>
                     <p class="mt-1 text-sm text-stone-600">{{ __('coffee.one_cup') }} · {{ $order->currency }} {{ number_format((float) $order->price, 2, ',', '.') }}</p>
+                    </div>
 
                     <div class="coffee-machine" data-state="{{ $snapshot['status'] }}" style="--coffee-progress: {{ $snapshot['progress'] / 100 }}" aria-hidden="true">
                         <span class="coffee-machine-spout"></span>
@@ -36,6 +39,7 @@
                         <span class="coffee-saucer"></span>
                     </div>
 
+                    <div>
                     <ol class="mt-5 flex flex-wrap gap-3 text-sm" aria-label="{{ __('coffee.progress') }}">
                         @foreach (['queued', 'brewing', 'ready'] as $step)
                             <li data-coffee-step="{{ $step }}" @if($snapshot['status'] === $step) aria-current="step" @endif class="coffee-step">{{ __('coffee.'.$step) }}</li>
@@ -49,6 +53,8 @@
                     <p class="mt-3 text-sm" data-coffee-ready @if($snapshot['status'] !== 'ready') hidden @endif>{{ __('coffee.ready_note') }}</p>
                     <p class="mt-3 coffee-alert" data-coffee-error role="alert" hidden></p>
                     <noscript><p class="mt-3 text-sm">{{ __('coffee.retry') }}</p></noscript>
+                    </div>
+                    </div>
                 </div>
             @else
                 <h3 class="mt-6 text-xl font-bold">{{ __('coffee.summary') }}</h3>
