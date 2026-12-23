@@ -407,10 +407,21 @@
     flex-direction: row;
 }
 
+.chat-tile.is-row {
+    flex: 1 1 250px;
+    flex-direction: row;
+}
+
 .chat-tile-photo {
     width: 100%;
     height: 112px;
     object-fit: cover;
+}
+
+.chat-tile.is-row .chat-tile-photo {
+    width: 92px;
+    height: auto;
+    flex-shrink: 0;
 }
 
 .chat-tile.is-wide .chat-tile-photo {

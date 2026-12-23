@@ -287,7 +287,7 @@ function initBarista() {
                 ${tags || item.is_sold_out ? `<p class="chat-pills">${item.is_sold_out ? pill(config.labels.soldOut, 'alert') : ''}${tags}</p>` : ''}
                 <button type="button" class="chat-tile-button" data-detail-slug="${esc(item.menu_item_slug)}">${esc(config.labels.viewDetails)}</button>
             </div>
-        `);
+        `, 'is-row');
         el.querySelector('[data-detail-slug]').addEventListener('click', () => {
             sendMessage(config.labels.itemDetailsQuestion.replace(':item', item.name));
         });
