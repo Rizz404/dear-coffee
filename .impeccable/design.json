@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T18:41:21.553Z",
+  "title": "Design System: Dear Coffee",
+  "extensions": {
+    "colorMeta": {
+      "tile-green": {
+        "role": "primary",
+        "displayName": "Tile Green",
+        "canonical": "#0e5a47",
+        "tonalRamp": [
+          "oklch(15% 0.035 171.0)",
+          "oklch(27% 0.058 171.0)",
+          "oklch(38% 0.077 171.0)",
+          "oklch(50% 0.077 171.0)",
+          "oklch(62% 0.077 171.0)",
+          "oklch(73% 0.077 171.0)",
+          "oklch(84% 0.058 171.0)",
+          "oklch(95% 0.035 171.0)"
+        ]
+      },
+      "tile-green-deep": {
+        "role": "primary",
+        "displayName": "Deep Green",
+        "canonical": "#093f32",
+        "tonalRamp": [
+          "oklch(15% 0.026 172.2)",
+          "oklch(27% 0.044 172.2)",
+          "oklch(38% 0.059 172.2)",
+          "oklch(50% 0.059 172.2)",
+          "oklch(62% 0.059 172.2)",
+          "oklch(73% 0.059 172.2)",
+          "oklch(84% 0.044 172.2)",
+          "oklch(95% 0.026 172.2)"
+        ]
+      },
+      "green-wash": {
+        "role": "primary",
+        "displayName": "Green Wash",
+        "canonical": "#d8e8e0",
+        "tonalRamp": [
+          "oklch(15% 0.009 164.6)",
+          "oklch(27% 0.015 164.6)",
+          "oklch(38% 0.020 164.6)",
+          "oklch(50% 0.020 164.6)",
+          "oklch(62% 0.020 164.6)",
+          "oklch(73% 0.020 164.6)",
+          "oklch(84% 0.015 164.6)",
+          "oklch(95% 0.009 164.6)"
+        ]
+      },
+      "turmeric": {
+        "role": "secondary",
+        "displayName": "Turmeric",
+        "canonical": "#e8a91d",
+        "tonalRamp": [
+          "oklch(15% 0.069 80.4)",
+          "oklch(27% 0.116 80.4)",
+          "oklch(38% 0.154 80.4)",
+          "oklch(50% 0.154 80.4)",
+          "oklch(62% 0.154 80.4)",
+          "oklch(73% 0.154 80.4)",
+          "oklch(84% 0.116 80.4)",
+          "oklch(95% 0.069 80.4)"
+        ]
+      },
+      "turmeric-deep": {
+        "role": "secondary",
+        "displayName": "Turmeric Deep",
+        "canonical": "#cf9310",
+        "tonalRamp": [
+          "oklch(15% 0.064 78.8)",
+          "oklch(27% 0.107 78.8)",
+          "oklch(38% 0.143 78.8)",
+          "oklch(50% 0.143 78.8)",
+          "oklch(62% 0.143 78.8)",
+          "oklch(73% 0.143 78.8)",
+          "oklch(84% 0.107 78.8)",
+          "oklch(95% 0.064 78.8)"
+        ]
+      },
+      "cobalt": {
+        "role": "tertiary",
+        "displayName": "Cobalt",
+        "canonical": "#2440a8",
+        "tonalRamp": [
+          "oklch(15% 0.077 267.0)",
+          "oklch(27% 0.128 267.0)",
+          "oklch(38% 0.170 267.0)",
+          "oklch(50% 0.170 267.0)",
+          "oklch(62% 0.170 267.0)",
+          "oklch(73% 0.170 267.0)",
+          "oklch(84% 0.128 267.0)",
+          "oklch(95% 0.077 267.0)"
+        ]
+      },
+      "cobalt-wash": {
+        "role": "tertiary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#e1e5f6",
+        "tonalRamp": [
+          "oklch(15% 0.011 275.4)",
+          "oklch(27% 0.018 275.4)",
+          "oklch(38% 0.023 275.4)",
+          "oklch(50% 0.023 275.4)",
+          "oklch(62% 0.023 275.4)",
+          "oklch(73% 0.023 275.4)",
+          "oklch(84% 0.018 275.4)",
+          "oklch(95% 0.011 275.4)"
+        ]
+      },
+      "glaze": {
+        "role": "neutral",
+        "displayName": "Glaze White",
+        "canonical": "#f4f6f2",
+        "tonalRamp": [
+          "oklch(15% 0.003 128.5)",
+          "oklch(27% 0.004 128.5)",
+          "oklch(38% 0.006 128.5)",
+          "oklch(50% 0.006 128.5)",
+          "oklch(62% 0.006 128.5)",
+          "oklch(73% 0.006 128.5)",
+          "oklch(84% 0.004 128.5)",
+          "oklch(95% 0.003 128.5)"
+        ]
+      },
+      "glaze-soft": {
+        "role": "neutral",
+        "displayName": "Soft Glaze",
+        "canonical": "#e3ebe6",
+        "tonalRamp": [
+          "oklch(15% 0.005 158.8)",
+          "oklch(27% 0.008 158.8)",
+          "oklch(38% 0.011 158.8)",
+          "oklch(50% 0.011 158.8)",
+          "oklch(62% 0.011 158.8)",
+          "oklch(73% 0.011 158.8)",
+          "oklch(84% 0.008 158.8)",
+          "oklch(95% 0.005 158.8)"
+        ]
+      },
+      "grout": {
+        "role": "neutral",
+        "displayName": "Grout",
+        "canonical": "#c3cdc7",
+        "tonalRamp": [
+          "oklch(15% 0.006 159.9)",
+          "oklch(27% 0.010 159.9)",
+          "oklch(38% 0.014 159.9)",
+          "oklch(50% 0.014 159.9)",
+          "oklch(62% 0.014 159.9)",
+          "oklch(73% 0.014 159.9)",
+          "oklch(84% 0.010 159.9)",
+          "oklch(95% 0.006 159.9)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#dfe6e2",
+        "tonalRamp": [
+          "oklch(15% 0.004 161.3)",
+          "oklch(27% 0.007 161.3)",
+          "oklch(38% 0.009 161.3)",
+          "oklch(50% 0.009 161.3)",
+          "oklch(62% 0.009 161.3)",
+          "oklch(73% 0.009 161.3)",
+          "oklch(84% 0.007 161.3)",
+          "oklch(95% 0.004 161.3)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14241f",
+        "tonalRamp": [
+          "oklch(15% 0.011 172.6)",
+          "oklch(27% 0.018 172.6)",
+          "oklch(38% 0.024 172.6)",
+          "oklch(50% 0.024 172.6)",
+          "oklch(62% 0.024 172.6)",
+          "oklch(73% 0.024 172.6)",
+          "oklch(84% 0.018 172.6)",
+          "oklch(95% 0.011 172.6)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#40524b",
+        "tonalRamp": [
+          "oklch(15% 0.011 169.4)",
+          "oklch(27% 0.019 169.4)",
+          "oklch(38% 0.025 169.4)",
+          "oklch(50% 0.025 169.4)",
+          "oklch(62% 0.025 169.4)",
+          "oklch(73% 0.025 169.4)",
+          "oklch(84% 0.019 169.4)",
+          "oklch(95% 0.011 169.4)"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#56665f",
+        "tonalRamp": [
+          "oklch(15% 0.010 167.2)",
+          "oklch(27% 0.017 167.2)",
+          "oklch(38% 0.022 167.2)",
+          "oklch(50% 0.022 167.2)",
+          "oklch(62% 0.022 167.2)",
+          "oklch(73% 0.022 167.2)",
+          "oklch(84% 0.017 167.2)",
+          "oklch(95% 0.010 167.2)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#a9b8b0",
+        "tonalRamp": [
+          "oklch(15% 0.009 162.8)",
+          "oklch(27% 0.015 162.8)",
+          "oklch(38% 0.020 162.8)",
+          "oklch(50% 0.020 162.8)",
+          "oklch(62% 0.020 162.8)",
+          "oklch(73% 0.020 162.8)",
+          "oklch(84% 0.015 162.8)",
+          "oklch(95% 0.009 162.8)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Border Strong",
+        "canonical": "#8ea198",
+        "tonalRamp": [
+          "oklch(15% 0.011 165.5)",
+          "oklch(27% 0.019 165.5)",
+          "oklch(38% 0.025 165.5)",
+          "oklch(50% 0.025 165.5)",
+          "oklch(62% 0.025 165.5)",
+          "oklch(73% 0.025 165.5)",
+          "oklch(84% 0.019 165.5)",
+          "oklch(95% 0.011 165.5)"
+        ]
+      },
+      "chili": {
+        "role": "status",
+        "displayName": "Chili",
+        "canonical": "#a3302a",
+        "tonalRamp": [
+          "oklch(15% 0.068 27.4)",
+          "oklch(27% 0.114 27.4)",
+          "oklch(38% 0.152 27.4)",
+          "oklch(50% 0.152 27.4)",
+          "oklch(62% 0.152 27.4)",
+          "oklch(73% 0.152 27.4)",
+          "oklch(84% 0.114 27.4)",
+          "oklch(95% 0.068 27.4)"
+        ]
+      },
+      "chili-wash": {
+        "role": "status",
+        "displayName": "Chili Wash",
+        "canonical": "#fbeae8",
+        "tonalRamp": [
+          "oklch(15% 0.008 25.6)",
+          "oklch(27% 0.014 25.6)",
+          "oklch(38% 0.019 25.6)",
+          "oklch(50% 0.019 25.6)",
+          "oklch(62% 0.019 25.6)",
+          "oklch(73% 0.019 25.6)",
+          "oklch(84% 0.014 25.6)",
+          "oklch(95% 0.008 25.6)"
+        ]
+      },
+      "chili-line": {
+        "role": "status",
+        "displayName": "Chili Line",
+        "canonical": "#e5b3ae",
+        "tonalRamp": [
+          "oklch(15% 0.027 25.0)",
+          "oklch(27% 0.044 25.0)",
+          "oklch(38% 0.059 25.0)",
+          "oklch(50% 0.059 25.0)",
+          "oklch(62% 0.059 25.0)",
+          "oklch(73% 0.059 25.0)",
+          "oklch(84% 0.044 25.0)",
+          "oklch(95% 0.027 25.0)"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "#6b4a05",
+        "tonalRamp": [
+          "oklch(15% 0.040 78.5)",
+          "oklch(27% 0.066 78.5)",
+          "oklch(38% 0.088 78.5)",
+          "oklch(50% 0.088 78.5)",
+          "oklch(62% 0.088 78.5)",
+          "oklch(73% 0.088 78.5)",
+          "oklch(84% 0.066 78.5)",
+          "oklch(95% 0.040 78.5)"
+        ]
+      },
+      "warning-wash": {
+        "role": "status",
+        "displayName": "Warning Wash",
+        "canonical": "#fbf0d3",
+        "tonalRamp": [
+          "oklch(15% 0.018 89.7)",
+          "oklch(27% 0.030 89.7)",
+          "oklch(38% 0.040 89.7)",
+          "oklch(50% 0.040 89.7)",
+          "oklch(62% 0.040 89.7)",
+          "oklch(73% 0.040 89.7)",
+          "oklch(84% 0.030 89.7)",
+          "oklch(95% 0.018 89.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-hero": {
+        "displayName": "Display Hero",
+        "purpose": "Cafe name on the opening floor."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Greeting heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Scene and panel titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Navigation tiles."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Result, dish and facility names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Conversation and copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence-case labels and status."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-cine",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Tile laying, quarter-turn, bubbles and label rise."
+      },
+      {
+        "name": "tile-lay",
+        "value": ".45s, 45ms stagger",
+        "purpose": "Tiles laid once on arrival."
+      },
+      {
+        "name": "quarter-turn",
+        "value": ".7s, 90ms stagger",
+        "purpose": "Motif tiles while the barista listens or thinks."
+      },
+      {
+        "name": "bubble-in",
+        "value": ".32s",
+        "purpose": "New chat messages."
+      },
+      {
+        "name": "state",
+        "value": ".2s",
+        "purpose": "Hover and selected colour changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stage",
+        "value": "900px"
+      },
+      {
+        "name": "stage-short",
+        "value": "720px (max-height, from 900px wide)"
+      },
+      {
+        "name": "stack-table",
+        "value": "40rem"
+      },
+      {
+        "name": "admin-sidebar",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Send Button",
+      "kind": "button",
+      "refersTo": "button-send",
+      "description": "Guest primary action inside the composer.",
+      "html": "<button class=\"ds-send\">Send</button>",
+      "css": ".ds-send{min-height:50px;padding:0 26px;border:0;border-radius:9px;background:#e8a91d;color:#14241f;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s}.ds-send:hover{background:#cf9310}.ds-send:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+    },
+    {
+      "name": "Admin Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined admin action on glaze.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary{min-height:44px;padding:8px 16px;border:1.5px solid #8ea198;border-radius:9px;background:#f4f6f2;color:#14241f;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:14px;cursor:pointer}.ds-btn-secondary:hover{background:#e3ebe6}.ds-btn-secondary:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+    },
+    {
+      "name": "Composer",
+      "kind": "input",
+      "refersTo": "composer",
+      "description": "The message field laid over the foot of the chat tile.",
+      "html": "<form class=\"ds-composer\" onsubmit=\"return false\"><input aria-label=\"Message\" placeholder=\"Ask the barista\"><button type=\"button\">Send</button></form>",
+      "css": ".ds-composer{display:flex;align-items:center;gap:8px;min-height:66px;padding:6px 6px 6px 18px;border:2px solid #14241f;border-radius:14px;background:#f4f6f2}.ds-composer:focus-within{border-color:#2440a8;outline:3px solid #e1e5f6}.ds-composer input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#14241f;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-size:17px}.ds-composer button{min-height:50px;padding:0 26px;border:0;border-radius:9px;background:#e8a91d;color:#14241f;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:16px}.ds-composer button:hover{background:#cf9310}"
+    },
+    {
+      "name": "Starter Chip",
+      "kind": "chip",
+      "refersTo": "chip-starter",
+      "description": "Ready-made first question above the composer.",
+      "html": "<button class=\"ds-chip\">See the menu</button>",
+      "css": ".ds-chip{min-height:36px;padding:0 15px;border:1.5px solid #14241f;border-radius:999px;background:#f4f6f2;color:#14241f;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,color .2s}.ds-chip:hover{background:#14241f;color:#f4f6f2}.ds-chip:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+    },
+    {
+      "name": "Navigation Tiles",
+      "kind": "nav",
+      "refersTo": "nav-tile",
+      "description": "Bottom row of destinations separated by grout; current in green, reservation wide in turmeric.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Menu</a><a href=\"#\">Seating</a><a href=\"#\" data-key=\"reservation\">Reserve a table</a></nav>",
+      "css": ".ds-nav{display:grid;grid-template-columns:1fr 1fr 2fr;gap:3px;padding:3px;background:#c3cdc7}.ds-nav a{display:flex;align-items:flex-end;min-height:110px;padding:18px;background:#f4f6f2;color:#14241f;text-decoration:none;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:20px;line-height:1.08;transition:background .2s,padding .3s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover{padding-bottom:26px;background:#d8e8e0}.ds-nav a[aria-current]{background:#0e5a47;color:#f4f6f2}.ds-nav a[data-key=reservation]{align-items:center;justify-content:center;background:#e8a91d;color:#14241f}.ds-nav a[data-key=reservation]:hover{padding-bottom:18px;background:#cf9310}.ds-nav a:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+    },
+    {
+      "name": "Scene Head",
+      "kind": "custom",
+      "refersTo": "title-tile",
+      "description": "Green title tile with the turmeric back tile under it.",
+      "html": "<div class=\"ds-head\"><h2>Cafe information</h2><a href=\"#\">Back to the counter</a></div>",
+      "css": ".ds-head{display:flex;flex-direction:column;gap:3px;border-bottom:3px solid #c3cdc7;background:#c3cdc7}.ds-head h2{margin:0;padding:28px 30px 20px;background:#0e5a47;color:#f4f6f2;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:36px;line-height:1.08;letter-spacing:-.02em}.ds-head a{display:flex;align-items:center;min-height:44px;padding:8px 30px;background:#e8a91d;color:#14241f;text-decoration:none;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:15px}.ds-head a:hover{background:#cf9310}.ds-head a:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+    },
+    {
+      "name": "Chat Bubbles",
+      "kind": "custom",
+      "refersTo": "bubble-barista",
+      "description": "Barista and guest speech on the plain chat tile.",
+      "html": "<div class=\"ds-log\"><p class=\"ds-say\">What can I get you?</p><p class=\"ds-me\">Which seats are quiet?</p></div>",
+      "css": ".ds-log{display:flex;flex-direction:column;gap:12px;padding:16px;background:#f4f6f2;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.55}.ds-log p{max-width:85%;margin:0;padding:12px 18px;border-radius:14px}.ds-say{align-self:flex-start;background:#e3ebe6;color:#14241f}.ds-me{align-self:flex-end;background:#2440a8;color:#f4f6f2}"
+    },
+    {
+      "name": "Result Tiles",
+      "kind": "card",
+      "refersTo": "result-tile",
+      "description": "Tool results as square tiles with grout between.",
+      "html": "<div class=\"ds-tiles\"><div class=\"ds-tile\"><strong>Window seat</strong><span>For two guests</span><button>View details</button></div><div class=\"ds-tile ds-done\"><strong>Request received</strong><span>A person will confirm it.</span></div></div>",
+      "css": ".ds-tiles{display:flex;flex-wrap:wrap;gap:3px;border:3px solid #c3cdc7;background:#c3cdc7}.ds-tile{display:flex;flex:1 1 150px;flex-direction:column;gap:5px;padding:12px 14px;background:#f4f6f2;color:#14241f;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.5}.ds-tile strong{font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-size:16px}.ds-tile button{margin-top:6px;min-height:40px;border:1.5px solid #14241f;border-radius:9px;background:#f4f6f2;font-weight:600;font-size:13px;cursor:pointer}.ds-tile button:hover{background:#d8e8e0}.ds-done{background:#0e5a47;color:#f4f6f2}.ds-tile button:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+    },
+    {
+      "name": "Motif Tile",
+      "kind": "custom",
+      "description": "Bean tile that quarter-turns while the barista listens or thinks (shown here on hover).",
+      "html": "<div class=\"ds-motif\"><svg viewBox=\"0 0 200 200\" width=\"96\" height=\"96\" aria-hidden=\"true\"><rect width=\"200\" height=\"200\" fill=\"#f4f6f2\"/><path fill=\"#e8a91d\" d=\"M0 0h58A58 58 0 0 1 0 58zM200 200h-58a58 58 0 0 1 58-58z\"/><path fill=\"#0e5a47\" d=\"M200 0v58a58 58 0 0 1-58-58zM0 200v-58a58 58 0 0 1 58 58z\"/><ellipse cx=\"100\" cy=\"50\" rx=\"24\" ry=\"38\" fill=\"#0e5a47\"/><ellipse cx=\"100\" cy=\"150\" rx=\"24\" ry=\"38\" fill=\"#0e5a47\"/><ellipse cx=\"150\" cy=\"100\" rx=\"38\" ry=\"24\" fill=\"#2440a8\"/><ellipse cx=\"50\" cy=\"100\" rx=\"38\" ry=\"24\" fill=\"#2440a8\"/><path d=\"M100 14c-14 20 14 52 0 72M100 114c-14 20 14 52 0 72M114 100c20-14 52 14 72 0M14 100c20-14 52 14 72 0\" fill=\"none\" stroke=\"#f4f6f2\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"11\" fill=\"#e8a91d\"/></svg></div>",
+      "css": ".ds-motif{display:inline-block;width:96px;height:96px}.ds-motif svg{display:block;transition:rotate .7s cubic-bezier(.16,1,.3,1)}.ds-motif:hover svg{rotate:90deg}@media (prefers-reduced-motion:reduce){.ds-motif svg{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lantai Tegel",
+    "overview": "The cafe is its own cement-tile floor, and the conversation is the one large plain tile laid into it. The system takes its material from tegel kunci: square fields of flat glaze colour, thin grey-green grout between them, and authored vector motifs built from coffee beans and quarter circles. Glaze white, deep green, turmeric yellow and cobalt blue carry everything; there is no second decorative layer on top.\n\nThe guest stage is one full screen divided on a tile grid. It is dense in structure and calm inside each tile: a tile holds one thing (a name, a greeting, a conversation, a destination) and its edge is the grout around it. The admin panel is the same floor at working density, with the same palette, faces and grout, but ordinary tables and forms inside the tiles.\n\nMenu, seating and scene illustrations in `public/images` are inherited from the base project. They sit inside tiles and are not part of the palette; do not sample colours from them.",
+    "keyCharacteristics": [
+      "Square tiles separated by 3px grout; flat colour, no drop shadows.",
+      "Conversation is the largest plain glaze tile; everything else is arranged around it.",
+      "Two motif tiles (bean, cup) drawn in the same five colours as the interface.",
+      "Heavy Red Hat Display headings set directly on solid tiles.",
+      "Motif tiles quarter-turn while the barista is listening or thinking, then settle."
+    ],
+    "rules": [
+      {
+        "name": "The Two Token Files Rule",
+        "body": "Guest and admin share the palette but keep separate files. Guest colours live in `resources/css/stage/tokens.css` and are repeated inside `resources/images/tiles/{bean,cup}.svg`; the guest stage is exempt from `npm run lint:ui`. Admin and UI-kit colours come only from `resources/css/theme.css`. A palette change touches both files and both motifs.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Yellow Rule",
+        "body": "Text on Turmeric is Ink. Text on Tile Green or Cobalt is Glaze White.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Languages Rule",
+        "body": "Every guest text style must hold Indonesian, English and Japanese: keep the Japanese fallbacks, let Japanese wrap by phrase, and give tiles room to wrap instead of fixing a line.",
+        "section": "typography"
+      },
+      {
+        "name": "The Grout Rule",
+        "body": "Tiles are separated by 3px of grout, never by shadow or floating margin. One-pixel hairlines are for rows inside a tile.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build a new surface as tiles on grout, one job per tile.",
+      "**Do** keep the conversation on the largest plain glaze tile wherever the chat is docked.",
+      "**Do** use Turmeric for the step forward and Cobalt for focus and the guest's voice.",
+      "**Do** draw new motifs as flat vectors from beans and quarter circles in the five motif colours, and check they join edge to edge.",
+      "**Do** take admin colours from `resources/css/theme.css` and guest colours from `resources/css/stage/tokens.css`.",
+      "**Do** give entrance, turning and looping motion a reduced-motion fallback."
+    ],
+    "donts": [
+      "**Don't** add drop shadows or decorative gradients.",
+      "**Don't** round the corners of a tile.",
+      "**Don't** set Turmeric text on a light surface.",
+      "**Don't** fill the palette out with colours sampled from the inherited illustrations.",
+      "**Don't** reduce the cafe to a hero photo with a chat widget in the corner."
+    ]
+  }
+}
