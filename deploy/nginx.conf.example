@@ -1,4 +1,4 @@
-# Cafe AI — nginx site template.
+# Dear Coffee — nginx site template.
 # Replace cafe.example.com, certificate paths, the release path, and the
 # PHP-FPM socket. Only public/index.php is executed; dotfiles and .env are
 # never served. fastcgi_read_timeout (100 s) matches the 100 s Cloudflare gives
@@ -22,7 +22,7 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_session_cache shared:SSL:10m;
 
-    root /var/www/cafe-ai/current/public;
+    root /var/www/dear-coffee/current/public;
     index index.php;
     charset utf-8;
     client_max_body_size 2m;

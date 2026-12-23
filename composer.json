@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "rizz404/dear-coffee",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Dear Coffee: a demo cafe website where an AI barista conversation leads the experience.",
+    "keywords": ["laravel", "cafe", "ai-chat"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

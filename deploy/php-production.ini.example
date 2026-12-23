@@ -1,5 +1,5 @@
-; Cafe AI — PHP 8.4 production overrides.
-; Install as e.g. /etc/php/8.4/fpm/conf.d/99-cafe-ai.ini and the same for the
+; Dear Coffee — PHP 8.4 production overrides.
+; Install as e.g. /etc/php/8.4/fpm/conf.d/99-dear-coffee.ini and the same for the
 ; CLI (scheduler/worker).
 
 memory_limit = 256M
