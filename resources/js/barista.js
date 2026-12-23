@@ -8,7 +8,6 @@
 import { getJson, postJson } from './shared/api.js';
 import { renderChatText } from './shared/chat-text.js';
 import { escapeHtml } from './shared/dom.js';
-import { aiState } from './shared/ai-state.js';
 
 function initBarista() {
     const root = document.getElementById('barista-app');
@@ -96,7 +95,11 @@ function initBarista() {
     let handedOver = false;
     let knownMessageCount = 0;
     let pollTimer = null;
-    let isOpen = false;
+    // The conversation is part of the floor on wide screens and on the counter; elsewhere a button opens it.
+    const wideScreen = window.matchMedia('(min-width: 900px)');
+    const onCounter = document.querySelector('[data-stage]')?.dataset.scene === 'home';
+    const isDocked = () => onCounter || wideScreen.matches;
+    let isOpen = isDocked();
     let draftDialogOpen = false;
 
     function setChatStatus(text, tone = '') {
@@ -152,6 +155,8 @@ function initBarista() {
     }
 
     function closePanel({ confirmDraft = true, restoreFocus = true } = {}) {
+        if (isDocked()) return;
+
         if (confirmDraft && inputEl?.value.trim()) {
             showDraftDialog();
             return;
@@ -178,6 +183,10 @@ function initBarista() {
         if (isOpen) closePanel();
     });
     syncPanelState();
+    wideScreen.addEventListener('change', () => {
+        isOpen = isDocked();
+        syncPanelState();
+    });
 
     const numberLocale = config.locale === 'ja' ? 'ja-JP' : config.locale === 'en' ? 'en-US' : 'id-ID';
 
@@ -233,10 +242,10 @@ function initBarista() {
 
         const inner = document.createElement('div');
         if (role === 'guest') {
-            inner.className = 'max-w-[85%] rounded-2xl rounded-br-sm bg-stone-900 px-3 py-2 text-sm text-white';
+            inner.className = 'chat-me';
             inner.textContent = text;
         } else {
-            inner.className = 'chat-prose max-w-[85%] rounded-2xl rounded-bl-sm bg-stone-100 px-3 py-2 text-sm text-stone-900';
+            inner.className = 'chat-prose chat-say';
             inner.innerHTML = renderChatText(text);
         }
 
@@ -451,11 +460,10 @@ function initBarista() {
         root.setAttribute('aria-busy', String(busy));
         document.body.classList.toggle('is-thinking', busy);
         if (thinkingIndicator) {
-            thinkingIndicator.hidden = !busy;
+            thinkingIndicator.hidden = !(busy && ready); // loading the history is not "thinking"
         }
         document.querySelectorAll('[data-hero-quick-message], [data-ask-ai-button], [data-quick-message]')
             .forEach((button) => { button.disabled = disabled; });
-        submitEl.textContent = busy ? config.labels.thinking : config.labels.send;
         if (busy) scrollToBottom();
     }
 
@@ -695,7 +703,6 @@ function initBarista() {
         window.cafeSound?.play('sent');
         scrollToBottom();
         setBusy(true);
-        const endThinking = aiState.track('thinking');
 
         try {
             const data = await api(config.messageUrl, { guest_token: guestToken, message: text, ...uiContext() });
@@ -709,7 +716,6 @@ function initBarista() {
         } catch (err) {
             messagesEl.appendChild(errorCard(text, err));
         } finally {
-            endThinking();
             setBusy(false);
             scrollToBottom();
         }

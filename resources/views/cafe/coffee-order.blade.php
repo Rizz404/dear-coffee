@@ -1,4 +1,4 @@
-<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :backdrop="$backdrop" :nav-items="$navItems" :terms="$terms" :title="__('coffee.title').' · '.$cafe->name">
+<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :nav-items="$navItems" :terms="$terms" :title="__('coffee.title').' · '.$cafe->name">
     <div class="stage-panels">
         <section class="stage-content" aria-label="{{ __('coffee.title') }}">
             <p class="stage-eyebrow">{{ __('coffee.simulation') }}</p>

@@ -9,7 +9,7 @@
         'faq' => ['tab' => $stageCopy['info_tab_faq'], 'heading' => $stageCopy['info_faq']],
     ])->filter(fn ($section, $category) => ($infoItems[$category] ?? collect())->isNotEmpty());
 @endphp
-<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :backdrop="$backdrop" :nav-items="$navItems" :terms="$terms" :nav="false" :title="$labels['info_heading'].' · '.$cafe->name">
+<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :nav-items="$navItems" :terms="$terms" :nav="false" :title="$labels['info_heading'].' · '.$cafe->name">
     <div class="stage-panels">
         <section class="stage-content info-panel @container" aria-label="{{ $labels['info_heading'] }}">
             <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="panel-close" aria-label="{{ $stageCopy['back'] }}"><span aria-hidden="true">×</span></a>

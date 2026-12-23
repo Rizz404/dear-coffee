@@ -164,8 +164,8 @@ return [
         'menu_heading_chat' => 'ここから始める',
     ],
     'copy' => [
-        'welcome' => 'ようこそ',
-        'counter' => 'カウンター',
+        'welcome' => 'カウンターへ',
+        'counter' => 'ようこそ',
         'intro' => '淹れたてのコーヒー、居心地のいい席。細かなことは私にお任せください。',
         'explore' => 'お店のご案内',
         'available' => '一日中お手伝いします',

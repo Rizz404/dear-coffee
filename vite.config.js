@@ -9,6 +9,12 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
+                bunny('Red Hat Display', {
+                    weights: [700, 900],
+                }),
+                bunny('Red Hat Text', {
+                    weights: [400, 600],
+                }),
                 bunny('DM Sans', {
                     weights: [400, 500, 600],
                 }),

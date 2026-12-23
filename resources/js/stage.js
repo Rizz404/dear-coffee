@@ -1,8 +1,7 @@
 /**
- * Full-screen stage chrome shared by the opening screen and the cafe:
- * hides the "preparing" loader once the hero image is ready, and eases the
- * scene out before following an "enter" link so moving between screens feels
- * like walking through the cafe rather than loading a page.
+ * Chrome shared by the opening screen and the cafe: hides the "preparing" loader
+ * and holds an "enter" link for a beat, so moving between screens feels like
+ * walking through the cafe rather than loading a page.
  *
  * A link may carry `data-topic`: the question the guest picked from the menu.
  * It is handed to the AI barista, which raises it once the next scene is up
@@ -15,17 +14,9 @@ function initStage() {
     if (!stage) return;
 
     const loader = stage.querySelector('[data-stage-loader]');
-    const image = stage.querySelector('.stage-image');
     const tour = stage.querySelector('[data-stage-tour]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const showScene = () => loader?.classList.add('is-ready');
-
-    if (!image || image.complete) {
-        showScene();
-    } else {
-        image.addEventListener('load', showScene, { once: true });
-        image.addEventListener('error', showScene, { once: true });
-    }
+    loader?.classList.add('is-ready');
 
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) {
@@ -47,8 +38,7 @@ function initStage() {
             else sessionStorage.removeItem(TOPIC_KEY);
         } catch { /* private mode: the scene still changes, only the topic is dropped */ }
 
-        // The barista says where she is taking the guest, then the scene
-        // walks forward into the next one.
+        // Say where the guest is being taken while the next scene loads.
         if (line && tour) {
             tour.textContent = line;
             tour.classList.add('is-visible');

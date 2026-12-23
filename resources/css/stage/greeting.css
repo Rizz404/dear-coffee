@@ -1,38 +1,48 @@
-/* The speech card above the barista: the greeting, or the scene's title and narration. */
+/* The welcome tile on the counter, and the title tile of the menu and seating scenes. */
 
 .stage-welcome {
-    position: absolute;
-    z-index: 2;
-    left: max(340px, 26vw);
-    top: calc(var(--header) + 12px);
-    width: min(500px, 36vw);
-    padding: 24px 28px 26px;
-    /* The squared corner is the tail: it points down to her. */
-    border-radius: var(--radius-card) var(--radius-card) var(--radius-card) 6px;
-    background: color-mix(in srgb, var(--paper) 95%, transparent);
-    box-shadow: var(--shadow-card);
-    backdrop-filter: blur(14px);
-    color: var(--ink);
+    display: flex;
+    grid-area: 2 / 1 / 5 / 4;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(18px, 3.8vh, 34px) 30px;
+    background: var(--green);
+    color: var(--glaze);
 }
 
 .stage-welcome h1 {
-    margin-top: 10px;
-    font: 600 clamp(30px, 3vw, 46px)/1.08 var(--font-display);
-    letter-spacing: -.02em;
+    font: 900 clamp(38px, min(5.4vw, 8.6vh), 80px)/.98 var(--font-display);
+    letter-spacing: -.03em;
+    text-wrap: balance;
 }
 
 .stage-welcome h1 em {
-    font-weight: 400;
-    color: var(--terra);
+    display: block;
+    font-style: normal;
+    color: var(--yellow);
 }
 
 .stage-welcome p {
-    margin-top: 14px;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--ink-soft);
+    max-width: 44ch;
+    font-size: clamp(15px, 1.4vw, 20px);
+    line-height: 1.55;
+}
+
+.scene-intro {
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+.stage-welcome-scene {
+    grid-area: 2 / 1 / 5 / 6;
+    justify-content: flex-start;
+    overflow-y: auto;
 }
 
 .stage-welcome-scene h1 {
-    font-size: clamp(26px, 2.4vw, 38px);
+    font-size: clamp(34px, 4.4vw, 64px);
 }

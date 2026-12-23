@@ -1,106 +1,157 @@
-/* Opening screen: a title card in the middle, the barista on the left, one big way in. */
+/* The opening floor: the name laid large, motif tiles beside it, one yellow tile to walk in. */
 
-.opening-panel {
-    position: absolute;
-    z-index: 4;
-    left: 0;
-    right: 0;
-    margin-inline: auto;
-    top: calc(var(--header) + 24px);
-    width: min(620px, calc(100% - 48px));
-    padding: 32px 36px 30px;
-    border-radius: 32px;
-    background: color-mix(in srgb, var(--paper) 95%, transparent);
-    box-shadow: var(--shadow-card);
-    backdrop-filter: blur(14px);
-    text-align: center;
+/* With several cafes there is no shortcut row, so the floor closes up. */
+.opening-floor:not(:has(.opening-links)) .opening-title {
+    grid-row: 1 / 6;
 }
 
-.opening-panel h1 {
-    margin-top: 12px;
-    font: 600 clamp(34px, 4vw, 54px)/1.08 var(--font-display);
+.opening-floor:not(:has(.opening-links)) .opening-enter {
+    grid-row: 3 / 6;
+}
+
+.opening-title {
+    display: flex;
+    grid-area: 1 / 1 / 5 / 6;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(18px, 4vh, 36px) clamp(20px, 3vw, 44px);
+    background: var(--green);
+    color: var(--glaze);
+}
+
+.opening-title .stage-tools {
+    justify-content: space-between;
+}
+
+.opening-title .stage-lang a:hover,
+.opening-title .sound-toggle:hover {
+    background: var(--green-deep);
+}
+
+.opening-title .stage-lang a[aria-current] {
+    background: var(--glaze);
+    color: var(--ink);
+}
+
+.opening-title .sound-toggle.is-muted {
+    color: var(--green-soft);
+}
+
+.opening-title h1 {
+    font: 900 clamp(64px, min(12.6vw, 22vh), 190px)/.86 var(--font-display);
+    letter-spacing: -.035em;
+}
+
+.opening-title h1 span {
+    display: block;
+}
+
+.opening-title h1 span + span {
+    color: var(--yellow);
+}
+
+.opening-title p {
+    max-width: 46ch;
+    font-size: clamp(16px, 1.5vw, 21px);
+    line-height: 1.55;
+}
+
+.opening-motifs {
+    display: grid;
+    grid-area: 1 / 6 / 3 / 9;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: var(--tile-gap);
+    min-height: 0;
+}
+
+.opening-motifs i {
+    display: block;
+    background: url('../../images/tiles/bean.svg') center / cover;
+}
+
+.opening-motifs i:nth-child(even) {
+    background-image: url('../../images/tiles/cup.svg');
+}
+
+.opening-enter {
+    display: flex;
+    grid-area: 3 / 6 / 5 / 9;
+    flex-direction: column;
+    gap: var(--tile-gap);
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.opening-button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 96px;
+    padding: 26px 30px;
+    background: var(--yellow);
+    color: var(--ink);
+    font: 900 clamp(24px, 3vw, 44px)/1.05 var(--font-display);
     letter-spacing: -.02em;
+    transition: background .2s;
 }
 
-.opening-panel h1 em {
-    font-weight: 400;
-    color: var(--terra);
+.opening-button:hover {
+    background: var(--yellow-deep);
 }
 
-.opening-tagline {
-    margin: 14px auto 0;
-    max-width: 440px;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--ink-soft);
+.opening-button svg {
+    align-self: flex-end;
+    transition: translate .3s var(--ease-cine);
+}
+
+.opening-button:hover svg {
+    translate: 8px 0;
+}
+
+.opening-empty {
+    flex: 1;
+    padding: 26px 30px;
+    background: var(--glaze);
 }
 
 .opening-links {
     display: grid;
+    grid-area: 5 / 1 / 6 / 9;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 24px;
+    gap: var(--tile-gap);
+    min-height: 0;
+}
+
+.opening-links li {
+    display: flex;
+    min-width: 0;
 }
 
 .opening-links a {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 52px;
-    padding: 6px 10px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--paper-soft);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.25;
-    transition: transform .2s var(--ease-cine), background .2s, border-color .2s;
+    flex: 1;
+    align-items: flex-end;
+    padding: 18px;
+    background: var(--glaze);
+    font: 900 clamp(16px, 1.65vw, 25px)/1.08 var(--font-display);
+    transition: background .2s, padding .3s var(--ease-cine);
+}
+
+.opening-links li:nth-child(3) a {
+    background: var(--blue);
+    color: var(--glaze);
 }
 
 .opening-links a:hover {
-    transform: translateY(-3px);
-    border-color: var(--terra);
-    background: var(--terra-soft);
-}
-
-.opening-links a span:last-child {
-    display: none;
-}
-
-.opening-enter {
-    position: absolute;
-    z-index: 5;
-    inset: auto 0 44px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding: 0 16px;
-}
-
-.opening-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 18px 38px;
-    border-radius: 999px;
-    background: var(--terra);
-    color: var(--paper);
-    font-size: 17px;
-    font-weight: 600;
-    box-shadow: var(--shadow-card);
-    transition: transform .2s var(--ease-cine), background .2s;
-}
-
-.opening-button:hover {
-    background: var(--terra-deep);
-    transform: translateY(-2px);
-}
-
-.opening-empty {
-    padding: 14px 22px;
-    border-radius: 999px;
-    background: var(--paper);
-    font-size: 14px;
+    padding-bottom: 26px;
+    background: var(--green-soft);
+    color: var(--ink);
 }

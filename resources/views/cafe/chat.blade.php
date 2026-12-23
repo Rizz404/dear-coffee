@@ -59,13 +59,9 @@
         >
             <section id="barista-chat-log" class="chat-log" aria-label="{{ $labels['chat_heading'] }}" aria-hidden="true">
                 <header class="chat-log-header">
-                    <span class="chat-host-avatar" aria-hidden="true"></span>
                     <div class="min-w-0 flex-1">
-                        <p class="flex items-center gap-1.5 font-semibold text-stone-900">
-                            {{ $labels['chat_heading'] }}
-                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                        </p>
-                        <p class="truncate text-xs text-stone-500">{{ $labels['chat_subtitle'] }}</p>
+                        <h2 class="chat-log-title">{{ $labels['chat_heading'] }}</h2>
+                        <p class="chat-log-subtitle truncate">{{ $labels['chat_subtitle'] }}</p>
                         <p data-chat-status class="chat-status" aria-live="polite" hidden></p>
                     </div>
                     <button type="button" data-chat-new class="chat-log-new" aria-label="{{ $labels['chat_new'] }}">{{ $labels['chat_new'] }}</button>
@@ -81,6 +77,12 @@
                         <span class="chat-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <span>{{ $labels['thinking'] }}</span>
                     </span>
+                </div>
+
+                <div class="chat-starters">
+                    @foreach (['menu' => 'nav_menu_q', 'seating' => 'nav_seating_q', 'info' => 'nav_info_q'] as $topic => $question)
+                        <button type="button" data-hero-quick-message="{{ $labels[$question] }}">{{ $labels['chip_'.$topic] }}</button>
+                    @endforeach
                 </div>
 
                 <div data-status-banner class="hidden border-t border-rose-200 bg-rose-50 px-4 py-2 text-xs text-rose-800"></div>
@@ -111,8 +113,6 @@
             </div>
 
             <button type="button" data-chat-launcher class="chat-launcher" aria-controls="barista-chat-log" aria-expanded="false">
-                <span class="chat-launcher-dot" aria-hidden="true"></span>
-                <span>{{ $labels['chat_open'] }}</span>
-                <span class="chat-launcher-arrow" aria-hidden="true">↗</span>
+                {{ $labels['chat_open'] }}
             </button>
         </div>

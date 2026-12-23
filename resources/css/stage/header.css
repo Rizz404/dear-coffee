@@ -1,98 +1,78 @@
-/* The floating paper bar: the cafe on the left, sound and language on the right. */
+/* The name tile, top left: the cafe on top, place, language and sound underneath. */
 
 .stage-header {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 5;
     display: flex;
-    height: var(--header);
-    align-items: center;
+    grid-area: 1 / 1 / 2 / 4;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 16px;
-    padding: 0 var(--gutter);
-    pointer-events: none;
-}
-
-.stage-header > * {
-    pointer-events: auto;
-}
-
-.stage-header > :first-child {
-    display: flex;
+    gap: 8px;
     min-width: 0;
-    align-items: center;
-    gap: 12px;
-    padding: 7px 22px 7px 7px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
-    box-shadow: var(--shadow-soft);
-    backdrop-filter: blur(14px);
-    color: var(--ink);
+    min-height: 0;
+    padding: clamp(14px, 2.6vh, 24px) 30px;
+    background: var(--glaze);
 }
 
-.cafe-monogram {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--terra);
-    color: var(--paper);
-    font: 600 23px var(--font-display);
+.stage-brand {
+    min-width: 0;
+    overflow: hidden;
+    font: 900 clamp(24px, 2.4vw, 36px)/1.1 var(--font-display);
+    letter-spacing: -.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stage-place {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .stage-tools {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .stage-lang {
     display: flex;
     gap: 2px;
-    padding: 4px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
-    box-shadow: var(--shadow-soft);
-    backdrop-filter: blur(14px);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
-    text-transform: uppercase;
-    color: var(--ink-soft);
 }
 
 .stage-lang a {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 36px;
     border-radius: 999px;
-    padding: 7px 13px;
     transition: background .2s;
 }
 
 .stage-lang a:hover {
-    background: var(--paper-soft);
+    background: var(--glaze-soft);
 }
 
 .stage-lang a[aria-current] {
-    background: var(--terra);
-    color: var(--paper);
+    background: var(--ink);
+    color: var(--glaze);
 }
 
 .sound-toggle {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
-    box-shadow: var(--shadow-soft);
-    backdrop-filter: blur(14px);
-    color: var(--ink);
+    width: 40px;
+    height: 36px;
+    border-radius: 999px;
     cursor: pointer;
     transition: background .2s;
 }
 
 .sound-toggle:hover {
-    background: var(--paper);
+    background: var(--glaze-soft);
 }
 
 .sound-toggle .sound-mute {

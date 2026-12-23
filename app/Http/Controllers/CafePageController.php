@@ -7,7 +7,6 @@ use App\Models\Cafe;
 use App\Models\CafeKnowledgeItem;
 use App\Models\MenuItem;
 use App\Models\SeatingArea;
-use App\Modules\Experience\Presenters\StageBackdrop;
 use App\Modules\Experience\Presenters\StageCopy;
 use App\Modules\Experience\Queries\BuildStage;
 use Illuminate\Http\Request;
@@ -35,8 +34,6 @@ class CafePageController extends Controller
             'locale' => $locale,
             'supportedLocales' => config('cafe.locales'),
             'opening' => StageCopy::opening($locale),
-            'avatarImage' => StageBackdrop::avatar(),
-            'backdrop' => StageBackdrop::for('home'),
         ]);
     }
 

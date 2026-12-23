@@ -1,6 +1,6 @@
-<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :backdrop="$backdrop" :nav-items="$navItems" :terms="$terms" :title="$labels['seating_heading'].' · '.$cafe->name">
+<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :nav-items="$navItems" :terms="$terms" :title="$labels['seating_heading'].' · '.$cafe->name">
     <x-slot:welcome>
-        <div class="stage-welcome stage-welcome-scene" data-anchor="{{ $backdrop['text'] }}">
+        <div class="stage-welcome stage-welcome-scene">
             <span class="stage-eyebrow">{{ $stageCopy['explore'] }}</span>
             <h1>{{ $labels['seating_heading'] }}</h1>
             @if ($seatingNarrations['seating'])

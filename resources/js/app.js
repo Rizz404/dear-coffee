@@ -10,7 +10,6 @@ import './barista';
 import './reservation';
 import './coffee-order';
 import './stage';
-import './narrator';
 
 registerUi(Alpine);
 

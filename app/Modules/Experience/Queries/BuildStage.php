@@ -5,7 +5,6 @@ namespace App\Modules\Experience\Queries;
 use App\Models\Cafe;
 use App\Models\CafeKnowledgeItem;
 use App\Modules\Experience\Presenters\SceneNarrations;
-use App\Modules\Experience\Presenters\StageBackdrop;
 use App\Modules\Experience\Presenters\StageCopy;
 use App\Modules\Experience\Presenters\StageNavigation;
 use App\Modules\Reservation\Support\ReservationHandover;
@@ -52,7 +51,6 @@ class BuildStage
             'seatingAreas' => $seatingAreas,
             'locale' => $locale,
             'scene' => $scene,
-            'backdrop' => StageBackdrop::for($scene),
             'navItems' => StageNavigation::for($cafe, $locale, $labels),
             'supportedLocales' => config('cafe.locales'),
             'labels' => $labels,
