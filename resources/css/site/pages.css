@@ -26,6 +26,14 @@
     clip-path: inset(-20px -20px 0);
 }
 
+/* The 20px spread rounds the corner further, so the card's own radius is small to match the wide title cards. */
+@media (min-width: 600px) {
+    .page-title.is-narrow {
+        padding-top: 8px;
+        border-radius: 8px 8px 0 0;
+    }
+}
+
 .page-title h1 {
     font-size: clamp(32px, 4vw, 46px);
     line-height: 1.15;
