@@ -94,13 +94,13 @@
                     data-chat-input
                     aria-label="{{ $labels['chat_placeholder'] }}"
                     maxlength="4000"
-                    placeholder="{{ $labels['chat_placeholder'] }}"
+                    placeholder="{{ $placeholder ?? $labels['chat_placeholder'] }}"
                     autocomplete="off"
                 >
                 <button type="button" data-chat-mic class="chat-mic" aria-pressed="false" aria-label="{{ $labels['chat_voice_start'] }}" title="{{ $labels['chat_voice_start'] }}" hidden>
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
                 </button>
-                <button type="submit" data-chat-submit>{{ $labels['chat_send'] }}</button>
+                <button type="submit" data-chat-submit>{{ $send ?? $labels['chat_send'] }}</button>
             </form>
 
             <div data-draft-dialog class="chat-draft-dialog" hidden aria-hidden="true" role="dialog" aria-modal="false" aria-labelledby="chat-draft-title">

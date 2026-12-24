@@ -9,11 +9,11 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/css/site.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Bricolage Grotesque', {
-                    weights: [600, 700],
+                bunny('Young Serif', {
+                    weights: [400],
                 }),
                 bunny('Figtree', {
-                    weights: [400, 500, 600],
+                    weights: [400, 500, 600, 700],
                 }),
                 bunny('Red Hat Display', {
                     weights: [700, 900],

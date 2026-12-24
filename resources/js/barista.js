@@ -242,6 +242,7 @@ function initBarista() {
 
         const inner = document.createElement('div');
         if (role === 'guest') {
+            inputEl.placeholder = config.labels.placeholder; // the example question has done its job
             inner.className = 'chat-me';
             inner.textContent = text;
         } else {

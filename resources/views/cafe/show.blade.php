@@ -4,26 +4,41 @@
     $featured = $menuItems->where('is_featured', true)->whenEmpty(fn () => $menuItems)->take(4);
     $hours = $cafe->opening_time && $cafe->closing_time ? substr($cafe->opening_time, 0, 5).'–'.substr($cafe->closing_time, 0, 5) : null;
     $address = collect([$cafe->address, $cafe->city])->filter()->implode(', ');
+    $shortcuts = [
+        ['url' => $link('cafe.menu'), 'label' => $labels['chip_menu'], 'image' => $featured->first()?->image_source],
+        ['url' => $link('cafe.seating'), 'label' => $labels['chip_seating'], 'image' => $seatingAreas->first()?->images->first()?->image_source],
+        ['url' => $link('cafe.reservation'), 'label' => $labels['chip_reservation'], 'image' => $seatingAreas->last()?->images->first()?->image_source],
+        ['url' => $link('cafe.info'), 'label' => $stageCopy['hours'], 'image' => asset('images/scenes/window.svg')],
+    ];
 @endphp
 <x-site :cafe="$cafe" :title="$cafe->name" :locale="$locale" :supported-locales="$supportedLocales" :nav-items="$navItems" :nav-label="$stageCopy['navigation']" :sound-on="$stageCopy['sound_on']" :sound-off="$stageCopy['sound_off']" :footer="$cafe->name.' · '.$stageCopy['demo_note']">
     <main data-stage data-scene="{{ $scene }}">
-        <div class="wrap hero">
-            <div class="min-w-0">
-                <h1>{{ str_replace(':cafe', $cafe->name, $stageCopy['headline']) }}</h1>
-                <p class="hero-text">{{ $cafe->translatedDescription($locale) }}</p>
-                <div class="hero-actions">
-                    <a href="{{ $link('cafe.menu') }}" class="button">{{ $labels['chip_menu'] }}</a>
-                    <a href="{{ $link('cafe.reservation') }}" class="button is-quiet">{{ $labels['reservation_heading'] }}</a>
+        <section class="hero" style="--scene: url('{{ asset('images/scenes/terrace.svg') }}')">
+            <div class="ask">
+                <div class="ask-head">
+                    <h1>{{ $stageCopy['ask_heading'] }}</h1>
+                    <p>{{ str_replace(':cafe', $cafe->name, $stageCopy['ask_sub']) }}</p>
                 </div>
-                @if ($hours)
-                    <p class="hero-hours">{{ $stageCopy['hours'] }} {{ $hours }}@if ($address) · {{ $address }}@endif</p>
-                @endif
+                <div data-chat-widget>
+                    @include('cafe.chat', ['placeholder' => $stageCopy['ask_example'], 'send' => $stageCopy['ask_button']])
+                </div>
             </div>
 
-            <div data-chat-widget>
-                @include('cafe.chat')
-            </div>
-        </div>
+            <ul class="picks">
+                @foreach ($shortcuts as $shortcut)
+                    <li>
+                        <a href="{{ $shortcut['url'] }}">
+                            @if ($shortcut['image'])
+                                <img src="{{ $shortcut['image'] }}" alt="">
+                            @else
+                                <span class="pick-blank"></span>
+                            @endif
+                            <strong>{{ $shortcut['label'] }}</strong>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
 
         @if ($featured->isNotEmpty())
             <section class="section" aria-labelledby="featured-title">
@@ -79,6 +94,9 @@
                     <h2 id="visit-title">{{ $labels['info_heading'] }}</h2>
                     <a href="{{ $link('cafe.info') }}" class="section-link">{{ $stageCopy['see_all'] }}</a>
                 </div>
+                @if ($about = $cafe->translatedDescription($locale))
+                    <p class="visit-about">{{ $about }}</p>
+                @endif
                 <div class="visit">
                     @if ($hours)
                         <div><h3>{{ $stageCopy['hours'] }}</h3><p>{{ $hours }}</p></div>
