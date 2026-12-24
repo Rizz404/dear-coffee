@@ -61,7 +61,7 @@ class CafeKnowledgeItemSeeder extends Seeder
             ],
             [
                 'category' => CafeKnowledgeItem::CATEGORY_FACILITIES, 'title' => 'Wi-Fi gratis dan colokan listrik', 'tags' => ['wifi', 'internet', 'colokan', 'power', 'outlet'], 'image_url' => 'images/scenes/seating.svg',
-                'body' => 'Wi-Fi cepat gratis untuk semua tamu; kata sandinya ada di struk atau tanyakan kepada barista. Colokan tersedia di Indoor Lounge, Bar Counter, dan Ruang Meeting Privat.',
+                'body' => 'Wi-Fi cepat gratis untuk semua tamu; kata sandinya ada di struk atau tanyakan kepada barista. Colokan tersedia di Lounge Dalam, Meja Bar, dan Ruang Meeting Privat.',
                 'translations' => [
                     'en' => ['title' => 'Free Wi-Fi and power outlets', 'body' => 'Fast Wi-Fi is free for all guests; the password is on your receipt or just ask a barista. Power outlets are available in the Indoor Lounge, the Bar Counter and the Private Meeting Room.'],
                     'ja' => ['title' => '無料Wi-Fiと電源', 'body' => '高速Wi-Fiはすべてのお客様が無料でご利用いただけます。パスワードはレシートに記載、またはスタッフにお尋ねください。電源はインドアラウンジ、カウンター席、プライベートルームにあります。'],
@@ -69,7 +69,7 @@ class CafeKnowledgeItemSeeder extends Seeder
             ],
             [
                 'category' => CafeKnowledgeItem::CATEGORY_FACILITIES, 'title' => 'Ramah untuk bekerja', 'tags' => ['kerja', 'work', 'laptop', 'coworking', 'meeting'], 'image_url' => 'images/scenes/counter.svg',
-                'body' => 'Laptop diperbolehkan setiap hari. Pada akhir pekan pukul 17.00 sampai 21.00, meja di Indoor Lounge diprioritaskan untuk tamu yang makan dan minum.',
+                'body' => 'Laptop diperbolehkan setiap hari. Pada akhir pekan pukul 17.00 sampai 21.00, meja di Lounge Dalam diprioritaskan untuk tamu yang makan dan minum.',
                 'translations' => [
                     'en' => ['title' => 'Work-friendly', 'body' => 'Laptops are welcome every day. On weekends from 17:00 to 21:00, Indoor Lounge tables are kept for guests who are dining.'],
                     'ja' => ['title' => '作業にもおすすめ', 'body' => 'ノートパソコンは毎日ご利用いただけます。週末の17:00〜21:00は、インドアラウンジのテーブルをお食事のお客様優先とさせていただきます。'],
@@ -77,7 +77,7 @@ class CafeKnowledgeItemSeeder extends Seeder
             ],
             [
                 'category' => CafeKnowledgeItem::CATEGORY_FACILITIES, 'title' => 'Musik akustik live', 'tags' => ['musik', 'music', 'live', 'akustik', 'acoustic'], 'image_url' => 'images/scenes/terrace.svg',
-                'body' => 'Penampilan musik akustik live setiap Jumat dan Sabtu pukul 19.30 sampai 21.30 di Garden Terrace. Tidak ada biaya tambahan.',
+                'body' => 'Penampilan musik akustik live setiap Jumat dan Sabtu pukul 19.30 sampai 21.30 di Teras Taman. Tidak ada biaya tambahan.',
                 'translations' => [
                     'en' => ['title' => 'Live acoustic music', 'body' => 'Live acoustic music every Friday and Saturday from 19:30 to 21:30 on the Garden Terrace. There is no cover charge.'],
                     'ja' => ['title' => 'ライブアコースティック', 'body' => '毎週金曜と土曜の19:30〜21:30、ガーデンテラスでアコースティックライブを開催します。入場料はかかりません。'],
@@ -85,7 +85,7 @@ class CafeKnowledgeItemSeeder extends Seeder
             ],
             [
                 'category' => CafeKnowledgeItem::CATEGORY_FACILITIES, 'title' => 'Teras ramah hewan peliharaan', 'tags' => ['hewan', 'pet', 'anjing', 'dog', 'kucing', 'cat'], 'image_url' => 'images/seating/garden-terrace.svg',
-                'body' => 'Anjing dan kucing yang jinak boleh duduk bersama Anda di Garden Terrace dengan tali atau di dalam tas. Kami menyediakan mangkuk air.',
+                'body' => 'Anjing dan kucing yang jinak boleh duduk bersama Anda di Teras Taman dengan tali atau di dalam tas. Kami menyediakan mangkuk air.',
                 'translations' => [
                     'en' => ['title' => 'Pet-friendly terrace', 'body' => 'Well-behaved dogs and cats are welcome on the Garden Terrace, on a leash or in a carrier. We provide water bowls.'],
                     'ja' => ['title' => 'ペット同伴OKのテラス', 'body' => 'おとなしいワンちゃん・猫ちゃんは、リードまたはキャリーに入れてガーデンテラスにご同伴いただけます。お水もご用意しています。'],

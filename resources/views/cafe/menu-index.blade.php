@@ -8,7 +8,7 @@
 
 @section('content')
     <x-page-head scene="counter" :title="$labels['menu_heading']">
-        <p class="scene-intro">{{ $menuNarrations['menu'] ?? $stageCopy['menu_empty'] }}</p>
+        <p class="scene-intro">{{ $menuIntro ?? $stageCopy['menu_empty'] }}</p>
     </x-page-head>
 
     <div class="wrap page-body">

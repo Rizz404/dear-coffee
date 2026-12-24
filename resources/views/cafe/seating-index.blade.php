@@ -4,7 +4,7 @@
 
 @section('content')
     <x-page-head scene="seating" :title="$labels['seating_heading']">
-        <p class="scene-intro">{{ $seatingNarrations['seating'] ?? $stageCopy['seating_empty'] }}</p>
+        <p class="scene-intro">{{ $seatingIntro ?? $stageCopy['seating_empty'] }}</p>
     </x-page-head>
 
     <div class="wrap page-body">

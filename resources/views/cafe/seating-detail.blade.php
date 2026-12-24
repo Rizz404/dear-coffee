@@ -36,7 +36,7 @@
 
             <div class="min-w-0">
                 <h1>{{ $areaName }}</h1>
-                <p class="scene-intro">{{ $seatingNarrations['area'][$seatingArea->slug] }}</p>
+                <p class="scene-intro">{{ $seatingArea->translatedDescription($locale) }}</p>
 
                 <div class="actions">
                     <a href="{{ route('cafe.reservation', ['cafeSlug' => $cafe->slug, 'lang' => $locale, 'area' => $seatingArea->slug]) }}" class="button">{{ $stageCopy['reserve_area'] }}</a>

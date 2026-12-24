@@ -3,7 +3,7 @@
 @php($pageTitle = __('coffee.title').' · '.$cafe->name)
 
 @section('content')
-    <x-page-head scene="counter" :title="__('coffee.simulation')" />
+    <x-page-head narrow scene="counter" :title="__('coffee.simulation')" />
 
     <div class="wrap page-body is-narrow">
         <a href="{{ route('cafe.menu', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" class="back-link">{{ __('coffee.back') }}</a>
@@ -32,7 +32,7 @@
                     <p class="mt-6 text-sm soft-text">{{ __('coffee.number') }}</p>
                     <p class="coffee-number">{{ $snapshot['number'] }}</p>
                     <p class="mt-3 font-semibold">{{ $order->item_name }}</p>
-                    <p class="mt-1 text-sm soft-text">{{ __('coffee.one_cup') }} · {{ $order->currency }} {{ number_format((float) $order->price, 2, ',', '.') }}</p>
+                    <p class="mt-1 text-sm soft-text">{{ __('coffee.one_cup') }} · {{ $order->currency }} {{ number_format((float) $order->price, 0, ',', '.') }}</p>
                     </div>
 
                     <div class="coffee-machine" data-state="{{ $snapshot['status'] }}" style="--coffee-progress: {{ $snapshot['progress'] / 100 }}" aria-hidden="true">
@@ -63,7 +63,7 @@
                 <h2 class="panel-title">{{ __('coffee.summary') }}</h2>
                 <p class="mt-4 text-lg font-semibold">{{ $menuItem->translatedName($locale) }}</p>
                 <p class="mt-2 text-sm soft-text">{{ __('coffee.one_cup') }}</p>
-                <p class="detail-price mt-4">{{ $cafe->currency }} {{ number_format((float) $menuItem->price, 2, ',', '.') }}</p>
+                <p class="detail-price mt-4">{{ $cafe->currency }} {{ number_format((float) $menuItem->price, 0, ',', '.') }}</p>
                 <p class="mt-3 text-sm soft-text">{{ __('coffee.duration') }}</p>
                 <form method="POST" action="{{ route('coffee-orders.store', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" class="mt-6" data-coffee-order-form>
                     @csrf

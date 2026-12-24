@@ -27,7 +27,7 @@
                 <h1>{{ $itemName }}</h1>
                 <p class="detail-price">{{ $cafe->currency }} {{ number_format((float) $menuItem->price, 0, ',', '.') }}</p>
                 <p class="detail-small">{{ $stageCopy['price_note'] }}</p>
-                <p class="scene-intro">{{ $menuNarrations['item'][$menuItem->slug] }}</p>
+                <p class="scene-intro">{{ $menuItem->translatedDescription($locale) }}</p>
 
                 <div class="actions">
                     @if ($menuItem->category === \App\Models\MenuItem::CATEGORY_COFFEE && $menuItem->is_active && ! $menuItem->is_sold_out)

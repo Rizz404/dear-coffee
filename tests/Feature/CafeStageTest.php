@@ -126,7 +126,7 @@ class CafeStageTest extends TestCase
             ->assertSee('Espresso with milk.')
             ->assertSee('Milk')
             ->assertSee('Signature')
-            ->assertSee('Contains: milk.')
+            ->assertSeeInOrder(['Contains', 'Milk'])
             ->assertSee('images/menu/cafe-latte.svg', false);
 
         $this->get('/demo/menu/choco-lava?lang=en')->assertOk()->assertSee('Sold out today');
@@ -143,7 +143,7 @@ class CafeStageTest extends TestCase
             ->assertOk()
             ->assertSee('Garden Terrace')
             ->assertSee('Pet friendly')
-            ->assertSee('There is no reservation fee.')
+            ->assertSeeInOrder(['Reservation fee', 'No fee'])
             ->assertSee('area=garden-terrace', false);
 
         $this->get('/demo/seating/nowhere')->assertNotFound();

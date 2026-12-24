@@ -7,7 +7,6 @@ use App\Models\CafeKnowledgeItem;
 use App\Models\MenuItem;
 use App\Models\SeatingArea;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 
 /**
  * What the AI Barista says when the guest steps into a scene. Every sentence
@@ -17,90 +16,34 @@ final class SceneNarrations
 {
     /**
      * @param  Collection<int, MenuItem>  $items
-     * @return array{menu: ?string, item: array<string, string>}
      */
-    public static function menu(Cafe $cafe, Collection $items, string $locale): array
+    public static function menu(Cafe $cafe, Collection $items, string $locale): ?string
     {
-        $templates = StageCopy::narration($locale);
-        $terms = StageCopy::terms($locale);
-        $money = self::money($cafe);
-        $sentence = self::sentence($locale);
-        $separator = $locale === 'ja' ? '、' : ', ';
-
         if ($items->isEmpty()) {
-            return ['menu' => null, 'item' => []];
+            return null;
         }
 
-        $intro = str_replace(
+        return str_replace(
             [':count', ':price'],
-            [(string) $items->count(), $money($items->min('price'))],
-            $templates[$items->count() === 1 ? 'menu_one' : 'menu']
+            [(string) $items->count(), $cafe->currency.' '.number_format((float) $items->min('price'), 0, ',', '.')],
+            StageCopy::narration($locale)[$items->count() === 1 ? 'menu_one' : 'menu']
         );
-
-        $narrations = $items->mapWithKeys(function (MenuItem $item) use ($templates, $terms, $money, $sentence, $separator, $locale) {
-            $parts = [filled($item->translatedDescription($locale)) ? $sentence(trim($item->translatedDescription($locale))) : null];
-
-            if ($item->serving) {
-                $parts[] = str_replace(':serving', $terms['serving'][$item->serving] ?? Str::headline($item->serving), $templates['item_serving']);
-            }
-
-            if (! empty($item->allergens)) {
-                $list = collect($item->allergens)->map(fn ($allergen) => $terms['allergen'][$allergen] ?? $allergen)->implode($separator);
-                $parts[] = str_replace(':list', $list, $templates['item_allergens']);
-            }
-
-            $parts[] = str_replace(':price', $money($item->price), $templates['item_price']);
-
-            if ($item->is_sold_out) {
-                $parts[] = $templates['item_sold_out'];
-            }
-
-            return [$item->slug => implode(' ', array_filter($parts))];
-        })->all();
-
-        return ['menu' => $intro, 'item' => $narrations];
     }
 
     /**
      * @param  Collection<int, SeatingArea>  $areas
-     * @return array{seating: ?string, area: array<string, string>}
      */
-    public static function seating(Cafe $cafe, Collection $areas, string $locale): array
+    public static function seating(Collection $areas, string $locale): ?string
     {
-        $templates = StageCopy::narration($locale);
-        $money = self::money($cafe);
-        $sentence = self::sentence($locale);
-
         if ($areas->isEmpty()) {
-            return ['seating' => null, 'area' => []];
+            return null;
         }
 
-        $first = $areas->first()->translatedName($locale);
-        $intro = str_replace(
+        return str_replace(
             [':count', ':first'],
-            [(string) $areas->count(), $first],
-            $templates[$areas->count() === 1 ? 'seating_one' : 'seating']
+            [(string) $areas->count(), $areas->first()->translatedName($locale)],
+            StageCopy::narration($locale)[$areas->count() === 1 ? 'seating_one' : 'seating']
         );
-
-        $narrations = $areas->mapWithKeys(function (SeatingArea $area) use ($templates, $money, $sentence, $locale) {
-            $parts = [filled($area->translatedDescription($locale)) ? $sentence(trim($area->translatedDescription($locale))) : null];
-
-            $parts[] = $area->min_guests > 1
-                ? str_replace([':min', ':max'], [(string) $area->min_guests, (string) $area->max_guests], $templates['seat_guests'])
-                : str_replace(':max', (string) $area->max_guests, $templates['seat_guests_one']);
-
-            $parts[] = (float) $area->reservation_fee > 0
-                ? str_replace(':fee', $money($area->reservation_fee), $templates['seat_fee'])
-                : $templates['seat_free'];
-
-            if ($area->minimum_spend !== null && (float) $area->minimum_spend > 0) {
-                $parts[] = str_replace(':spend', $money($area->minimum_spend), $templates['seat_spend']);
-            }
-
-            return [$area->slug => implode(' ', array_filter($parts))];
-        })->all();
-
-        return ['seating' => $intro, 'area' => $narrations];
     }
 
     /**
@@ -141,21 +84,5 @@ final class SceneNarrations
         $parts[] = $templates['info_more'];
 
         return ['facilities' => $intro, 'info' => implode(' ', $parts)];
-    }
-
-    /**
-     * @return \Closure(mixed): string
-     */
-    private static function money(Cafe $cafe): \Closure
-    {
-        return fn ($value) => $cafe->currency.' '.number_format((float) $value, 0, ',', '.');
-    }
-
-    /**
-     * @return \Closure(string): string
-     */
-    private static function sentence(string $locale): \Closure
-    {
-        return fn (string $text) => preg_match('/[.!?。！？]$/u', $text) ? $text : $text.($locale === 'ja' ? '。' : '.');
     }
 }

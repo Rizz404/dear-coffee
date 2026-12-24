@@ -33,16 +33,16 @@ class SeatingImageSeeder extends Seeder
     {
         return [
             'indoor-lounge' => [
-                ['url' => 'images/seating/indoor-lounge.svg', 'tags' => ['sofa'], 'alt' => 'Sofa dan meja di Indoor Lounge'],
-                ['url' => 'images/scenes/seating.svg', 'tags' => ['room'], 'alt' => 'Suasana Indoor Lounge'],
+                ['url' => 'images/seating/indoor-lounge.svg', 'tags' => ['sofa'], 'alt' => 'Sofa dan meja di Lounge Dalam'],
+                ['url' => 'images/scenes/seating.svg', 'tags' => ['room'], 'alt' => 'Suasana Lounge Dalam'],
             ],
             'garden-terrace' => [
-                ['url' => 'images/seating/garden-terrace.svg', 'tags' => ['garden'], 'alt' => 'Meja di Garden Terrace'],
-                ['url' => 'images/scenes/terrace.svg', 'tags' => ['terrace'], 'alt' => 'Suasana Garden Terrace di sore hari'],
+                ['url' => 'images/seating/garden-terrace.svg', 'tags' => ['garden'], 'alt' => 'Meja di Teras Taman'],
+                ['url' => 'images/scenes/terrace.svg', 'tags' => ['terrace'], 'alt' => 'Suasana Teras Taman di sore hari'],
             ],
             'bar-counter' => [
-                ['url' => 'images/seating/bar-counter.svg', 'tags' => ['bar'], 'alt' => 'Kursi tinggi di Bar Counter'],
-                ['url' => 'images/scenes/counter.svg', 'tags' => ['counter'], 'alt' => 'Bar Counter dengan mesin espresso'],
+                ['url' => 'images/seating/bar-counter.svg', 'tags' => ['bar'], 'alt' => 'Kursi tinggi di Meja Bar'],
+                ['url' => 'images/scenes/counter.svg', 'tags' => ['counter'], 'alt' => 'Meja Bar dengan mesin espresso'],
             ],
             'private-room' => [
                 ['url' => 'images/seating/private-room.svg', 'tags' => ['meeting'], 'alt' => 'Meja panjang di Private Meeting Room'],
