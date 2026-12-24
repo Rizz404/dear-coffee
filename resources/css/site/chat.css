@@ -610,6 +610,18 @@
         bottom: 12px;
     }
 
+    /* On form pages the button sits under the form, so it never covers the next step. */
+    .site:has([data-wizard], .coffee-layout) .dock #barista-app:not(.is-open) .chat-launcher {
+        position: static;
+        display: flex;
+        width: fit-content;
+        margin: 0 auto 24px;
+    }
+
+    .site:has([data-wizard], .coffee-layout) .site-footer {
+        padding-bottom: 28px;
+    }
+
     .site .dock #barista-app.is-open {
         inset: 0;
         width: auto;

@@ -14,11 +14,7 @@
             @forelse ($facilities as $item)
                 <a href="{{ route('cafe.facility', ['cafeSlug' => $cafe->slug, 'facilityId' => $item->id, 'lang' => $locale]) }}" class="card">
                     <span class="card-media">
-                        @if ($item->image_source)
-                            <img src="{{ $item->image_source }}" alt="" loading="lazy">
-                        @else
-                            <span class="card-blank"></span>
-                        @endif
+                        <img src="{{ $item->image_source ?? asset('images/scenes/counter.svg') }}" alt="" loading="lazy">
                         <span class="card-icon"><x-facility-icon :name="$item->iconName()" /></span>
                     </span>
                     <strong>{{ $item->translatedTitle($locale) }}</strong>
