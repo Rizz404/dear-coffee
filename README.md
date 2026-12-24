@@ -9,7 +9,7 @@ Dear Coffee diturunkan dari Cafe AI. Database, logika bisnis, dan nama route dip
 ## Fitur
 
 ### Sisi tamu
-- **Lantai tegel**: meja kasir, menu, tempat duduk, fasilitas, info kafe, tim, dan reservasi disusun seperti lantai tegel semen. Obrolan menempati ubin polos terbesar; di ponsel ia mengisi beranda dan bisa dibuka dari ubin kuning di halaman lain.
+- **Satu pertanyaan di beranda**: kolom tanya besar di atas ilustrasi teras, dengan empat kartu pintasan bergambar. Setelah tamu bertanya, kartu itu berubah menjadi percakapan. Di halaman lain barista menunggu di balik satu tombol chat.
 - **Efek suara** kecil setelah aksi tamu (bisa dimatikan).
 - **Tiga bahasa**: Indonesia (`id`), Inggris (`en`), dan Jepang (`ja`), dipilih lewat parameter `?lang=`.
 - **Menu**: daftar per kategori (kopi, non-kopi, teh, makanan, camilan, dessert) dengan harga, tag diet, alergen, dan penanda "habis".
@@ -72,7 +72,7 @@ Kode ada di [app/Modules/Assistant/](app/Modules/Assistant) (model, prompt, tool
 - PHP 8.3+ (dikembangkan di 8.4), Laravel 13
 - SQLite sebagai database bawaan. Session, cache, dan queue memakai driver `database`
 - Vite 8 dan Tailwind CSS 4 untuk frontend, dengan JavaScript vanilla (tanpa framework) di `resources/js/`
-- Font Red Hat Display dan Red Hat Text (Bunny Fonts), motif tegel SVG di `resources/images/tiles/`, ilustrasi menu dan tempat duduk di `public/images/`
+- Font Young Serif dan Figtree (Bunny Fonts), ilustrasi SVG di `public/images/`
 - LLM lokal lewat HTTP (endpoint kompatibel OpenAI)
 - PHPUnit 12 untuk tes, Laravel Pint untuk format kode
 
@@ -144,7 +144,7 @@ Pilihan `--locale` adalah `id`, `en`, atau `ja`. Cara ini berguna untuk menguji 
 
 | Method | Path                                         | Keterangan                   |
 | ------ | -------------------------------------------- | ---------------------------- |
-| GET    | `/{cafeSlug}`                                | Meja kasir kafe              |
+| GET    | `/{cafeSlug}`                                | Beranda kafe                 |
 | GET    | `/{cafeSlug}/menu`, `/menu/{itemSlug}`       | Daftar dan detail menu       |
 | GET    | `/{cafeSlug}/seating`, `/seating/{areaSlug}` | Daftar dan detail area duduk |
 | GET    | `/{cafeSlug}/facilities`, `/facilities/{id}` | Fasilitas dan layanan        |
@@ -170,7 +170,7 @@ app/
   Modules/              satu folder per konteks: Actions/, Queries/, Support/, Enums/, Presenters/
     Assistant/          Gateway/ (model), Prompt/, Tools/ (daftar putih alat + Handlers/)
     Conversation/       balasan tamu, handover, ContentGuard
-    Experience/         data panggung tamu (teks, narasi, latar)
+    Experience/         data halaman tamu (teks, navigasi, ilustrasi)
     Menu/ Seating/ Knowledge/ Reservation/ Operations/
   Policies/             satu kafe hanya mengelola datanya sendiri
   Support/              SearchText, Text, Ui/ (kelas gaya komponen)
@@ -180,12 +180,11 @@ database/
   migrations/           skema (kafe, menu, tempat duduk, knowledge, percakapan, reservasi)
   seeders/              satu seeder per model, dipanggil berurutan oleh DatabaseSeeder
 deploy/                 contoh nginx, PHP, supervisor, dan env produksi
-lang/{id,en,ja}/        semua teks panggung tamu, validasi reservasi, dan pesan handover
+lang/{id,en,ja}/        semua teks halaman tamu, validasi reservasi, dan pesan handover
 public/images/          scenes/, menu/, seating/ (ilustrasi SVG)
 resources/
-  css/                  theme.css (token admin), base.css, presentation.css + stage/ (lantai tegel; warna di stage/tokens.css)
-  images/tiles/         dua motif tegel
-  js/                   app.js (satu Alpine.start), stage, barista, reservation, coffee-order, sound, shared/, ui/
+  css/                  theme.css (token admin), base.css, site.css + site/ (halaman tamu)
+  js/                   app.js (satu Alpine.start), barista, reservation, coffee-order, sound, shared/, ui/
   views/                halaman tamu (cafe/), admin (admin/), components/{layouts,ui,navigation}
 scripts/                check-ui-conventions.mjs (npm run lint:ui)
 tests/
@@ -194,9 +193,9 @@ tests/
 
 ## Desain dan ilustrasi
 
-Aturan visual (warna, huruf, grid ubin, komponen) dicatat di [DESIGN.md](DESIGN.md).
+Aturan visual (warna, huruf, tata letak, komponen) dicatat di [DESIGN.md](DESIGN.md).
 
-Gambar menu dan area duduk diacu dari kolom `image_url` (path di bawah `public/` atau URL penuh), jadi foto asli bisa dipakai langsung dari panel admin. Ilustrasi SVG bawaan di `public/images/` masih warisan Cafe AI. Motif tegel ada di `resources/images/tiles/` dan `public/favicon.svg`.
+Gambar menu dan area duduk diacu dari kolom `image_url` (path di bawah `public/` atau URL penuh), jadi foto asli bisa dipakai langsung dari panel admin. Ilustrasi SVG bawaan di `public/images/` masih warisan Cafe AI. Ikon situs ada di `public/favicon.svg`.
 
 ## Pengujian
 
@@ -210,7 +209,7 @@ Atau jalankan satu berkas:
 php artisan test --compact tests/Feature/BaristaChatTest.php
 ```
 
-Cakupan tes: akses admin, chat barista (termasuk giliran dengan `FakeModelGateway`), daftar putih tool, tool menu dan reservasi, permintaan reservasi, `ResolveCafe`, halaman stage, dan `ContentGuard`.
+Cakupan tes: akses admin, chat barista (termasuk giliran dengan `FakeModelGateway`), daftar putih tool, tool menu dan reservasi, permintaan reservasi, `ResolveCafe`, halaman tamu, dan `ContentGuard`.
 
 Sisi frontend punya dua pemeriksaan Node tanpa dependensi tambahan:
 
