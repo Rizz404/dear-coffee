@@ -57,7 +57,6 @@ class BuildStage
             'stageCopy' => StageCopy::copy($locale),
             'terms' => StageCopy::terms($locale),
             'wizard' => StageCopy::wizard($locale),
-            'narration' => StageCopy::narration($locale),
             'menuNarrations' => SceneNarrations::menu($cafe, $menuItems, $locale),
             'seatingNarrations' => SceneNarrations::seating($cafe, $seatingAreas, $locale),
             'staffLinks' => $this->handover->forStaff($cafe, $locale),

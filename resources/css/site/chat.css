@@ -21,8 +21,7 @@
 .site .ask .chat-log-messages,
 .site .ask .chat-log-close,
 .site .ask .chat-launcher,
-.site .chat-starters,
-.site .chat-log-expand {
+.site .chat-starters {
     display: none;
 }
 

@@ -13,7 +13,7 @@
                 'border-warning-border bg-warning-soft' => $key === 'open_handovers' && $stats[$key] > 0,
                 'border-border bg-surface' => ! ($key === 'open_handovers' && $stats[$key] > 0),
             ])>
-                <p class="font-display text-3xl tabular-nums">{{ $stats[$key] }}</p>
+                <p class="font-display text-3xl lining-nums tabular-nums">{{ $stats[$key] }}</p>
                 <p class="text-sm text-muted">{{ $label }}</p>
             </div>
         @endforeach
