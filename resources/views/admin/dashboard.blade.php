@@ -1,5 +1,5 @@
 <x-layouts.admin title="Dashboard">
-    <div class="grid grid-cols-2 gap-[3px] border-[3px] border-grout bg-grout sm:grid-cols-6 lg:grid-cols-5">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-6 lg:grid-cols-5">
         @foreach ([
             'menu_items' => 'Menu items',
             'seating_areas' => 'Seating areas',
@@ -8,13 +8,13 @@
             'open_handovers' => 'Open handovers',
         ] as $key => $label)
             <div @class([
-                'p-4 sm:col-span-2 lg:col-span-1',
+                'rounded-card border p-4 sm:col-span-2 lg:col-span-1',
                 'col-span-2' => $loop->last,
-                'bg-accent text-on-accent' => $key === 'open_handovers' && $stats[$key] > 0,
-                'bg-surface' => ! ($key === 'open_handovers' && $stats[$key] > 0),
+                'border-warning-border bg-warning-soft' => $key === 'open_handovers' && $stats[$key] > 0,
+                'border-border bg-surface' => ! ($key === 'open_handovers' && $stats[$key] > 0),
             ])>
-                <p class="font-display text-4xl font-black tabular-nums">{{ $stats[$key] }}</p>
-                <p class="text-sm font-semibold">{{ $label }}</p>
+                <p class="font-display text-3xl tabular-nums">{{ $stats[$key] }}</p>
+                <p class="text-sm text-muted">{{ $label }}</p>
             </div>
         @endforeach
     </div>
@@ -22,7 +22,7 @@
     <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <x-ui.card flush>
             <div class="flex items-center justify-between border-b border-border px-4 py-3">
-                <h2 class="font-display text-lg font-black">Open handovers</h2>
+                <h2 class="text-base font-semibold text-text">Open handovers</h2>
                 <a href="{{ route('admin.handovers.index') }}" class="text-sm font-semibold text-primary underline underline-offset-4">View all</a>
             </div>
             <div class="divide-y divide-border">
@@ -39,7 +39,7 @@
 
         <x-ui.card flush>
             <div class="flex items-center justify-between border-b border-border px-4 py-3">
-                <h2 class="font-display text-lg font-black">Recent reservations</h2>
+                <h2 class="text-base font-semibold text-text">Recent reservations</h2>
                 <a href="{{ route('admin.reservations.index') }}" class="text-sm font-semibold text-primary underline underline-offset-4">View all</a>
             </div>
             <div class="divide-y divide-border">

@@ -1,3 +1,5 @@
+@extends('cafe.layout')
+
 @php
     $link = fn (string $route, array $extra = []) => route($route, ['cafeSlug' => $cafe->slug, 'lang' => $locale, ...$extra]);
     $money = fn ($value) => $cafe->currency.' '.number_format((float) $value, 0, ',', '.');
@@ -11,8 +13,7 @@
         ['url' => $link('cafe.info'), 'label' => $stageCopy['hours'], 'image' => asset('images/scenes/window.svg')],
     ];
 @endphp
-<x-site :cafe="$cafe" :title="$cafe->name" :locale="$locale" :supported-locales="$supportedLocales" :nav-items="$navItems" :nav-label="$stageCopy['navigation']" :sound-on="$stageCopy['sound_on']" :sound-off="$stageCopy['sound_off']" :footer="$cafe->name.' · '.$stageCopy['demo_note']">
-    <main data-stage data-scene="{{ $scene }}">
+@section('content')
         <section class="hero" style="--scene: url('{{ asset('images/scenes/terrace.svg') }}')">
             <div class="ask">
                 <div class="ask-head">
@@ -113,6 +114,4 @@
                 </div>
             </div>
         </section>
-    </main>
-    <noscript><p class="site-noscript">{{ $stageCopy['connection_error'] }} {{ $cafe->phone }}</p></noscript>
-</x-site>
+@endsection

@@ -58,7 +58,6 @@
         >
             <section id="barista-chat-log" class="chat-log" aria-label="{{ $labels['chat_heading'] }}" aria-hidden="true">
                 <header class="chat-log-header">
-                    <i class="chat-motif" aria-hidden="true"></i>
                     <div class="min-w-0 flex-1">
                         <h2 class="chat-log-title">{{ $labels['chat_heading'] }}</h2>
                         <p class="chat-log-subtitle truncate">{{ $labels['chat_subtitle'] }}</p>
@@ -69,10 +68,9 @@
                     <button type="button" data-chat-close class="chat-log-close" aria-label="{{ $labels['chat_close'] }}"><span aria-hidden="true">×</span></button>
                 </header>
 
-                <div data-messages role="log" aria-live="polite" aria-label="{{ $labels['chat_heading'] }}" class="chat-log-messages space-y-3"></div>
+                <div data-messages role="log" aria-live="polite" aria-label="{{ $labels['chat_heading'] }}" class="chat-log-messages space-y-3" tabindex="0"></div>
 
                 <div data-thinking-indicator class="chat-thinking" role="status" hidden>
-                    <span class="chat-host-avatar" aria-hidden="true"></span>
                     <span class="chat-thinking-bubble">
                         <span class="chat-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <span>{{ $labels['thinking'] }}</span>
@@ -104,11 +102,11 @@
             </form>
 
             <div data-draft-dialog class="chat-draft-dialog" hidden aria-hidden="true" role="dialog" aria-modal="false" aria-labelledby="chat-draft-title">
-                <p id="chat-draft-title" data-draft-title class="font-semibold text-stone-900">{{ $labels['chat_draft_title'] }}</p>
-                <p data-draft-body class="mt-1 text-xs leading-relaxed text-stone-600">{{ $labels['chat_draft_body'] }}</p>
-                <div class="mt-3 flex justify-end gap-2">
-                    <button type="button" data-draft-keep class="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700">{{ $labels['chat_draft_keep'] }}</button>
-                    <button type="button" data-draft-discard class="rounded-full bg-stone-900 px-3 py-1.5 text-xs font-medium text-white">{{ $labels['chat_draft_discard'] }}</button>
+                <p id="chat-draft-title" data-draft-title class="chat-draft-title">{{ $labels['chat_draft_title'] }}</p>
+                <p data-draft-body>{{ $labels['chat_draft_body'] }}</p>
+                <div class="chat-draft-actions">
+                    <button type="button" data-draft-keep class="chat-slot">{{ $labels['chat_draft_keep'] }}</button>
+                    <button type="button" data-draft-discard class="chat-slot is-strong">{{ $labels['chat_draft_discard'] }}</button>
                 </div>
             </div>
 

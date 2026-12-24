@@ -95,10 +95,8 @@ function initBarista() {
     let handedOver = false;
     let knownMessageCount = 0;
     let pollTimer = null;
-    // The conversation is part of the floor on wide screens and on the counter; elsewhere a button opens it.
-    const wideScreen = window.matchMedia('(min-width: 900px)');
-    const onCounter = document.querySelector('[data-stage]')?.dataset.scene === 'home';
-    const isDocked = () => onCounter || wideScreen.matches;
+    // On the home page the chat is the page's centrepiece; elsewhere a button opens it.
+    const isDocked = () => document.querySelector('[data-stage]')?.dataset.scene === 'home';
     let isOpen = isDocked();
     let draftDialogOpen = false;
 
@@ -183,11 +181,6 @@ function initBarista() {
         if (isOpen) closePanel();
     });
     syncPanelState();
-    wideScreen.addEventListener('change', () => {
-        isOpen = isDocked();
-        syncPanelState();
-    });
-
     const numberLocale = config.locale === 'ja' ? 'ja-JP' : config.locale === 'en' ? 'en-US' : 'id-ID';
 
     function money(value) {
@@ -224,21 +217,10 @@ function initBarista() {
         return result.body;
     }
 
-    function avatarMark() {
-        const el = document.createElement('span');
-        el.className = 'chat-host-avatar';
-        el.setAttribute('aria-hidden', 'true');
-        return el;
-    }
-
     function bubble(role, text) {
         const wrap = document.createElement('div');
         wrap.className =
             role === 'guest' ? 'flex justify-end' : 'flex items-end justify-start gap-2';
-
-        if (role !== 'guest') {
-            wrap.appendChild(avatarMark());
-        }
 
         const inner = document.createElement('div');
         if (role === 'guest') {
@@ -254,7 +236,7 @@ function initBarista() {
         return wrap;
     }
 
-    /** A run of result tiles, laid with grout between them like the floor. */
+    /** A run of result cards inside the conversation. */
     function card(children) {
         const wrap = document.createElement('div');
         wrap.className = 'chat-tiles';
@@ -407,13 +389,8 @@ function initBarista() {
         link.href = config.staffUrl;
         link.className = className;
         link.textContent = config.labels.contactTeam;
-        link.addEventListener('click', (event) => {
+        link.addEventListener('click', () => {
             closePanel({ confirmDraft: false, restoreFocus: false });
-
-            if (link.pathname !== window.location.pathname && window.cafeStage) {
-                event.preventDefault();
-                window.cafeStage.leave(link.href);
-            }
         });
         return link;
     }
@@ -607,15 +584,8 @@ function initBarista() {
             link.href = config.itemUrlTemplate.replace('__SLUG__', encodeURIComponent(action.item));
             link.className = 'chat-slot';
             link.textContent = config.labels.viewDetails;
-            link.addEventListener('click', (event) => {
+            link.addEventListener('click', () => {
                 closePanel({ confirmDraft: false, restoreFocus: false });
-
-                // Another page: walk there the way the menu does. A panel on
-                // this page is just a hash change, so leave it to the browser.
-                if (link.pathname !== window.location.pathname && window.cafeStage) {
-                    event.preventDefault();
-                    window.cafeStage.leave(link.href);
-                }
             });
             wrap.appendChild(link);
         });
@@ -876,21 +846,12 @@ function initBarista() {
         });
     });
 
-    // A menu pick in the same scene: the barista answers right where the guest stands.
-    window.addEventListener('barista:ask', (event) => sendMessage(event.detail.message));
-
     setBusy(true);
     boot().then(() => {
         ready = true;
         scrollToBottom();
     }).catch(showConnectionError).finally(() => {
         setBusy(false);
-
-        // The guest chose this topic from the menu on the previous scene:
-        // let the new scene settle for a beat, then carry on the conversation.
-        // Where the chat would cover the screen they asked to see, it stays closed.
-        const topic = window.takePendingBaristaTopic?.();
-        if (topic && ready && isDocked()) window.setTimeout(() => sendMessage(topic), 650);
     });
 }
 

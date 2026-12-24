@@ -1,11 +1,11 @@
-{{-- A single card on a tiled floor, for sign-in. --}}
+{{-- A single centred card, for sign-in. --}}
 @props([
     'title' => null,
 ])
 
-<x-layouts.base :title="$title" class="tile-floor flex items-center justify-center">
+<x-layouts.base :title="$title" class="flex items-center justify-center">
     <main id="main-content" tabindex="-1" class="w-full max-w-sm p-4 focus:outline-none">
-        <div class="grid gap-[3px] border-[3px] border-grout bg-grout">
+        <div class="rounded-card border border-border bg-surface p-6 shadow-sm">
             {{ $slot }}
         </div>
     </main>

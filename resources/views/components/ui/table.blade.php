@@ -5,9 +5,9 @@
     'emptyText' => null,
 ])
 
-<div class="overflow-x-auto border-[3px] border-grout bg-surface" tabindex="0">
+<div class="overflow-x-auto rounded-card border border-border bg-surface" tabindex="0">
     <table class="stack-table w-full text-left text-sm sm:min-w-[40rem]">
-        <thead class="border-b-[3px] border-grout bg-surface-muted font-display text-muted">
+        <thead class="border-b border-border bg-surface-muted text-muted">
             <tr>
                 @foreach ($columns as $column)
                     <th scope="col" class="px-4 py-3">{{ $column }}</th>

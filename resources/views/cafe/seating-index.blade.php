@@ -1,16 +1,25 @@
-<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :nav-items="$navItems" :terms="$terms" :title="$labels['seating_heading'].' · '.$cafe->name">
-    <x-slot:welcome>
-        <div class="stage-welcome stage-welcome-scene">
-            <h1>{{ $labels['seating_heading'] }}</h1>
-            @if ($seatingNarrations['seating'])
-                @include('cafe.narrator', ['text' => $seatingNarrations['seating']])
-            @else
-                <p>{{ $stageCopy['seating_empty'] }}</p>
-            @endif
-        </div>
-    </x-slot:welcome>
+@extends('cafe.layout')
 
-    @if ($seatingAreas->isNotEmpty())
-        <x-slot:sidebar>@include('cafe.seating-nav')</x-slot:sidebar>
-    @endif
-</x-cafe-stage>
+@php($pageTitle = $labels['seating_heading'].' · '.$cafe->name)
+
+@section('content')
+    <x-page-head scene="seating" :title="$labels['seating_heading']">
+        <p class="scene-intro">{{ $seatingNarrations['seating'] ?? $stageCopy['seating_empty'] }}</p>
+    </x-page-head>
+
+    <div class="wrap page-body">
+        <div class="cards is-wide">
+            @foreach ($seatingAreas as $area)
+                <a href="{{ route('cafe.seating-area', ['cafeSlug' => $cafe->slug, 'areaSlug' => $area->slug, 'lang' => $locale]) }}" class="card">
+                    @if ($area->images->first())
+                        <img src="{{ $area->images->first()->image_source }}" alt="" loading="lazy">
+                    @else
+                        <span class="card-blank"></span>
+                    @endif
+                    <strong>{{ $area->translatedName($locale) }}</strong>
+                    <span>{{ $terms['area_type'][$area->area_type] ?? Str::headline($area->area_type) }} · {{ $area->min_guests > 1 ? $area->min_guests.'–' : '' }}{{ $area->max_guests }} {{ $stageCopy['guests_unit'] }} · @if ((float) $area->reservation_fee > 0){{ $cafe->currency }} {{ number_format((float) $area->reservation_fee, 0, ',', '.') }} {{ $stageCopy['per_table'] }}@else{{ $stageCopy['free'] }}@endif</span>
+                </a>
+            @endforeach
+        </div>
+    </div>
+@endsection

@@ -1,10 +1,8 @@
 <x-layouts.guest title="Admin Login">
-    <div class="bg-primary p-6 text-on-primary">
-        <h1 class="font-display text-3xl font-black tracking-tight">{{ config('app.name') }}</h1>
-        <p class="mt-2 text-sm">Cafe admin. Sign in to manage your cafe's AI Barista.</p>
-    </div>
+    <h1 class="font-display text-2xl text-text">{{ config('app.name') }}</h1>
+    <p class="mt-1 text-sm text-muted">Cafe admin. Sign in to manage your cafe's AI Barista.</p>
 
-    <div class="bg-surface p-6">
+    <div class="mt-5">
         @if ($errors->any())
             <x-ui.alert tone="danger" class="mb-4">{{ $errors->first() }}</x-ui.alert>
         @endif

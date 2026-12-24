@@ -1,4 +1,7 @@
+@extends('cafe.layout')
+
 @php
+    $pageTitle = $labels['info_heading'].' · '.$cafe->name;
     $about = $cafe->translatedDescription($locale);
     $mapUrl = $cafe->latitude && $cafe->longitude
         ? 'https://www.google.com/maps?q='.$cafe->latitude.','.$cafe->longitude
@@ -9,89 +12,76 @@
         'faq' => ['tab' => $stageCopy['info_tab_faq'], 'heading' => $stageCopy['info_faq']],
     ])->filter(fn ($section, $category) => ($infoItems[$category] ?? collect())->isNotEmpty());
 @endphp
-<x-cafe-stage :cafe="$cafe" :locale="$locale" :supported-locales="$supportedLocales" :labels="$labels" :stage-copy="$stageCopy" :narration="$narration" :scene="$scene" :nav-items="$navItems" :terms="$terms" :nav="false" :title="$labels['info_heading'].' · '.$cafe->name">
-    <div class="stage-panels">
-        <section class="stage-content @container" aria-label="{{ $labels['info_heading'] }}">
-            <div class="panel-head">
-                <h2>{{ $labels['info_heading'] }}</h2>
-                <a href="{{ route('cafe.show', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}" data-stage-exit data-tour-line="{{ $narration['tour_home'] }}" class="panel-close">{{ $stageCopy['back'] }}</a>
-            </div>
-            @include('cafe.narrator', ['text' => $sceneNarrations['info']])
 
-            @if ($about)
-                <p class="mt-4 leading-relaxed text-stone-600">{{ $about }}</p>
+@section('content')
+    <x-page-head scene="window" :title="$labels['info_heading']">
+        <p class="scene-intro">{{ $sceneNarrations['info'] }}</p>
+    </x-page-head>
+
+    <div class="wrap page-body is-narrow">
+        @if ($about)
+            <p class="lead">{{ $about }}</p>
+        @endif
+
+        <dl class="facts is-big">
+            <div><dt>{{ $stageCopy['opens'] }}</dt><dd>{{ substr($cafe->opening_time ?? '', 0, 5) ?: '–' }}</dd></div>
+            <div><dt>{{ $stageCopy['closes'] }}</dt><dd>{{ substr($cafe->closing_time ?? '', 0, 5) ?: '–' }}</dd></div>
+        </dl>
+
+        <div class="info-facts">
+            <a href="{{ $mapUrl }}" target="_blank" rel="noopener">
+                <x-info-icon name="place" />
+                <span>{{ $cafe->city ?: $stageCopy['info_address'] }}</span>
+            </a>
+            @if ($staffLinks['whatsapp_url'])
+                <a href="{{ $staffLinks['whatsapp_url'] }}" target="_blank" rel="noopener"><x-info-icon name="contact" /><span>{{ $wizard['whatsapp'] }}</span></a>
+            @elseif ($cafe->phone)
+                <a href="{{ $staffLinks['phone_url'] }}"><x-info-icon name="contact" /><span>{{ $cafe->phone }}</span></a>
             @endif
+            @if ($cafe->instagram)
+                <a href="https://instagram.com/{{ ltrim($cafe->instagram, '@') }}" target="_blank" rel="noopener"><x-info-icon name="about" /><span>{{ $cafe->instagram }}</span></a>
+            @endif
+        </div>
+        <p class="detail-small">{{ $cafe->address }}, {{ $cafe->city }}, {{ $cafe->country }}</p>
 
-            {{-- Opening and closing time, side by side like a receipt stub. --}}
-            <div class="info-stay">
-                <div class="info-stay-item">
-                    <span class="info-stay-label">{{ $stageCopy['opens'] }}</span>
-                    <span class="info-stay-time">{{ substr($cafe->opening_time ?? '', 0, 5) ?: '—' }}</span>
-                </div>
-                <div class="info-stay-item">
-                    <span class="info-stay-label">{{ $stageCopy['closes'] }}</span>
-                    <span class="info-stay-time">{{ substr($cafe->closing_time ?? '', 0, 5) ?: '—' }}</span>
-                </div>
-            </div>
+        @if ($sections->count() > 1)
+            <div class="info-tabs">
+                @foreach ($sections as $category => $section)
+                    <input type="radio" name="info-tab" id="info-tab-{{ $category }}" class="info-tab-radio" @checked($loop->first)>
+                @endforeach
 
-            <div class="info-facts">
-                <a href="{{ $mapUrl }}" target="_blank" rel="noopener" class="info-fact">
-                    <x-info-icon name="place" />
-                    <span>{{ $cafe->city ?: $stageCopy['info_address'] }}</span>
-                </a>
-                @if ($staffLinks['whatsapp_url'])
-                    <a href="{{ $staffLinks['whatsapp_url'] }}" target="_blank" rel="noopener" class="info-fact"><x-info-icon name="contact" /><span>{{ $wizard['whatsapp'] }}</span></a>
-                @elseif ($cafe->phone)
-                    <a href="{{ $staffLinks['phone_url'] }}" class="info-fact"><x-info-icon name="contact" /><span>{{ $cafe->phone }}</span></a>
-                @endif
-                @if ($cafe->instagram)
-                    <a href="https://instagram.com/{{ ltrim($cafe->instagram, '@') }}" target="_blank" rel="noopener" class="info-fact"><x-info-icon name="about" /><span>{{ $cafe->instagram }}</span></a>
-                @endif
-            </div>
-
-            <p class="info-address">{{ $cafe->address }}, {{ $cafe->city }}, {{ $cafe->country }}</p>
-
-            @if ($sections->count() > 1)
-                <div class="info-tabs">
+                <div class="info-tablist">
                     @foreach ($sections as $category => $section)
-                        <input type="radio" name="info-tab" id="info-tab-{{ $category }}" class="info-tab-radio" @checked($loop->first)>
-                    @endforeach
-
-                    <div class="info-tablist">
-                        @foreach ($sections as $category => $section)
-                            <label for="info-tab-{{ $category }}">{{ $section['tab'] }}</label>
-                        @endforeach
-                    </div>
-
-                    <div class="info-tabpanels">
-                        @foreach ($sections as $category => $section)
-                            <div class="info-tabpanel" data-panel="{{ $category }}">
-                                <div class="info-list">
-                                    @foreach ($infoItems[$category] as $item)
-                                        <details class="info-row">
-                                            <summary><span>{{ $item->translatedTitle($locale) }}</span></summary>
-                                            <p>{{ $item->translatedBody($locale) }}</p>
-                                        </details>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @elseif ($sections->isNotEmpty())
-                @php $only = $sections->keys()->first(); @endphp
-                <h3 class="info-section-heading">{{ $sections[$only]['heading'] }}</h3>
-                <div class="info-list">
-                    @foreach ($infoItems[$only] as $item)
-                        <details class="info-row">
-                            <summary><span>{{ $item->translatedTitle($locale) }}</span></summary>
-                            <p>{{ $item->translatedBody($locale) }}</p>
-                        </details>
+                        <label for="info-tab-{{ $category }}">{{ $section['tab'] }}</label>
                     @endforeach
                 </div>
-            @endif
 
-            <button type="button" data-hero-quick-message="{{ $labels['nav_info_q'] }}" class="stage-action mt-8">{{ $stageCopy['info_ask'] }}</button>
-        </section>
+                <div class="info-tabpanels">
+                    @foreach ($sections as $category => $section)
+                        <div class="info-tabpanel" data-panel="{{ $category }}">
+                            @foreach ($infoItems[$category] as $item)
+                                <details class="info-row">
+                                    <summary>{{ $item->translatedTitle($locale) }}</summary>
+                                    <p>{{ $item->translatedBody($locale) }}</p>
+                                </details>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @elseif ($sections->isNotEmpty())
+            @php($only = $sections->keys()->first())
+            <h2 class="detail-sub">{{ $sections[$only]['heading'] }}</h2>
+            @foreach ($infoItems[$only] as $item)
+                <details class="info-row">
+                    <summary>{{ $item->translatedTitle($locale) }}</summary>
+                    <p>{{ $item->translatedBody($locale) }}</p>
+                </details>
+            @endforeach
+        @endif
+
+        <div class="actions">
+            <button type="button" class="button" data-hero-quick-message="{{ $labels['nav_info_q'] }}">{{ $stageCopy['info_ask'] }}</button>
+        </div>
     </div>
-</x-cafe-stage>
+@endsection

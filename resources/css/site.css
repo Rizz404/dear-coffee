@@ -6,6 +6,8 @@
 @import './theme.css';
 @import './base.css';
 @import './site/chat.css';
+@import './site/pages.css';
+@import './site/forms.css';
 
 .site {
     --bg: #fdf3ea;
@@ -113,6 +115,11 @@
     font-size: 15px;
     font-weight: 500;
     white-space: nowrap;
+}
+
+.site-nav a[aria-current] {
+    background: rgb(253 243 234 / .18);
+    color: var(--apricot);
 }
 
 .site-nav a:hover,
@@ -494,6 +501,11 @@
 
     .site-panel .button {
         margin-top: 8px;
+    }
+
+    .site-panel > a[aria-current]:not(.button) {
+        font-weight: 700;
+        color: var(--brand);
     }
 }
 

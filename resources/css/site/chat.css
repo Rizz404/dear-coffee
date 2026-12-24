@@ -1,7 +1,8 @@
 /*
  * The barista chat. barista.js drives the same markup (cafe/chat.blade.php) and
- * builds the result cards with these class names. On the first screen it is a
- * single large input until the guest asks; then the log opens above it.
+ * builds the result cards with these class names. On the home page it is a
+ * single large input until the guest asks, then the log opens above it. On
+ * other pages it waits behind a button and opens as a floating panel.
  */
 
 .site [data-chat-widget],
@@ -16,13 +17,12 @@
     background: var(--surface);
 }
 
-.site .chat-log-header,
-.site .chat-log-messages,
+.site .ask .chat-log-header,
+.site .ask .chat-log-messages,
+.site .ask .chat-log-close,
+.site .ask .chat-launcher,
 .site .chat-starters,
-.site .chat-motif,
-.site .chat-log-expand,
-.site .chat-log-close,
-.site .chat-launcher {
+.site .chat-log-expand {
     display: none;
 }
 
@@ -292,7 +292,8 @@
     grid-column: 1 / -1;
 }
 
-.site .chat-tile.is-row {
+.site .chat-tile.is-row,
+.site .chat-tile.is-wide:has(> .chat-tile-photo) {
     flex-direction: row;
 }
 
@@ -467,5 +468,158 @@
 @media (prefers-reduced-motion: reduce) {
     .site .chat-thinking-dots i {
         animation: none;
+    }
+}
+
+/* Pages other than home. */
+.site .dock .chat-launcher {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
+    display: inline-flex;
+    min-height: 56px;
+    align-items: center;
+    padding: 0 24px;
+    border: 2px solid var(--bg);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgb(43 23 16 / .35);
+    cursor: pointer;
+}
+
+.site .dock .chat-launcher:hover {
+    background: var(--brand);
+}
+
+.site .dock #barista-app.is-open {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 40;
+    display: flex;
+    width: min(440px, calc(100vw - 40px));
+    height: min(680px, calc(100dvh - 40px));
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 24px 70px rgb(43 23 16 / .4);
+}
+
+.site .dock #barista-app:not(.is-open) .chat-log,
+.site .dock #barista-app:not(.is-open) .chat-bar,
+.site .dock #barista-app.is-open .chat-launcher {
+    display: none;
+}
+
+.site .dock .chat-log {
+    flex: 1;
+}
+
+.site .dock .chat-log-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px 14px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.site .dock .chat-log-messages {
+    flex: 1;
+    min-height: 0;
+}
+
+.site .dock .chat-log-close {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.site .dock .chat-log-close:hover {
+    background: var(--soft);
+}
+
+.site .dock .chat-bar {
+    margin: 0 12px 12px;
+}
+
+.site .dock .chat-bar input {
+    font-size: 16px;
+}
+
+.site .dock .chat-bar button {
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 16px;
+}
+
+.site .dock .chat-bar .chat-mic {
+    width: 40px;
+    padding: 0;
+}
+
+.site .chat-draft-dialog {
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.site .chat-draft-title {
+    font-weight: 700;
+}
+
+.site .chat-draft-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.site .chat-slot.is-strong {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.site .dock .chat-draft-dialog:not([hidden]) {
+    order: 2;
+}
+
+.site .dock .chat-bar {
+    order: 3;
+}
+
+/* Room for the floating button under the last line of a page. */
+.site:has(.dock) .site-footer {
+    padding-bottom: 104px;
+}
+
+@media (max-width: 599px) {
+    .site .dock .chat-launcher {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .site .dock #barista-app.is-open {
+        inset: 0;
+        width: auto;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .site .dock .chat-bar {
+        margin: 0 8px 8px;
     }
 }

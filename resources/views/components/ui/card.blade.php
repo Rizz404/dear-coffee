@@ -4,9 +4,9 @@
     'flush' => false,
 ])
 
-<section {{ $attributes->class(['border-[3px] border-grout bg-surface', 'p-5' => ! $flush]) }}>
+<section {{ $attributes->class(['rounded-card border border-border bg-surface', 'p-5' => ! $flush]) }}>
     @if ($heading)
-        <h2 class="font-display text-lg font-black text-text">{{ $heading }}</h2>
+        <h2 class="text-base font-semibold text-text">{{ $heading }}</h2>
     @endif
 
     {{ $slot }}

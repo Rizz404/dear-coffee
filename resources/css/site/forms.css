@@ -1,0 +1,491 @@
+/* The reservation wizard (its data-* hooks belong to reservation.js) and the coffee machine simulator. */
+
+.wizard-note {
+    color: var(--muted);
+}
+
+.wizard-progress {
+    margin-top: 20px;
+}
+
+.wizard-step-label {
+    font-weight: 700;
+    color: var(--brand);
+}
+
+.wizard-progress ol {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.wizard-progress li {
+    min-width: 0;
+    flex: 1;
+}
+
+.wizard-progress li::before {
+    display: block;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--soft);
+    content: '';
+}
+
+.wizard-progress li span {
+    display: block;
+    overflow: hidden;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wizard-progress li.is-done::before,
+.wizard-progress li.is-current::before {
+    background: var(--brand);
+}
+
+.wizard-progress li.is-current span {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.wizard-step {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.wizard-step-wide {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.wizard-field,
+.wizard-step fieldset {
+    display: block;
+    min-width: 0;
+}
+
+.wizard-field-wide,
+.wizard-hint {
+    grid-column: 1 / -1;
+}
+
+.wizard-field > span,
+.wizard-step legend {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.wizard-field input,
+.wizard-field textarea,
+.wizard-select {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    font-size: 16px;
+}
+
+.wizard-field input:focus,
+.wizard-field textarea:focus,
+.wizard-select:focus {
+    border-color: var(--brand);
+    outline: none;
+}
+
+.wizard-hint {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.wizard-seats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.wizard-seat {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.wizard-seat input,
+.wizard-pills input,
+.wizard-slots input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wizard-seat-body {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.wizard-seat-body strong {
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.wizard-seat-price {
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--ink);
+}
+
+.wizard-seat-hint {
+    color: var(--alert);
+}
+
+.wizard-seat input:checked + .wizard-seat-body {
+    border-color: var(--brand);
+    background: var(--soft);
+}
+
+.wizard-seat input:focus-visible + .wizard-seat-body,
+.wizard-pills input:focus-visible + span,
+.wizard-slots input:focus-visible + span {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.wizard-seat.is-disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.wizard-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wizard-pills label,
+.wizard-slots label {
+    cursor: pointer;
+}
+
+.wizard-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+}
+
+.wizard-pills span,
+.wizard-slots span {
+    display: block;
+    padding: 11px 16px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+}
+
+.wizard-pills input:checked + span,
+.wizard-slots input:checked + span {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.wizard-slots input:disabled + span {
+    cursor: not-allowed;
+    opacity: .4;
+    text-decoration: line-through;
+}
+
+.wizard-summary {
+    border-top: 1px solid var(--line);
+}
+
+.wizard-summary > div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.wizard-summary dt {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.wizard-summary dd {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    overflow-wrap: anywhere;
+}
+
+.wizard-summary dd button {
+    min-height: 32px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    font-weight: 600;
+    color: var(--brand);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.wizard-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+}
+
+.wizard-total strong {
+    font-size: 28px;
+    color: var(--ink);
+}
+
+.wizard-error {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--alert-soft);
+    color: var(--alert);
+}
+
+.wizard-alternatives ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.wizard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.wizard-actions button:disabled {
+    cursor: wait;
+    opacity: .55;
+}
+
+.site .wizard [hidden],
+.wizard-step[hidden],
+.wizard-error[hidden] {
+    display: none;
+}
+
+.site .wizard-done-title {
+    font-size: 28px;
+}
+
+.wizard-reference-label {
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.wizard-reference {
+    font: 40px/1.2 var(--font-head);
+    font-variant-numeric: lining-nums;
+    letter-spacing: .03em;
+}
+
+.wizard-status {
+    display: inline-block;
+    margin-block: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #f9c9a6;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Coffee machine simulator */
+.coffee-number {
+    font: clamp(40px, 6vw, 60px)/1.15 var(--font-head);
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--brand);
+}
+
+.coffee-alert {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--alert-soft);
+    color: var(--alert);
+}
+
+.coffee-alert[hidden] {
+    display: none;
+}
+
+.coffee-layout {
+    display: grid;
+    gap: 8px 32px;
+}
+
+.coffee-machine {
+    position: relative;
+    width: 220px;
+    height: 190px;
+    margin: 16px 0;
+    border-radius: 18px;
+    background: var(--ink);
+}
+
+.coffee-machine-spout {
+    position: absolute;
+    top: 0;
+    left: 50px;
+    width: 120px;
+    height: 30px;
+    border-radius: 0 0 60px 60px;
+    background: var(--apricot);
+}
+
+.coffee-cup {
+    position: absolute;
+    bottom: 24px;
+    left: 56px;
+    width: 100px;
+    height: 84px;
+    border-radius: 6px 6px 46px 46px;
+    background: var(--bg);
+}
+
+.coffee-cup::after {
+    position: absolute;
+    top: 10px;
+    right: -26px;
+    width: 26px;
+    height: 40px;
+    border: 7px solid var(--bg);
+    border-left: 0;
+    border-radius: 0 24px 24px 0;
+    content: '';
+}
+
+.coffee-fill {
+    position: absolute;
+    inset: 8px 7px 7px;
+    border-radius: 2px 2px 40px 40px;
+    background: #7a4526;
+    transform: scaleY(var(--coffee-progress, 0));
+    transform-origin: bottom;
+    transition: transform .6s ease;
+}
+
+.coffee-stream {
+    position: absolute;
+    top: 30px;
+    left: 106px;
+    display: none;
+    width: 8px;
+    height: 52px;
+    background: #7a4526;
+}
+
+.coffee-machine[data-state='brewing'] .coffee-stream {
+    display: block;
+    animation: coffee-pour .8s ease-in-out infinite alternate;
+}
+
+.coffee-saucer {
+    position: absolute;
+    bottom: 14px;
+    left: 40px;
+    width: 140px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--apricot);
+}
+
+.coffee-step {
+    padding: 8px 14px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+}
+
+.coffee-step[aria-current='step'] {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 700;
+}
+
+.coffee-progress {
+    appearance: none;
+    overflow: hidden;
+    height: 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--soft);
+}
+
+.coffee-progress::-webkit-progress-bar {
+    background: var(--soft);
+}
+
+.coffee-progress::-webkit-progress-value {
+    background: var(--brand);
+    transition: width .6s ease;
+}
+
+.coffee-progress::-moz-progress-bar {
+    background: var(--brand);
+}
+
+@keyframes coffee-pour {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+@media (min-width: 640px) {
+    .coffee-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .coffee-layout > :first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 599px) {
+    .wizard-progress li span {
+        display: none;
+    }
+
+    .wizard-summary > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .coffee-machine[data-state='brewing'] .coffee-stream {
+        animation: none;
+    }
+
+    .coffee-fill {
+        transition: none;
+    }
+}

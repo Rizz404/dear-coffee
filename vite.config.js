@@ -15,12 +15,6 @@ export default defineConfig({
                 bunny('Figtree', {
                     weights: [400, 500, 600, 700],
                 }),
-                bunny('Red Hat Display', {
-                    weights: [700, 900],
-                }),
-                bunny('Red Hat Text', {
-                    weights: [400, 500, 600, 700],
-                }),
             ],
         }),
         tailwindcss(),

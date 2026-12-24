@@ -1,4 +1,4 @@
-@props(['title', 'locale', 'supportedLocales', 'soundOn', 'soundOff', 'cafe' => null, 'navItems' => [], 'navLabel' => null, 'footer' => null])
+@props(['title', 'locale', 'supportedLocales', 'soundOn', 'soundOff', 'cafe' => null, 'navItems' => [], 'navLabel' => null, 'footer' => null, 'current' => null])
 {{-- The guest website frame: header with plain navigation, the page, a short footer. --}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', $locale) }}">
@@ -13,6 +13,7 @@
 </head>
 <body class="site antialiased">
     @php
+        $section = ['menu-item' => 'menu', 'seating-area' => 'seating', 'facility' => 'facilities'][$current] ?? $current;
         $links = collect($navItems)->where('key', '!=', 'reservation');
         $reserve = collect($navItems)->firstWhere('key', 'reservation');
     @endphp
@@ -23,7 +24,7 @@
             @if ($links->isNotEmpty())
                 <nav class="site-nav" aria-label="{{ $navLabel }}">
                     @foreach ($links as $item)
-                        <a href="{{ $item['href'] }}">{{ $item['label'] }}</a>
+                        <a href="{{ $item['href'] }}" @if($item['key'] === $section) aria-current="page" @endif>{{ $item['label'] }}</a>
                     @endforeach
                 </nav>
             @endif
@@ -37,16 +38,16 @@
                 <x-sound-toggle :on="$soundOn" :off="$soundOff" />
 
                 @if ($reserve)
-                    <a href="{{ $reserve['href'] }}" class="button">{{ $reserve['label'] }}</a>
+                    <a href="{{ $reserve['href'] }}" class="button" @if($section === 'reservation') aria-current="page" @endif>{{ $reserve['label'] }}</a>
                     <details class="site-burger">
                         <summary aria-label="{{ $navLabel }}">
                             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                         </summary>
                         <div class="site-panel">
                             @foreach ($links as $item)
-                                <a href="{{ $item['href'] }}">{{ $item['label'] }}</a>
+                                <a href="{{ $item['href'] }}" @if($item['key'] === $section) aria-current="page" @endif>{{ $item['label'] }}</a>
                             @endforeach
-                            <a href="{{ $reserve['href'] }}" class="button">{{ $reserve['label'] }}</a>
+                            <a href="{{ $reserve['href'] }}" class="button" @if($section === 'reservation') aria-current="page" @endif>{{ $reserve['label'] }}</a>
                             <x-sound-toggle :on="$soundOn" :off="$soundOff" />
                         </div>
                     </details>

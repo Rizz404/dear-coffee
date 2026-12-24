@@ -10,7 +10,7 @@
                     <div class="flex {{ $message->role === 'guest' ? 'justify-end' : 'justify-start' }}">
                         <div @class([
                             'max-w-[80%] rounded-control px-3 py-2 text-sm',
-                            'bg-info text-on-primary' => $message->role === 'guest',
+                            'bg-primary text-on-primary' => $message->role === 'guest',
                             'bg-surface-muted text-text' => $message->role === 'assistant',
                             'border border-border-strong bg-surface text-text' => $message->role === 'staff',
                             'border border-warning-border bg-warning-soft text-xs text-warning' => $message->role === 'system',
@@ -34,8 +34,8 @@
         </x-ui.card>
 
         <div class="space-y-4">
-            <div class="border border-warning-border bg-warning-soft p-4">
-                <p class="font-display font-black text-warning">{{ ucwords(str_replace('_', ' ', $handover->reason)) }}</p>
+            <div class="rounded-card border border-warning-border bg-warning-soft p-4">
+                <p class="font-semibold text-warning">{{ ucwords(str_replace('_', ' ', $handover->reason)) }}</p>
                 <p class="mt-2 text-sm text-warning">{{ $handover->summary }}</p>
             </div>
 

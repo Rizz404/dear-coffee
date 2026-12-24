@@ -4,69 +4,46 @@
  * introduce colors in those views, in resources/js/ui, or in other
  * stylesheets (npm run lint:ui checks it).
  *
- * The guest-facing stage (presentation.css and the cafe-stage views) keeps
- * its own colours in resources/css/stage/tokens.css and is exempt.
+ * The guest website keeps its own colours in resources/css/site.css and is
+ * exempt.
  */
 
 @theme {
-    --font-sans: 'Red Hat Text', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Red Hat Display', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Young Serif', Georgia, serif;
 
-    /* Brand: cement-tile green and turmeric on glaze white, grout between. */
-    --color-primary: #0e5a47;
-    --color-primary-hover: #093f32;
-    --color-accent: #e8a91d;
-    --color-accent-hover: #cf9310;
-    --color-canvas: #dfe6e2;
-    --color-grout: #c3cdc7;
-    --color-surface: #f4f6f2;
-    --color-surface-muted: #e3ebe6;
-    --color-surface-hover: #d8e8e0;
-    --color-text: #14241f;
-    --color-muted: #40524b;
-    --color-subtle: #56665f;
-    --color-border: #cdd8d2;
-    --color-border-strong: #8ea198;
+    /* Dark roast, warm cream and burnt orange, shared with the guest site. */
+    --color-primary: #b64718;
+    --color-primary-hover: #953810;
+    --color-canvas: #fdf8f3;
+    --color-surface: #ffffff;
+    --color-surface-muted: #faf2ea;
+    --color-surface-hover: #f6e6d8;
+    --color-text: #2b1710;
+    --color-muted: #6b4a3d;
+    --color-subtle: #806458;
+    --color-border: #ead5c3;
+    --color-border-strong: #cfae97;
 
-    --color-success: #0e5a47;
-    --color-success-soft: #d8e8e0;
-    --color-success-border: #a9c9bb;
-    --color-warning: #6b4a05;
-    --color-warning-soft: #fbf0d3;
-    --color-warning-border: #eccb78;
-    --color-danger: #a3302a;
-    --color-danger-hover: #85241f;
-    --color-danger-soft: #fbeae8;
-    --color-danger-border: #e5b3ae;
-    --color-info: #2440a8;
-    --color-info-soft: #e1e5f6;
+    --color-success: #1f6b45;
+    --color-success-soft: #e8f4ee;
+    --color-success-border: #b7dbc8;
+    --color-warning: #7a4d04;
+    --color-warning-soft: #fdf1d8;
+    --color-warning-border: #f0cf8a;
+    --color-danger: #9f2d24;
+    --color-danger-hover: #82231b;
+    --color-danger-soft: #fbe6e2;
+    --color-danger-border: #eab5ae;
 
-    --color-overlay: rgb(20 36 31 / 0.55);
+    --color-overlay: rgb(43 23 16 / 0.5);
 
-    --radius-control: 0.5625rem;
-    --radius-card: 0px;
-}
+    --radius-control: 0.625rem;
+    --radius-card: 1rem;}
 
 @theme inline {
     --color-on-primary: var(--color-surface);
-    --color-on-accent: var(--color-text);
-    --color-focus: var(--color-info);
+    --color-focus: var(--color-primary-hover);
 }
 
-/* Whole tiles with grout between: `round` resizes them so none is cut at an edge. */
-@utility tile-motif {
-    background-image: linear-gradient(to right, var(--color-grout) 3px, transparent 3px),
-        linear-gradient(to bottom, var(--color-grout) 3px, transparent 3px), url('../images/tiles/bean.svg');
-    background-size: 3.5rem 3.5rem;
-    background-repeat: round;
-}
-
-@utility tile-floor {
-    background-image: linear-gradient(to right, var(--color-grout) 3px, transparent 3px),
-        linear-gradient(to bottom, var(--color-grout) 3px, transparent 3px), url('../images/tiles/bean.svg');
-    background-size: 11rem 11rem;
-    background-repeat: round;
-    background-attachment: fixed;
-    box-shadow: inset -3px -3px 0 var(--color-grout);
-}

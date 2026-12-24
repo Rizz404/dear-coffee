@@ -13,8 +13,8 @@ final class ComponentStyles
 
     /** @var array<string, string> */
     private const BUTTON_VARIANTS = [
-        'primary' => 'bg-accent text-on-accent hover:bg-accent-hover',
-        'secondary' => 'border-[1.5px] border-border-strong bg-surface text-text hover:bg-surface-muted',
+        'primary' => 'bg-primary text-on-primary hover:bg-primary-hover',
+        'secondary' => 'border border-border-strong bg-surface text-text hover:bg-surface-muted',
         'danger' => 'bg-danger text-on-primary hover:bg-danger-hover',
         'ghost' => 'text-muted hover:bg-surface-hover',
     ];
