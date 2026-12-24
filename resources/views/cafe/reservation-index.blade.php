@@ -3,7 +3,7 @@
 @php($pageTitle = $labels['reservation_heading'].' · '.$cafe->name)
 
 @section('content')
-    <x-page-head scene="reservation" :title="$wizard['title']" />
+    <x-page-head narrow scene="reservation" :title="$wizard['title']" />
 
     <div class="wrap page-body is-narrow">
         <div class="panel">

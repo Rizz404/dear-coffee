@@ -58,11 +58,11 @@
                 <header class="chat-log-header">
                     <div class="min-w-0 flex-1">
                         <h2 class="chat-log-title">{{ $labels['chat_heading'] }}</h2>
-                        <p class="chat-log-subtitle truncate">{{ $labels['chat_subtitle'] }}</p>
+                        <p class="chat-log-subtitle">{{ $labels['chat_subtitle'] }}</p>
                         <p data-chat-status class="chat-status" aria-live="polite" hidden></p>
                     </div>
                     <button type="button" data-chat-new class="chat-log-new" aria-label="{{ $labels['chat_new'] }}">{{ $labels['chat_new'] }}</button>
-                    <button type="button" data-chat-close class="chat-log-close" aria-label="{{ $labels['chat_close'] }}"><span aria-hidden="true">×</span></button>
+                    <button type="button" data-chat-close class="chat-log-close" aria-label="{{ $labels['chat_close'] }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                 </header>
 
                 <div data-messages role="log" aria-live="polite" aria-label="{{ $labels['chat_heading'] }}" class="chat-log-messages space-y-3" tabindex="0"></div>
@@ -107,7 +107,8 @@
                 </div>
             </div>
 
-            <button type="button" data-chat-launcher class="chat-launcher" aria-controls="barista-chat-log" aria-expanded="false">
-                {{ $labels['chat_open'] }}
+            <button type="button" data-chat-launcher class="chat-launcher" aria-label="{{ $labels['chat_open'] }}" aria-controls="barista-chat-log" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4V6Z"/></svg>
+                <span>{{ $labels['chat_open'] }}</span>
             </button>
         </div>

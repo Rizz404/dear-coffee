@@ -4,6 +4,9 @@
         @case('about')
             <rect x="5" y="3" width="14" height="18" rx="1.2"/><path d="M9 21v-4.5h6V21M9 7.5h1M14 7.5h1M9 11.5h1M14 11.5h1"/>
             @break
+        @case('instagram')
+            <rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/>
+            @break
         @case('policies')
             <path d="M12 3.5 19 6v5.5c0 4.6-3 8.2-7 9.3-4-1.1-7-4.7-7-9.3V6l7-2.5Z"/><path d="m9.2 12 1.9 1.9 3.7-3.8"/>
             @break

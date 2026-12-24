@@ -19,6 +19,13 @@
     background: var(--bg);
 }
 
+.page-title.is-narrow {
+    width: min(760px, 100%);
+    padding-inline: 0;
+    box-shadow: 0 0 0 20px var(--bg);
+    clip-path: inset(-20px -20px 0);
+}
+
 .page-title h1 {
     font-size: clamp(32px, 4vw, 46px);
     line-height: 1.15;
@@ -535,6 +542,12 @@
 
     .page-title {
         padding: 20px 16px 4px;
+    }
+
+    .page-title.is-narrow {
+        padding-inline: 16px;
+        box-shadow: none;
+        clip-path: none;
     }
 
     .page-body.is-narrow {

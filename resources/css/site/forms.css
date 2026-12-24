@@ -166,6 +166,9 @@
 
 .wizard-seat.is-disabled {
     cursor: not-allowed;
+}
+
+.wizard-seat.is-disabled .wizard-seat-body > :not(.wizard-seat-hint) {
     opacity: .55;
 }
 
@@ -456,6 +459,13 @@
 @keyframes coffee-pour {
     from { opacity: .55; }
     to { opacity: 1; }
+}
+
+@media (max-width: 639px) {
+    .coffee-machine {
+        order: 1;
+        justify-self: center;
+    }
 }
 
 @media (min-width: 640px) {

@@ -3,7 +3,7 @@
 @php($pageTitle = $labels['staff_heading'].' · '.$cafe->name)
 
 @section('content')
-    <x-page-head scene="backbar" :title="$labels['staff_heading']">
+    <x-page-head narrow scene="backbar" :title="$labels['staff_heading']">
         <p class="scene-intro">{{ $stageCopy['staff_intro'] }}</p>
     </x-page-head>
 

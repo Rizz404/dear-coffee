@@ -14,7 +14,7 @@
 @endphp
 
 @section('content')
-    <x-page-head scene="window" :title="$labels['info_heading']">
+    <x-page-head narrow scene="window" :title="$labels['info_heading']">
         <p class="scene-intro">{{ $sceneNarrations['info'] }}</p>
     </x-page-head>
 
@@ -39,7 +39,7 @@
                 <a href="{{ $staffLinks['phone_url'] }}"><x-info-icon name="contact" /><span>{{ $cafe->phone }}</span></a>
             @endif
             @if ($cafe->instagram)
-                <a href="https://instagram.com/{{ ltrim($cafe->instagram, '@') }}" target="_blank" rel="noopener"><x-info-icon name="about" /><span>{{ $cafe->instagram }}</span></a>
+                <a href="https://instagram.com/{{ ltrim($cafe->instagram, '@') }}" target="_blank" rel="noopener"><x-info-icon name="instagram" /><span>{{ $cafe->instagram }}</span></a>
             @endif
         </div>
         <p class="detail-small">{{ collect([$cafe->address, $cafe->city, $cafe->country])->filter()->implode(', ') }}</p>

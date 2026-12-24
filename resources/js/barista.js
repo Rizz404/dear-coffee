@@ -97,6 +97,17 @@ function initBarista() {
     let isOpen = isDocked();
     let draftDialogOpen = false;
 
+    /** On the home page the question card grows into the conversation, and shrinks back. */
+    function grow(change) {
+        const card = isDocked() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? widget.closest('.ask') : null;
+        const from = card?.offsetHeight;
+        change();
+        const to = card?.offsetHeight;
+        if (card && from !== to) {
+            card.animate([{ height: `${from}px`, overflow: 'hidden' }, { height: `${to}px`, overflow: 'hidden' }], { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        }
+    }
+
     function setChatStatus(text, tone = '') {
         if (!chatStatus) return;
 
@@ -613,7 +624,7 @@ function initBarista() {
         if (!guestToken) return;
 
         openPanel();
-        if (!retry) messagesEl.appendChild(bubble('guest', text));
+        if (!retry) grow(() => messagesEl.appendChild(bubble('guest', text)));
         window.cafeSound?.play('sent');
         scrollToBottom();
         setBusy(true);
@@ -688,7 +699,7 @@ function initBarista() {
         stopListening({ send: false });
         stopPolling();
         localStorage.removeItem(config.storageKey);
-        messagesEl.replaceChildren();
+        grow(() => messagesEl.replaceChildren());
         handedOver = false;
         knownMessageCount = 0;
         statusBanner.classList.add('hidden');
