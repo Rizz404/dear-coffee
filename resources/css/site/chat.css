@@ -1,0 +1,459 @@
+/*
+ * The barista chat as a panel in the page. barista.js drives the same markup
+ * (cafe/chat.blade.php) and builds the result cards with these class names.
+ */
+
+.site [data-chat-widget] {
+    display: contents;
+}
+
+.site #barista-app {
+    position: relative;
+    display: flex;
+    height: min(640px, calc(100dvh - 140px));
+    min-height: 480px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.site .chat-log {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.site .chat-log-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.site .chat-log-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.site .chat-log-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.site .chat-motif,
+.site .chat-log-expand,
+.site .chat-log-close,
+.site .chat-launcher {
+    display: none;
+}
+
+.site .chat-log-new {
+    min-height: 36px;
+    flex-shrink: 0;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.site .chat-log-new:hover:not(:disabled) {
+    background: var(--soft);
+}
+
+.site button:disabled {
+    cursor: wait;
+    opacity: .5;
+}
+
+.site .chat-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand);
+}
+
+.site .chat-status.is-error {
+    color: var(--alert);
+}
+
+.site .chat-status[hidden],
+.site .chat-thinking[hidden],
+.site .chat-draft-dialog[hidden] {
+    display: none;
+}
+
+.site .chat-log-messages {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 18px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.site .chat-say,
+.site .chat-me,
+.site .chat-team {
+    max-width: min(85%, 56ch);
+    padding: 10px 14px;
+    border-radius: 14px;
+}
+
+.site .chat-say {
+    background: var(--soft);
+}
+
+.site .chat-me {
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.site .chat-team {
+    border: 1px solid var(--line);
+}
+
+.site .chat-team-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand);
+}
+
+.site .chat-prose > * + * {
+    margin-top: .5em;
+}
+
+.site .chat-prose ul {
+    padding-left: 1.25em;
+    list-style: disc;
+}
+
+.site .chat-prose ol {
+    padding-left: 1.25em;
+    list-style: decimal;
+}
+
+.site .chat-host-avatar {
+    display: none;
+}
+
+.site .chat-thinking {
+    display: flex;
+    padding: 0 18px 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.site .chat-thinking-bubble {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.site .chat-thinking-dots {
+    display: inline-flex;
+    gap: 3px;
+}
+
+.site .chat-thinking-dots i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--brand);
+    animation: chat-dot 1.1s ease-in-out infinite;
+}
+
+.site .chat-thinking-dots i:nth-child(2) { animation-delay: .15s; }
+.site .chat-thinking-dots i:nth-child(3) { animation-delay: .3s; }
+
+@keyframes chat-dot {
+    0%, 60%, 100% { opacity: .3; }
+    30% { opacity: 1; }
+}
+
+.site .chat-starters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 18px 12px;
+}
+
+.site .chat-log:has(.chat-me) .chat-starters {
+    display: none;
+}
+
+.site .chat-starters button,
+.site .chat-slot {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.site .chat-starters button:hover,
+.site .chat-slot:hover {
+    border-color: var(--brand);
+    background: var(--soft);
+}
+
+.site .chat-banner {
+    padding: 8px 18px;
+    background: var(--soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.site .chat-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px 10px 16px;
+    border-top: 1px solid var(--line);
+}
+
+.site .chat-bar:focus-within {
+    box-shadow: inset 0 0 0 2px var(--brand);
+    border-radius: 0 0 17px 17px;
+}
+
+.site .chat-bar input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    background: transparent;
+    font-size: 16px;
+    outline: none;
+}
+
+.site .chat-bar input:focus-visible {
+    outline: none;
+}
+
+.site .chat-bar input::placeholder {
+    color: var(--muted);
+}
+
+.site .chat-bar button {
+    min-height: 44px;
+    flex-shrink: 0;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.site .chat-bar button:hover:not(:disabled) {
+    background: var(--brand-deep);
+}
+
+.site .chat-bar .chat-mic {
+    display: grid;
+    width: 44px;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+}
+
+.site .chat-bar .chat-mic:hover:not(:disabled) {
+    background: var(--soft);
+}
+
+.site .chat-bar .chat-mic.is-listening {
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.site .chat-bar .chat-mic[hidden] {
+    display: none;
+}
+
+/* Results the barista shows inside the conversation. */
+.site .chat-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+}
+
+.site .chat-tile {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.site .chat-tile.is-wide,
+.site .chat-tile.is-row {
+    grid-column: 1 / -1;
+}
+
+.site .chat-tile.is-row {
+    flex-direction: row;
+}
+
+.site .chat-tile-photo {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+}
+
+.site .chat-tile.is-row .chat-tile-photo,
+.site .chat-tile.is-wide .chat-tile-photo {
+    width: 96px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.site .chat-tile-body {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.site .chat-tile-title {
+    font: 600 15px/1.3 var(--font-head);
+}
+
+.site .chat-tile-price {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.site .chat-tile-price span,
+.site .chat-tile-text {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.site .chat-tile-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.site .chat-pills,
+.site .chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.site .chat-pills[data-slots] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: stretch;
+}
+
+.site .chat-pills[data-slots] .chat-slot {
+    padding-inline: 6px;
+    font-size: 13px;
+}
+
+.site .chat-pill {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--soft);
+    font-size: 12px;
+}
+
+.site .chat-pill.is-accent {
+    background: #ecd3ae;
+}
+
+.site .chat-pill.is-alert {
+    background: var(--alert-soft);
+    color: var(--alert);
+}
+
+.site .chat-tile-button {
+    min-height: 36px;
+    align-self: stretch;
+    margin-top: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.site .chat-tile-button:hover {
+    border-color: var(--brand);
+    background: var(--soft);
+}
+
+.site .chat-tile-button.is-primary {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.site .chat-tile.is-done,
+.site .chat-tile.is-notice {
+    background: var(--soft);
+}
+
+.site .chat-tile.is-error {
+    background: var(--alert-soft);
+    color: var(--alert);
+}
+
+/* On a phone the panel fills what is left of the first screen under the short intro. */
+@media (max-width: 599px) {
+    .site #barista-app {
+        height: max(360px, calc(100svh - 262px));
+        min-height: 0;
+    }
+
+    .site .chat-log-subtitle {
+        display: none;
+    }
+
+    .site .chat-starters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .site .chat-starters button {
+        flex-shrink: 0;
+    }
+
+    .site .chat-bar {
+        padding-left: 12px;
+    }
+
+    .site .chat-bar button {
+        padding: 0 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site .chat-thinking-dots i {
+        animation: none;
+    }
+}

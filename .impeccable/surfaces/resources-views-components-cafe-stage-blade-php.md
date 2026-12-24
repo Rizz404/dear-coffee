@@ -5,23 +5,23 @@ primary_target: "resources/views/components/cafe-stage.blade.php"
 related_targets: ["resources/views/opening.blade.php","resources/views/cafe/show.blade.php"]
 ---
 
-# Dear Coffee: guest stage
+# Dear Coffee: guest site
 
 ## Scope
-Opening screen and every guest scene of a demo cafe. Mode: experience. Build path: code-led (image generation unavailable).
-Audience: guests whose main job is talking to the AI; portfolio reviewers second.
-Constraints: id/en/ja, no guide character, static scene intros, chat stays the centre, no invented claims.
+Opening screen and every guest page of a demo cafe. Mode: persuade. Build path: code-led. Home and opening first, then wait for the user's approval.
+Constraints: id/en/ja, chat stays the centre, no invented claims, coffee simulator, multiple cafes.
+Replaces the tiled-floor design, which the user found too unconventional, busy and confusing.
 
 ## Direction contract
 
-THESIS: The cafe is its own cement-tile floor, and the conversation is the one large plain tile laid into it. Refuses the hero photo with a chat widget in the corner.
+THESIS: A cafe website that works the way people already expect, where the barista chat is the most prominent thing on the first screen. Refuses novelty layouts, locked full-screen stages and decorative blocks.
 
-OWN-WORLD: Tegel kunci floor. Glaze white, deep green, turmeric yellow, cobalt blue on grey-green grout. Authored vector motifs built from coffee beans and quarter circles. Square tiles, thin grout, flat colour, no drop shadows. Red Hat Display and Red Hat Text.
+OWN-WORLD: Warm cream ground, white chat surface, dark coffee ink, coffee brown as the only action colour. Bricolage Grotesque headings, Figtree text. Thin warm lines, generous space, no motif, no shadows.
 
-STORY: The guest arrives, sees the barista already listening, asks, and reaches menu, seating or a table request from the tiles around the conversation.
+STORY: The guest reads where they are, asks the barista or taps a starter question, then scrolls to featured dishes, seating, hours and address.
 
-FIRST VIEWPORT: 8x5 tile grid. Name and tools top-left (3x1). Green greeting tile below it (3x3). Chat tile in the middle (4x4) with composer at its foot and starter questions above it. One column of motif tiles at the right. Six named navigation tiles along the bottom, reservation in yellow. Primary action: type and send.
+FIRST VIEWPORT: Header with the cafe name, plain text links, languages and one reservation button. Below it two columns: headline, cafe description and two buttons on the left; the open chat with its input on the right. On a phone: header with a menu button, short headline, then the chat with its input visible.
 
-FORM: Lantai Tegel, position 1 on the grounded list, chosen by the user over the rolled direction. seed:1dcf787909e9b642. Signature interaction: motif tiles quarter-turn while the barista is thinking or listening, then settle.
+FORM: Conventional scrolling cafe website. seed: none (pinned), by the user's choice "Situs kafe biasa: header di atas, chat besar di layar pertama, menu dan tempat duduk di bawahnya" and "Hangat khas kopi".
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

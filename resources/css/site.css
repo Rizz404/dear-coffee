@@ -1,0 +1,485 @@
+/*
+ * The guest website: a normal scrolling cafe site with the barista chat on the
+ * first screen. Warm cream, coffee ink, coffee brown as the one action colour.
+ */
+@import 'tailwindcss';
+@import './theme.css';
+@import './base.css';
+@import './site/chat.css';
+
+.site {
+    --bg: #faf6f0;
+    --surface: #ffffff;
+    --soft: #f3ebe0;
+    --line: #e5d9c9;
+    --ink: #2a1c12;
+    --muted: #6a5646;
+    --brand: #6f4126;
+    --brand-deep: #55301b;
+    --on-brand: #fffaf3;
+    --alert: #9f2d24;
+    --alert-soft: #fbece9;
+
+    --font-body: 'Figtree', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', ui-sans-serif, system-ui, sans-serif;
+    --font-head: 'Bricolage Grotesque', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', ui-sans-serif, system-ui, sans-serif;
+
+    --color-focus: var(--brand);
+
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    caret-color: var(--brand);
+}
+
+.site:lang(ja),
+:lang(ja) .site {
+    word-break: auto-phrase;
+}
+
+.site ::selection {
+    background: #ecd3ae;
+    color: var(--ink);
+}
+
+.site :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.wrap {
+    width: min(1120px, 100% - 40px);
+    margin-inline: auto;
+}
+
+.site h1,
+.site h2,
+.site h3 {
+    font-family: var(--font-head);
+    text-wrap: balance;
+}
+
+/* Header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.site-header > .wrap {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-brand {
+    flex-shrink: 0;
+    max-width: min(240px, 46vw);
+    min-width: 0;
+    overflow: hidden;
+    font: 700 22px/1.2 var(--font-head);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-nav {
+    display: flex;
+    gap: 4px;
+    margin-inline: auto;
+}
+
+.site-nav a {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.site-nav a:hover {
+    background: var(--soft);
+    color: var(--ink);
+}
+
+.site-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.site-nav + .site-tools {
+    margin-left: 0;
+}
+
+.site-lang {
+    display: flex;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.site-lang a {
+    display: grid;
+    min-width: 32px;
+    height: 36px;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--muted);
+}
+
+.site-lang a:hover {
+    background: var(--soft);
+}
+
+.site-lang a[aria-current] {
+    background: var(--soft);
+    color: var(--ink);
+}
+
+.site .sound-toggle {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.site .sound-toggle:hover {
+    background: var(--soft);
+}
+
+.site .sound-toggle .sound-mute,
+.site .sound-toggle.is-muted .sound-waves {
+    display: none;
+}
+
+.site .sound-toggle.is-muted .sound-mute {
+    display: block;
+}
+
+/* Buttons */
+.button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border: 1.5px solid var(--brand);
+    border-radius: 10px;
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .2s, border-color .2s;
+}
+
+.button:hover {
+    border-color: var(--brand-deep);
+    background: var(--brand-deep);
+}
+
+.button.is-quiet {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--ink);
+}
+
+.button.is-quiet:hover {
+    border-color: var(--brand);
+    background: var(--soft);
+}
+
+.site-burger {
+    display: none;
+}
+
+/* First screen: who we are on the left, the conversation on the right. */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(480px, 52%));
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    padding-block: 40px 48px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 4.4vw, 54px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+}
+
+.hero-text {
+    max-width: 46ch;
+    margin-top: 16px;
+    font-size: 18px;
+    color: var(--muted);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.hero-hours {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Sections below */
+.section {
+    padding-block: 48px;
+    border-top: 1px solid var(--line);
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 24px;
+}
+
+.section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+.section-link {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    font-weight: 600;
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 20px;
+}
+
+.card {
+    display: block;
+    min-width: 0;
+}
+
+.card img,
+.card-blank {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    background: var(--soft);
+    object-fit: cover;
+}
+
+.card strong {
+    display: block;
+    margin-top: 10px;
+    font: 600 17px/1.3 var(--font-head);
+}
+
+.card span {
+    display: block;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.card:hover strong {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.visit {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.visit h3 {
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.visit p,
+.visit a {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.visit a {
+    display: block;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-footer {
+    padding-block: 28px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Opening page: pick a cafe. */
+.picker {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 72px;
+}
+
+.picker h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+}
+
+.site-noscript {
+    padding: 16px;
+    background: var(--soft);
+    text-align: center;
+}
+
+@media (max-width: 1139px) {
+    .site-nav {
+        display: none;
+    }
+
+    .site-nav + .site-tools {
+        margin-left: auto;
+    }
+
+    .site-tools > .sound-toggle,
+    .site-tools > .button {
+        display: none;
+    }
+
+    .site-burger {
+        display: block;
+    }
+
+    .site-burger summary {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: 8px;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .site-burger summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .site-burger summary:hover,
+    .site-burger[open] summary {
+        background: var(--soft);
+    }
+
+    .site-panel {
+        position: absolute;
+        inset-inline: 0;
+        top: 100%;
+        display: grid;
+        gap: 4px;
+        padding: 12px 20px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+    }
+
+    .site-panel > a:not(.button) {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .site-panel .button {
+        margin-top: 8px;
+    }
+}
+
+/* Below this the chat moves under the introduction. */
+@media (max-width: 899px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding-block: 20px 32px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+    }
+
+    .visit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* On a phone the chat and its input must be on the first screen, so the intro stays short. */
+@media (max-width: 599px) {
+    .wrap {
+        width: calc(100% - 32px);
+    }
+
+    .site-brand {
+        font-size: 19px;
+    }
+
+    .site-header > .wrap {
+        gap: 8px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    /* Only the home intro is shortened; the opening page keeps its text and buttons. */
+    .hero .hero-text {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        margin-top: 8px;
+        font-size: 15px;
+    }
+
+    .hero .hero-actions,
+    .hero .hero-hours {
+        display: none;
+    }
+
+    .section {
+        padding-block: 36px;
+    }
+
+    .section h2 {
+        font-size: 24px;
+    }
+}
