@@ -37,7 +37,7 @@
 
 .site .ask:has(.chat-me, .chat-team) .chat-log-messages {
     display: block;
-    height: min(560px, calc(100svh - 270px));
+    height: min(560px, calc(100svh - 340px));
     min-height: 240px;
 }
 
