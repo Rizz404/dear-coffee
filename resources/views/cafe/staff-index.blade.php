@@ -17,7 +17,7 @@
 
         <div class="panel">
             <h2>{{ $stageCopy['location'] }}</h2>
-            <p>{{ $cafe->address }}, {{ $cafe->city }}, {{ $cafe->country }}</p>
+            <p>{{ collect([$cafe->address, $cafe->city, $cafe->country])->filter()->implode(', ') }}</p>
             @if ($cafe->phone)<p>{{ $cafe->phone }}</p>@endif
             @if ($cafe->email)<p>{{ $cafe->email }}</p>@endif
             @if ($cafe->instagram)<p>{{ $cafe->instagram }}</p>@endif

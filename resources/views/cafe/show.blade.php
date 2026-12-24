@@ -7,9 +7,9 @@
     $hours = $cafe->opening_time && $cafe->closing_time ? substr($cafe->opening_time, 0, 5).'–'.substr($cafe->closing_time, 0, 5) : null;
     $address = collect([$cafe->address, $cafe->city])->filter()->implode(', ');
     $shortcuts = [
-        ['url' => $link('cafe.menu'), 'label' => $labels['chip_menu'], 'image' => $featured->first()?->image_source],
-        ['url' => $link('cafe.seating'), 'label' => $labels['chip_seating'], 'image' => $seatingAreas->first()?->images->first()?->image_source],
-        ['url' => $link('cafe.reservation'), 'label' => $labels['chip_reservation'], 'image' => $seatingAreas->last()?->images->first()?->image_source],
+        ['url' => $link('cafe.menu'), 'label' => $labels['chip_menu'], 'image' => $featured->first()?->image_source ?? asset('images/scenes/backbar.svg')],
+        ['url' => $link('cafe.seating'), 'label' => $labels['chip_seating'], 'image' => $seatingAreas->first()?->images->first()?->image_source ?? asset('images/scenes/seating.svg')],
+        ['url' => $link('cafe.reservation'), 'label' => $labels['chip_reservation'], 'image' => $seatingAreas->last()?->images->first()?->image_source ?? asset('images/scenes/reservation.svg')],
         ['url' => $link('cafe.info'), 'label' => $stageCopy['hours'], 'image' => asset('images/scenes/window.svg')],
     ];
 @endphp
@@ -29,11 +29,7 @@
                 @foreach ($shortcuts as $shortcut)
                     <li>
                         <a href="{{ $shortcut['url'] }}">
-                            @if ($shortcut['image'])
-                                <img src="{{ $shortcut['image'] }}" alt="">
-                            @else
-                                <span class="pick-blank"></span>
-                            @endif
+                            <img src="{{ $shortcut['image'] }}" alt="">
                             <strong>{{ $shortcut['label'] }}</strong>
                         </a>
                     </li>

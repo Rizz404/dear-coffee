@@ -42,7 +42,7 @@
                 <a href="https://instagram.com/{{ ltrim($cafe->instagram, '@') }}" target="_blank" rel="noopener"><x-info-icon name="about" /><span>{{ $cafe->instagram }}</span></a>
             @endif
         </div>
-        <p class="detail-small">{{ $cafe->address }}, {{ $cafe->city }}, {{ $cafe->country }}</p>
+        <p class="detail-small">{{ collect([$cafe->address, $cafe->city, $cafe->country])->filter()->implode(', ') }}</p>
 
         @if ($sections->count() > 1)
             <div class="info-tabs">

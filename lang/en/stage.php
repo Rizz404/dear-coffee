@@ -228,6 +228,7 @@ return [
         'date' => 'Date',
         'time' => 'Time slot',
         'slot_hint' => 'Each slot is a two-hour sitting.',
+        'unavailable' => 'Online booking is not open for this cafe yet. Contact our team to reserve a table.',
         'guests' => 'Guests',
         'occasion' => 'Occasion (optional)',
         'occasion_none' => 'No special occasion',

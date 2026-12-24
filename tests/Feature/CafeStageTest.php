@@ -74,6 +74,16 @@ class CafeStageTest extends TestCase
         $this->get('/demo?lang=xx')->assertOk()->assertSee('Selamat datang di');
     }
 
+    public function test_a_cafe_with_nothing_filled_in_yet_has_no_dead_ends(): void
+    {
+        Cafe::create(['name' => 'Bare', 'slug' => 'bare', 'public_status' => 'published', 'city' => 'Jakarta', 'country' => 'Indonesia', 'default_locale' => 'id']);
+
+        $this->get('/bare')->assertOk()->assertSee('images/scenes/backbar.svg', false)->assertSee('images/scenes/seating.svg', false);
+        $this->get('/bare/reservation')->assertOk()->assertSee('Reservasi online belum dibuka')->assertDontSee('data-wizard-form', false);
+        $this->get('/bare/info')->assertOk()->assertDontSee(', Jakarta, Indonesia')->assertSee('Jakarta, Indonesia');
+        $this->get('/bare/staff')->assertOk()->assertDontSee(', Jakarta, Indonesia');
+    }
+
     public function test_every_scene_renders_and_carries_the_barista_chat(): void
     {
         $routes = [

@@ -228,6 +228,7 @@ return [
         'date' => 'Tanggal',
         'time' => 'Sesi jam',
         'slot_hint' => 'Satu sesi berlangsung dua jam.',
+        'unavailable' => 'Reservasi online belum dibuka untuk kafe ini. Hubungi tim kami untuk memesan meja.',
         'guests' => 'Jumlah tamu',
         'occasion' => 'Acara (opsional)',
         'occasion_none' => 'Tanpa acara khusus',

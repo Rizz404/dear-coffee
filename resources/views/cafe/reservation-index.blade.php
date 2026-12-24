@@ -7,6 +7,12 @@
 
     <div class="wrap page-body is-narrow">
         <div class="panel">
+    @if (count($slots) === 0)
+        <p>{{ $wizard['unavailable'] }}</p>
+        <div class="actions">
+            <a class="button" href="{{ route('cafe.staff', ['cafeSlug' => $cafe->slug, 'lang' => $locale]) }}">{{ $labels['chip_staff'] }}</a>
+        </div>
+    @else
     <div class="wizard" data-wizard
         data-quote-url="{{ route('reservation.quote', $cafe->slug) }}"
         data-submit-url="{{ route('reservation.store', $cafe->slug) }}"
@@ -151,6 +157,7 @@
 
         <script type="application/json" data-wizard-labels>@json($wizard)</script>
     </div>
+    @endif
         </div>
     </div>
 @endsection
