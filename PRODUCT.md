@@ -41,7 +41,8 @@ The AI answers from controlled cafe data through a whitelist of tools. Prices wi
 
 - The name is Dear Coffee, with a new visual identity distinct from Cafe AI.
 - No guide character.
-- Familiar over novel (chosen by the user after trying a tiled-floor design, which was too unconventional and confusing): a normal scrolling cafe website with header navigation, the AI chat large in the first screen, menu and seating below it. Warm coffee colours, one accent. No tile motif. The admin panel is a plain, standard one.
+- Easy for anyone, including non-technical guests: familiar website behaviour (header navigation, normal scrolling, an obvious chat input). The user rejected a tiled-floor design as too unconventional and confusing, then a plain cream-and-brown cafe site as too generic. The look must be recognisably its own without making guests learn anything.
+- No tile motif. The admin panel is a plain, standard one.
 - Guest pages and the admin panel are both redesigned.
 
 ## Evidence on Hand
