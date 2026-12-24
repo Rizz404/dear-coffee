@@ -69,7 +69,7 @@ Kode ada di [app/Modules/Assistant/](app/Modules/Assistant) (model, prompt, tool
 
 ## Teknologi
 
-- PHP 8.3+ (dikembangkan di 8.4), Laravel 13
+- PHP 8.4.1+, Laravel 13
 - SQLite sebagai database bawaan. Session, cache, dan queue memakai driver `database`
 - Vite 8 dan Tailwind CSS 4 untuk frontend, dengan JavaScript vanilla (tanpa framework) di `resources/js/`
 - Font Young Serif dan Figtree (Bunny Fonts), ilustrasi SVG di `public/images/`
@@ -79,7 +79,7 @@ Kode ada di [app/Modules/Assistant/](app/Modules/Assistant) (model, prompt, tool
 ## Memulai
 
 ### Prasyarat
-PHP 8.3+ dengan ekstensi SQLite, Composer, dan Node.js 20.19+ (atau 22.12+) dengan npm. Untuk fitur chat AI, Anda juga perlu server LLM yang kompatibel dengan OpenAI (lihat bagian berikutnya).
+PHP 8.4.1+ dengan ekstensi SQLite, Composer, dan Node.js 22.12+ dengan npm. Untuk fitur chat AI, Anda juga perlu server LLM yang kompatibel dengan OpenAI (lihat bagian berikutnya).
 
 ### Instalasi
 
