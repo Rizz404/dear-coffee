@@ -70,12 +70,12 @@ class CafeKnowledgeItem extends Model
             'parking' => ['parking', 'parkir', 'car', 'motor'],
             'music' => ['music', 'musik', 'live', 'acoustic', 'akustik'],
             'event' => ['event', 'private', 'catering', 'workshop', 'acara', 'booking'],
-            'delivery' => ['delivery', 'antar', 'takeaway', 'take-away', 'gofood', 'grab'],
+            'delivery' => ['delivery', 'antar', 'takeaway', 'take-away', 'gofood', 'grab', 'grabfood'],
             'pet' => ['pet', 'dog', 'cat', 'hewan', 'anjing', 'kucing'],
             'place' => ['nearby', 'terdekat', 'location', 'lokasi', 'station', 'stasiun'],
         ] as $icon => $needles) {
             foreach ($needles as $needle) {
-                if (Str::contains($haystack, $needle)) {
+                if (preg_match('/\b'.preg_quote($needle, '/').'s?\b/u', $haystack)) {
                     return $icon;
                 }
             }
