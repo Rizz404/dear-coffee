@@ -1,521 +1,170 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T18:41:21.553Z",
+  "generatedAt": "2026-12-24T00:00:00Z",
   "title": "Design System: Dear Coffee",
   "extensions": {
     "colorMeta": {
-      "tile-green": {
-        "role": "primary",
-        "displayName": "Tile Green",
-        "canonical": "#0e5a47",
-        "tonalRamp": [
-          "oklch(15% 0.035 171.0)",
-          "oklch(27% 0.058 171.0)",
-          "oklch(38% 0.077 171.0)",
-          "oklch(50% 0.077 171.0)",
-          "oklch(62% 0.077 171.0)",
-          "oklch(73% 0.077 171.0)",
-          "oklch(84% 0.058 171.0)",
-          "oklch(95% 0.035 171.0)"
-        ]
-      },
-      "tile-green-deep": {
-        "role": "primary",
-        "displayName": "Deep Green",
-        "canonical": "#093f32",
-        "tonalRamp": [
-          "oklch(15% 0.026 172.2)",
-          "oklch(27% 0.044 172.2)",
-          "oklch(38% 0.059 172.2)",
-          "oklch(50% 0.059 172.2)",
-          "oklch(62% 0.059 172.2)",
-          "oklch(73% 0.059 172.2)",
-          "oklch(84% 0.044 172.2)",
-          "oklch(95% 0.026 172.2)"
-        ]
-      },
-      "green-wash": {
-        "role": "primary",
-        "displayName": "Green Wash",
-        "canonical": "#d8e8e0",
-        "tonalRamp": [
-          "oklch(15% 0.009 164.6)",
-          "oklch(27% 0.015 164.6)",
-          "oklch(38% 0.020 164.6)",
-          "oklch(50% 0.020 164.6)",
-          "oklch(62% 0.020 164.6)",
-          "oklch(73% 0.020 164.6)",
-          "oklch(84% 0.015 164.6)",
-          "oklch(95% 0.009 164.6)"
-        ]
-      },
-      "turmeric": {
-        "role": "secondary",
-        "displayName": "Turmeric",
-        "canonical": "#e8a91d",
-        "tonalRamp": [
-          "oklch(15% 0.069 80.4)",
-          "oklch(27% 0.116 80.4)",
-          "oklch(38% 0.154 80.4)",
-          "oklch(50% 0.154 80.4)",
-          "oklch(62% 0.154 80.4)",
-          "oklch(73% 0.154 80.4)",
-          "oklch(84% 0.116 80.4)",
-          "oklch(95% 0.069 80.4)"
-        ]
-      },
-      "turmeric-deep": {
-        "role": "secondary",
-        "displayName": "Turmeric Deep",
-        "canonical": "#cf9310",
-        "tonalRamp": [
-          "oklch(15% 0.064 78.8)",
-          "oklch(27% 0.107 78.8)",
-          "oklch(38% 0.143 78.8)",
-          "oklch(50% 0.143 78.8)",
-          "oklch(62% 0.143 78.8)",
-          "oklch(73% 0.143 78.8)",
-          "oklch(84% 0.107 78.8)",
-          "oklch(95% 0.064 78.8)"
-        ]
-      },
-      "cobalt": {
-        "role": "tertiary",
-        "displayName": "Cobalt",
-        "canonical": "#2440a8",
-        "tonalRamp": [
-          "oklch(15% 0.077 267.0)",
-          "oklch(27% 0.128 267.0)",
-          "oklch(38% 0.170 267.0)",
-          "oklch(50% 0.170 267.0)",
-          "oklch(62% 0.170 267.0)",
-          "oklch(73% 0.170 267.0)",
-          "oklch(84% 0.128 267.0)",
-          "oklch(95% 0.077 267.0)"
-        ]
-      },
-      "cobalt-wash": {
-        "role": "tertiary",
-        "displayName": "Cobalt Wash",
-        "canonical": "#e1e5f6",
-        "tonalRamp": [
-          "oklch(15% 0.011 275.4)",
-          "oklch(27% 0.018 275.4)",
-          "oklch(38% 0.023 275.4)",
-          "oklch(50% 0.023 275.4)",
-          "oklch(62% 0.023 275.4)",
-          "oklch(73% 0.023 275.4)",
-          "oklch(84% 0.018 275.4)",
-          "oklch(95% 0.011 275.4)"
-        ]
-      },
-      "glaze": {
-        "role": "neutral",
-        "displayName": "Glaze White",
-        "canonical": "#f4f6f2",
-        "tonalRamp": [
-          "oklch(15% 0.003 128.5)",
-          "oklch(27% 0.004 128.5)",
-          "oklch(38% 0.006 128.5)",
-          "oklch(50% 0.006 128.5)",
-          "oklch(62% 0.006 128.5)",
-          "oklch(73% 0.006 128.5)",
-          "oklch(84% 0.004 128.5)",
-          "oklch(95% 0.003 128.5)"
-        ]
-      },
-      "glaze-soft": {
-        "role": "neutral",
-        "displayName": "Soft Glaze",
-        "canonical": "#e3ebe6",
-        "tonalRamp": [
-          "oklch(15% 0.005 158.8)",
-          "oklch(27% 0.008 158.8)",
-          "oklch(38% 0.011 158.8)",
-          "oklch(50% 0.011 158.8)",
-          "oklch(62% 0.011 158.8)",
-          "oklch(73% 0.011 158.8)",
-          "oklch(84% 0.008 158.8)",
-          "oklch(95% 0.005 158.8)"
-        ]
-      },
-      "grout": {
-        "role": "neutral",
-        "displayName": "Grout",
-        "canonical": "#c3cdc7",
-        "tonalRamp": [
-          "oklch(15% 0.006 159.9)",
-          "oklch(27% 0.010 159.9)",
-          "oklch(38% 0.014 159.9)",
-          "oklch(50% 0.014 159.9)",
-          "oklch(62% 0.014 159.9)",
-          "oklch(73% 0.014 159.9)",
-          "oklch(84% 0.010 159.9)",
-          "oklch(95% 0.006 159.9)"
-        ]
-      },
-      "canvas": {
-        "role": "neutral",
-        "displayName": "Canvas",
-        "canonical": "#dfe6e2",
-        "tonalRamp": [
-          "oklch(15% 0.004 161.3)",
-          "oklch(27% 0.007 161.3)",
-          "oklch(38% 0.009 161.3)",
-          "oklch(50% 0.009 161.3)",
-          "oklch(62% 0.009 161.3)",
-          "oklch(73% 0.009 161.3)",
-          "oklch(84% 0.007 161.3)",
-          "oklch(95% 0.004 161.3)"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#14241f",
-        "tonalRamp": [
-          "oklch(15% 0.011 172.6)",
-          "oklch(27% 0.018 172.6)",
-          "oklch(38% 0.024 172.6)",
-          "oklch(50% 0.024 172.6)",
-          "oklch(62% 0.024 172.6)",
-          "oklch(73% 0.024 172.6)",
-          "oklch(84% 0.018 172.6)",
-          "oklch(95% 0.011 172.6)"
-        ]
-      },
-      "ink-soft": {
-        "role": "neutral",
-        "displayName": "Soft Ink",
-        "canonical": "#40524b",
-        "tonalRamp": [
-          "oklch(15% 0.011 169.4)",
-          "oklch(27% 0.019 169.4)",
-          "oklch(38% 0.025 169.4)",
-          "oklch(50% 0.025 169.4)",
-          "oklch(62% 0.025 169.4)",
-          "oklch(73% 0.025 169.4)",
-          "oklch(84% 0.019 169.4)",
-          "oklch(95% 0.011 169.4)"
-        ]
-      },
-      "ink-faint": {
-        "role": "neutral",
-        "displayName": "Faint Ink",
-        "canonical": "#56665f",
-        "tonalRamp": [
-          "oklch(15% 0.010 167.2)",
-          "oklch(27% 0.017 167.2)",
-          "oklch(38% 0.022 167.2)",
-          "oklch(50% 0.022 167.2)",
-          "oklch(62% 0.022 167.2)",
-          "oklch(73% 0.022 167.2)",
-          "oklch(84% 0.017 167.2)",
-          "oklch(95% 0.010 167.2)"
-        ]
-      },
-      "line-strong": {
-        "role": "neutral",
-        "displayName": "Line Strong",
-        "canonical": "#a9b8b0",
-        "tonalRamp": [
-          "oklch(15% 0.009 162.8)",
-          "oklch(27% 0.015 162.8)",
-          "oklch(38% 0.020 162.8)",
-          "oklch(50% 0.020 162.8)",
-          "oklch(62% 0.020 162.8)",
-          "oklch(73% 0.020 162.8)",
-          "oklch(84% 0.015 162.8)",
-          "oklch(95% 0.009 162.8)"
-        ]
-      },
-      "border-strong": {
-        "role": "neutral",
-        "displayName": "Border Strong",
-        "canonical": "#8ea198",
-        "tonalRamp": [
-          "oklch(15% 0.011 165.5)",
-          "oklch(27% 0.019 165.5)",
-          "oklch(38% 0.025 165.5)",
-          "oklch(50% 0.025 165.5)",
-          "oklch(62% 0.025 165.5)",
-          "oklch(73% 0.025 165.5)",
-          "oklch(84% 0.019 165.5)",
-          "oklch(95% 0.011 165.5)"
-        ]
-      },
-      "chili": {
-        "role": "status",
-        "displayName": "Chili",
-        "canonical": "#a3302a",
-        "tonalRamp": [
-          "oklch(15% 0.068 27.4)",
-          "oklch(27% 0.114 27.4)",
-          "oklch(38% 0.152 27.4)",
-          "oklch(50% 0.152 27.4)",
-          "oklch(62% 0.152 27.4)",
-          "oklch(73% 0.152 27.4)",
-          "oklch(84% 0.114 27.4)",
-          "oklch(95% 0.068 27.4)"
-        ]
-      },
-      "chili-wash": {
-        "role": "status",
-        "displayName": "Chili Wash",
-        "canonical": "#fbeae8",
-        "tonalRamp": [
-          "oklch(15% 0.008 25.6)",
-          "oklch(27% 0.014 25.6)",
-          "oklch(38% 0.019 25.6)",
-          "oklch(50% 0.019 25.6)",
-          "oklch(62% 0.019 25.6)",
-          "oklch(73% 0.019 25.6)",
-          "oklch(84% 0.014 25.6)",
-          "oklch(95% 0.008 25.6)"
-        ]
-      },
-      "chili-line": {
-        "role": "status",
-        "displayName": "Chili Line",
-        "canonical": "#e5b3ae",
-        "tonalRamp": [
-          "oklch(15% 0.027 25.0)",
-          "oklch(27% 0.044 25.0)",
-          "oklch(38% 0.059 25.0)",
-          "oklch(50% 0.059 25.0)",
-          "oklch(62% 0.059 25.0)",
-          "oklch(73% 0.059 25.0)",
-          "oklch(84% 0.044 25.0)",
-          "oklch(95% 0.027 25.0)"
-        ]
-      },
-      "warning": {
-        "role": "status",
-        "displayName": "Warning",
-        "canonical": "#6b4a05",
-        "tonalRamp": [
-          "oklch(15% 0.040 78.5)",
-          "oklch(27% 0.066 78.5)",
-          "oklch(38% 0.088 78.5)",
-          "oklch(50% 0.088 78.5)",
-          "oklch(62% 0.088 78.5)",
-          "oklch(73% 0.088 78.5)",
-          "oklch(84% 0.066 78.5)",
-          "oklch(95% 0.040 78.5)"
-        ]
-      },
-      "warning-wash": {
-        "role": "status",
-        "displayName": "Warning Wash",
-        "canonical": "#fbf0d3",
-        "tonalRamp": [
-          "oklch(15% 0.018 89.7)",
-          "oklch(27% 0.030 89.7)",
-          "oklch(38% 0.040 89.7)",
-          "oklch(50% 0.040 89.7)",
-          "oklch(62% 0.040 89.7)",
-          "oklch(73% 0.040 89.7)",
-          "oklch(84% 0.030 89.7)",
-          "oklch(95% 0.018 89.7)"
-        ]
-      }
+      "roast": { "role": "neutral", "displayName": "Dark Roast", "canonical": "#2b1710", "tonalRamp": ["#2b1710", "#46291d", "#613c2d", "#7d5342", "#9b705f", "#bb9283", "#d8b8ac", "#efdcd4"] },
+      "cream": { "role": "neutral", "displayName": "Warm Cream", "canonical": "#fdf3ea", "tonalRamp": ["#8a6c55", "#a68768", "#c3a688", "#dbc3a9", "#ead6c1", "#f3e4d3", "#f9ecde", "#fdf3ea"] },
+      "latte": { "role": "neutral", "displayName": "Latte", "canonical": "#f6e6d8", "tonalRamp": ["#7a5a45", "#987358", "#b58f72", "#cdab8f", "#e0c4ab", "#ecd5c1", "#f3e0cf", "#f6e6d8"] },
+      "crema-line": { "role": "neutral", "displayName": "Crema Line", "canonical": "#ead5c3", "tonalRamp": ["#6e4f3a", "#8b6a52", "#a9876d", "#c4a389", "#d6bba4", "#e0c8b4", "#e6d0be", "#ead5c3"] },
+      "mocha-muted": { "role": "neutral", "displayName": "Mocha Muted", "canonical": "#6b4a3d", "tonalRamp": ["#2f1f19", "#46312a", "#5a3f34", "#6b4a3d", "#876558", "#a4857a", "#c3aaa1", "#e2d3cd"] },
+      "burnt-orange": { "role": "primary", "displayName": "Burnt Orange", "canonical": "#b64718", "tonalRamp": ["#4a1c08", "#6f2b0e", "#953810", "#b64718", "#d0652f", "#e48a5b", "#f1b394", "#f9dccf"] },
+      "apricot": { "role": "secondary", "displayName": "Apricot", "canonical": "#f08a4b", "tonalRamp": ["#7a3410", "#a24a1a", "#c9622b", "#e0763a", "#f08a4b", "#f5a877", "#f9c7a5", "#fce5d4"] },
+      "alert": { "role": "status", "displayName": "Alert", "canonical": "#9f2d24", "tonalRamp": ["#3d100d", "#5e1a15", "#7f2420", "#9f2d24", "#bc5249", "#d3837c", "#e8b5b0", "#fbe6e2"] }
     },
     "typographyMeta": {
-      "display-hero": {
-        "displayName": "Display Hero",
-        "purpose": "Cafe name on the opening floor."
-      },
-      "display": {
-        "displayName": "Display",
-        "purpose": "Greeting heading."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Scene and panel titles."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Navigation tiles."
-      },
-      "title-sm": {
-        "displayName": "Title Small",
-        "purpose": "Result, dish and facility names."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Conversation and copy."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Sentence-case labels and status."
-      }
+      "display": { "displayName": "Question", "purpose": "The home page question; inner page titles use a slightly smaller clamp." },
+      "headline": { "displayName": "Section heading", "purpose": "Section and group headings in Young Serif." },
+      "title": { "displayName": "Small serif title", "purpose": "Brand, visit detail headings, chat log title." },
+      "body": { "displayName": "Figtree body", "purpose": "All running text and inputs." },
+      "label": { "displayName": "Figtree label", "purpose": "Nav, buttons, chips, language switcher." }
     },
-    "shadows": [],
+    "shadows": [
+      { "name": "ask-card", "value": "0 24px 60px rgb(43 23 16 / .35)", "purpose": "Cream question card floating over the terrace." },
+      { "name": "pick-card", "value": "0 10px 24px rgb(43 23 16 / .25)", "purpose": "Picture shortcuts under the question." },
+      { "name": "chat-launcher", "value": "0 12px 30px rgb(43 23 16 / .35)", "purpose": "Floating chat button on inner pages." },
+      { "name": "chat-panel", "value": "0 24px 70px rgb(43 23 16 / .4)", "purpose": "Opened floating chat panel." }
+    ],
     "motion": [
-      {
-        "name": "ease-cine",
-        "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Tile laying, quarter-turn, bubbles and label rise."
-      },
-      {
-        "name": "tile-lay",
-        "value": ".45s, 45ms stagger",
-        "purpose": "Tiles laid once on arrival."
-      },
-      {
-        "name": "quarter-turn",
-        "value": ".7s, 90ms stagger",
-        "purpose": "Motif tiles while the barista listens or thinks."
-      },
-      {
-        "name": "bubble-in",
-        "value": ".32s",
-        "purpose": "New chat messages."
-      },
-      {
-        "name": "state",
-        "value": ".2s",
-        "purpose": "Hover and selected colour changes."
-      }
+      { "name": "hover-lift", "value": "translate .2s, translateY(-3px)", "purpose": "Picture cards lift on hover." },
+      { "name": "button-fill", "value": "background .2s, border-color .2s", "purpose": "Button hover fill." },
+      { "name": "thinking-dots", "value": "chat-dot 1.1s ease-in-out infinite", "purpose": "Barista thinking indicator." },
+      { "name": "coffee-fill", "value": "transform .6s ease", "purpose": "Coffee machine simulator progress." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Lifts, dots and pour animation switch off." }
     ],
     "breakpoints": [
-      {
-        "name": "stage",
-        "value": "900px"
-      },
-      {
-        "name": "stage-short",
-        "value": "720px (max-height, from 900px wide)"
-      },
-      {
-        "name": "stack-table",
-        "value": "40rem"
-      },
-      {
-        "name": "admin-sidebar",
-        "value": "64rem"
-      }
+      { "name": "phone", "value": "599px" },
+      { "name": "tablet", "value": "899px" },
+      { "name": "nav-collapse", "value": "1139px" },
+      { "name": "admin-lg", "value": "1024px" }
     ]
   },
   "components": [
     {
-      "name": "Send Button",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-send",
-      "description": "Guest primary action inside the composer.",
-      "html": "<button class=\"ds-send\">Send</button>",
-      "css": ".ds-send{min-height:50px;padding:0 26px;border:0;border-radius:9px;background:#e8a91d;color:#14241f;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s}.ds-send:hover{background:#cf9310}.ds-send:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+      "refersTo": "button-primary",
+      "description": "Burnt orange action used for every main step.",
+      "html": "<button class=\"ds-btn\">Reserve a table</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:2px solid #b64718;border-radius:12px;background:#b64718;color:#fffaf5;font:600 15px Figtree,system-ui,sans-serif;transition:background .2s,border-color .2s;cursor:pointer}.ds-btn:hover{background:#953810;border-color:#953810}.ds-btn:focus-visible{outline:3px solid #b64718;outline-offset:2px}"
     },
     {
-      "name": "Admin Secondary Button",
+      "name": "Reserve Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Outlined admin action on glaze.",
-      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
-      "css": ".ds-btn-secondary{min-height:44px;padding:8px 16px;border:1.5px solid #8ea198;border-radius:9px;background:#f4f6f2;color:#14241f;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:14px;cursor:pointer}.ds-btn-secondary:hover{background:#e3ebe6}.ds-btn-secondary:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+      "refersTo": "button-reserve",
+      "description": "Apricot reservation button, only on the roast header.",
+      "html": "<div class=\"ds-bar\"><button class=\"ds-reserve\">Reserve</button></div>",
+      "css": ".ds-bar{padding:14px;background:#2b1710}.ds-reserve{min-height:46px;padding:0 22px;border:2px solid #f08a4b;border-radius:12px;background:#f08a4b;color:#2b1710;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}.ds-reserve:hover{background:#ffa56b;border-color:#ffa56b}.ds-reserve:focus-visible{outline:3px solid #f08a4b;outline-offset:2px}"
     },
     {
-      "name": "Composer",
-      "kind": "input",
-      "refersTo": "composer",
-      "description": "The message field laid over the foot of the chat tile.",
-      "html": "<form class=\"ds-composer\" onsubmit=\"return false\"><input aria-label=\"Message\" placeholder=\"Ask the barista\"><button type=\"button\">Send</button></form>",
-      "css": ".ds-composer{display:flex;align-items:center;gap:8px;min-height:66px;padding:6px 6px 6px 18px;border:2px solid #14241f;border-radius:14px;background:#f4f6f2}.ds-composer:focus-within{border-color:#2440a8;outline:3px solid #e1e5f6}.ds-composer input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#14241f;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-size:17px}.ds-composer button{min-height:50px;padding:0 26px;border:0;border-radius:9px;background:#e8a91d;color:#14241f;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:16px}.ds-composer button:hover{background:#cf9310}"
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action on cream.",
+      "html": "<button class=\"ds-quiet\">See the menu</button>",
+      "css": ".ds-quiet{min-height:46px;padding:0 22px;border:2px solid #ead5c3;border-radius:12px;background:#fff;color:#2b1710;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}.ds-quiet:hover{border-color:#b64718;background:#f6e6d8}.ds-quiet:focus-visible{outline:3px solid #b64718;outline-offset:2px}"
     },
     {
-      "name": "Starter Chip",
-      "kind": "chip",
-      "refersTo": "chip-starter",
-      "description": "Ready-made first question above the composer.",
-      "html": "<button class=\"ds-chip\">See the menu</button>",
-      "css": ".ds-chip{min-height:36px;padding:0 15px;border:1.5px solid #14241f;border-radius:999px;background:#f4f6f2;color:#14241f;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,color .2s}.ds-chip:hover{background:#14241f;color:#f4f6f2}.ds-chip:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
-    },
-    {
-      "name": "Navigation Tiles",
-      "kind": "nav",
-      "refersTo": "nav-tile",
-      "description": "Bottom row of destinations separated by grout; current in green, reservation wide in turmeric.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Menu</a><a href=\"#\">Seating</a><a href=\"#\" data-key=\"reservation\">Reserve a table</a></nav>",
-      "css": ".ds-nav{display:grid;grid-template-columns:1fr 1fr 2fr;gap:3px;padding:3px;background:#c3cdc7}.ds-nav a{display:flex;align-items:flex-end;min-height:110px;padding:18px;background:#f4f6f2;color:#14241f;text-decoration:none;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:20px;line-height:1.08;transition:background .2s,padding .3s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover{padding-bottom:26px;background:#d8e8e0}.ds-nav a[aria-current]{background:#0e5a47;color:#f4f6f2}.ds-nav a[data-key=reservation]{align-items:center;justify-content:center;background:#e8a91d;color:#14241f}.ds-nav a[data-key=reservation]:hover{padding-bottom:18px;background:#cf9310}.ds-nav a:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
-    },
-    {
-      "name": "Scene Head",
+      "name": "Ask Card",
       "kind": "custom",
-      "refersTo": "title-tile",
-      "description": "Green title tile with the turmeric back tile under it.",
-      "html": "<div class=\"ds-head\"><h2>Cafe information</h2><a href=\"#\">Back to the counter</a></div>",
-      "css": ".ds-head{display:flex;flex-direction:column;gap:3px;border-bottom:3px solid #c3cdc7;background:#c3cdc7}.ds-head h2{margin:0;padding:28px 30px 20px;background:#0e5a47;color:#f4f6f2;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:36px;line-height:1.08;letter-spacing:-.02em}.ds-head a{display:flex;align-items:center;min-height:44px;padding:8px 30px;background:#e8a91d;color:#14241f;text-decoration:none;font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-weight:900;font-size:15px}.ds-head a:hover{background:#cf9310}.ds-head a:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
+      "refersTo": "ask-card",
+      "description": "The one question with the large input; grows into the conversation on the home page.",
+      "html": "<div class=\"ds-ask\"><h1>What would you like to know?</h1><p>Ask about the menu, seats or opening hours.</p><div class=\"ds-chatbar\"><input placeholder=\"Type your question\" aria-label=\"Question\"><button>Ask</button></div></div>",
+      "css": ".ds-ask{max-width:840px;padding:40px 44px 36px;border-radius:28px;background:#fdf3ea;color:#2b1710;box-shadow:0 24px 60px rgb(43 23 16/.35);font-family:Figtree,system-ui,sans-serif}.ds-ask h1{margin:0;text-align:center;font:400 40px/1.12 'Young Serif',Georgia,serif}.ds-ask p{margin:10px 0 26px;text-align:center;font-size:18px;color:#6b4a3d}.ds-chatbar{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 22px;border:3px solid #2b1710;border-radius:18px;background:#fff}.ds-chatbar:focus-within{border-color:#b64718}.ds-chatbar input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:19px}.ds-chatbar button{min-height:56px;padding:0 32px;border:0;border-radius:12px;background:#b64718;color:#fffaf5;font-size:18px;font-weight:700;cursor:pointer}.ds-chatbar button:hover{background:#953810}"
+    },
+    {
+      "name": "Picture Card",
+      "kind": "card",
+      "refersTo": "pick-card",
+      "description": "Shortcut under the question.",
+      "html": "<a class=\"ds-pick\" href=\"#\"><span class=\"ds-pick-img\"></span><strong>Today's menu</strong></a>",
+      "css": ".ds-pick{display:block;width:240px;overflow:hidden;border-radius:18px;background:#fff;color:#2b1710;text-decoration:none;box-shadow:0 10px 24px rgb(43 23 16/.25);font-family:Figtree,system-ui,sans-serif;transition:translate .2s}.ds-pick:hover{translate:0 -3px}.ds-pick:hover strong{color:#b64718}.ds-pick:focus-visible{outline:3px solid #b64718;outline-offset:2px}.ds-pick-img{display:block;height:100px;background:#f6e6d8}.ds-pick strong{display:block;padding:12px 16px 14px;font-size:16px;line-height:1.3}"
     },
     {
       "name": "Chat Bubbles",
       "kind": "custom",
-      "refersTo": "bubble-barista",
-      "description": "Barista and guest speech on the plain chat tile.",
-      "html": "<div class=\"ds-log\"><p class=\"ds-say\">What can I get you?</p><p class=\"ds-me\">Which seats are quiet?</p></div>",
-      "css": ".ds-log{display:flex;flex-direction:column;gap:12px;padding:16px;background:#f4f6f2;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.55}.ds-log p{max-width:85%;margin:0;padding:12px 18px;border-radius:14px}.ds-say{align-self:flex-start;background:#e3ebe6;color:#14241f}.ds-me{align-self:flex-end;background:#2440a8;color:#f4f6f2}"
+      "refersTo": "chat-bubble-guest",
+      "description": "Guest (roast) and barista (latte) messages.",
+      "html": "<div class=\"ds-log\"><p class=\"ds-say\">We open at 8.</p><p class=\"ds-me\">Is there a table at noon?</p></div>",
+      "css": ".ds-log{display:grid;gap:10px;padding:16px;background:#fff;font-family:Figtree,system-ui,sans-serif}.ds-say,.ds-me{margin:0;max-width:85%;padding:11px 16px;border-radius:16px}.ds-say{background:#f6e6d8;color:#2b1710}.ds-me{justify-self:end;background:#2b1710;color:#fdf3ea}"
     },
     {
-      "name": "Result Tiles",
+      "name": "Chat Launcher",
+      "kind": "button",
+      "refersTo": "chat-launcher",
+      "description": "Floating button on inner pages.",
+      "html": "<button class=\"ds-launch\">Ask us</button>",
+      "css": ".ds-launch{min-height:56px;padding:0 24px;border:2px solid #fdf3ea;border-radius:999px;background:#2b1710;color:#fdf3ea;font:700 16px Figtree,system-ui,sans-serif;box-shadow:0 12px 30px rgb(43 23 16/.35);cursor:pointer}.ds-launch:hover{background:#b64718}.ds-launch:focus-visible{outline:3px solid #b64718;outline-offset:2px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Category filter on list pages.",
+      "html": "<a class=\"ds-chip\" href=\"#\">Hot drinks</a>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #ead5c3;border-radius:999px;background:#fff;color:#2b1710;font:600 15px Figtree,system-ui,sans-serif;text-decoration:none}.ds-chip:hover{border-color:#b64718;background:#f6e6d8}.ds-chip:focus-visible{outline:3px solid #b64718;outline-offset:2px}"
+    },
+    {
+      "name": "Wizard Field",
+      "kind": "input",
+      "refersTo": "wizard-field",
+      "description": "Reservation form text field.",
+      "html": "<label class=\"ds-field\"><span>Name</span><input value=\"\"></label>",
+      "css": ".ds-field{display:block;font-family:Figtree,system-ui,sans-serif;color:#2b1710}.ds-field span{display:block;margin-bottom:8px;font-weight:700}.ds-field input{width:100%;min-height:50px;padding:10px 14px;border:2px solid #ead5c3;border-radius:12px;background:#fff;font-size:16px}.ds-field input:focus{border-color:#b64718;outline:none}"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Dark roast header with plain links and the apricot reserve button.",
+      "html": "<header class=\"ds-head\"><span class=\"ds-brand\">Dear Coffee</span><nav><a aria-current=\"page\" href=\"#\">Home</a><a href=\"#\">Menu</a><a href=\"#\">Seating</a></nav><button>Reserve</button></header>",
+      "css": ".ds-head{display:flex;align-items:center;gap:20px;min-height:72px;padding:0 20px;background:#2b1710;color:#fdf3ea;font-family:Figtree,system-ui,sans-serif}.ds-brand{font:24px/1.3 'Young Serif',Georgia,serif}.ds-head nav{display:flex;gap:2px;margin-inline:auto}.ds-head nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;color:inherit;font-size:15px;font-weight:500;text-decoration:none}.ds-head nav a:hover{background:rgb(253 243 234/.12)}.ds-head nav a[aria-current]{background:rgb(253 243 234/.18);color:#f08a4b}.ds-head button{min-height:46px;padding:0 22px;border:2px solid #f08a4b;border-radius:12px;background:#f08a4b;color:#2b1710;font-weight:600;cursor:pointer}.ds-head button:hover{background:#ffa56b;border-color:#ffa56b}"
+    },
+    {
+      "name": "Admin Card",
       "kind": "card",
-      "refersTo": "result-tile",
-      "description": "Tool results as square tiles with grout between.",
-      "html": "<div class=\"ds-tiles\"><div class=\"ds-tile\"><strong>Window seat</strong><span>For two guests</span><button>View details</button></div><div class=\"ds-tile ds-done\"><strong>Request received</strong><span>A person will confirm it.</span></div></div>",
-      "css": ".ds-tiles{display:flex;flex-wrap:wrap;gap:3px;border:3px solid #c3cdc7;background:#c3cdc7}.ds-tile{display:flex;flex:1 1 150px;flex-direction:column;gap:5px;padding:12px 14px;background:#f4f6f2;color:#14241f;font-family:'Red Hat Text',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.5}.ds-tile strong{font-family:'Red Hat Display',ui-sans-serif,system-ui,sans-serif;font-size:16px}.ds-tile button{margin-top:6px;min-height:40px;border:1.5px solid #14241f;border-radius:9px;background:#f4f6f2;font-weight:600;font-size:13px;cursor:pointer}.ds-tile button:hover{background:#d8e8e0}.ds-done{background:#0e5a47;color:#f4f6f2}.ds-tile button:focus-visible{outline:3px solid #2440a8;outline-offset:2px}"
-    },
-    {
-      "name": "Motif Tile",
-      "kind": "custom",
-      "description": "Bean tile that quarter-turns while the barista listens or thinks (shown here on hover).",
-      "html": "<div class=\"ds-motif\"><svg viewBox=\"0 0 200 200\" width=\"96\" height=\"96\" aria-hidden=\"true\"><rect width=\"200\" height=\"200\" fill=\"#f4f6f2\"/><path fill=\"#e8a91d\" d=\"M0 0h58A58 58 0 0 1 0 58zM200 200h-58a58 58 0 0 1 58-58z\"/><path fill=\"#0e5a47\" d=\"M200 0v58a58 58 0 0 1-58-58zM0 200v-58a58 58 0 0 1 58 58z\"/><ellipse cx=\"100\" cy=\"50\" rx=\"24\" ry=\"38\" fill=\"#0e5a47\"/><ellipse cx=\"100\" cy=\"150\" rx=\"24\" ry=\"38\" fill=\"#0e5a47\"/><ellipse cx=\"150\" cy=\"100\" rx=\"38\" ry=\"24\" fill=\"#2440a8\"/><ellipse cx=\"50\" cy=\"100\" rx=\"38\" ry=\"24\" fill=\"#2440a8\"/><path d=\"M100 14c-14 20 14 52 0 72M100 114c-14 20 14 52 0 72M114 100c20-14 52 14 72 0M14 100c20-14 52 14 72 0\" fill=\"none\" stroke=\"#f4f6f2\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"11\" fill=\"#e8a91d\"/></svg></div>",
-      "css": ".ds-motif{display:inline-block;width:96px;height:96px}.ds-motif svg{display:block;transition:rotate .7s cubic-bezier(.16,1,.3,1)}.ds-motif:hover svg{rotate:90deg}@media (prefers-reduced-motion:reduce){.ds-motif svg{transition:none}}"
+      "refersTo": "admin-card",
+      "description": "Plain bordered white panel in the admin.",
+      "html": "<section class=\"ds-admin\"><h2>Today</h2><p>12 reservations</p></section>",
+      "css": ".ds-admin{padding:20px;border:1px solid #ead5c3;border-radius:16px;background:#fff;color:#2b1710;font-family:Figtree,system-ui,sans-serif}.ds-admin h2{margin:0;font-size:16px;font-weight:600}.ds-admin p{margin:6px 0 0;color:#6b4a3d;font-size:14px}"
     }
   ],
   "narrative": {
-    "northStar": "Lantai Tegel",
-    "overview": "The cafe is its own cement-tile floor, and the conversation is the one large plain tile laid into it. The system takes its material from tegel kunci: square fields of flat glaze colour, thin grey-green grout between them, and authored vector motifs built from coffee beans and quarter circles. Glaze white, deep green, turmeric yellow and cobalt blue carry everything; there is no second decorative layer on top.\n\nThe guest stage is one full screen divided on a tile grid. It is dense in structure and calm inside each tile: a tile holds one thing (a name, a greeting, a conversation, a destination) and its edge is the grout around it. The admin panel is the same floor at working density, with the same palette, faces and grout, but ordinary tables and forms inside the tiles.\n\nMenu, seating and scene illustrations in `public/images` are inherited from the base project. They sit inside tiles and are not part of the palette; do not sample colours from them.",
+    "northStar": "Satu Pertanyaan (One Question)",
+    "overview": "The guest site is an ordinary scrolling cafe site whose first screen asks one thing. A dark roast header sits over the cafe's inherited terrace illustration. On that illustration is a warm cream card holding a single question, one very large input with a mic and a burnt orange send button, and four picture cards as shortcuts. Everything is warm, round and unhurried. Cream, roast brown and one burnt orange do almost all the work, and apricot is kept for the reservation button and nothing else.\n\nChat is the centre. On the home page the question card grows in place into the conversation once the guest asks, and returns to the question on \"new chat\". On every other page the chat waits behind one floating roast-coloured button. Inner pages open with a cream title card rising out of one of the six scene illustrations, then continue as plain lists, details and forms. The admin is deliberately plain: a white sidebar and bordered white cards and tables in the same palette, with no scene art.\n\nThe system is built for guests who are not technical and for three languages (id, en, ja), so type is large, tap targets are at least 40px, and nothing depends on hover.",
     "keyCharacteristics": [
-      "Square tiles separated by 3px grout; flat colour, no drop shadows.",
-      "Conversation is the largest plain glaze tile; everything else is arranged around it.",
-      "Two motif tiles (bean, cup) drawn in the same five colours as the interface.",
-      "Heavy Red Hat Display headings set directly on solid tiles.",
-      "Motif tiles quarter-turn while the barista is listening or thinking, then settle."
+      "Dark roast frame (header and footer), warm cream surface, one burnt orange action colour.",
+      "Apricot is only the header reservation button (and the simulator's spout and saucer).",
+      "Young Serif for headings, Figtree for everything else.",
+      "Illustrations (SVG scenes) carry atmosphere; there is no tile pattern, no texture and no extra decoration.",
+      "Depth is a few soft, warm-brown shadows on floating things only.",
+      "Generous radii (12 to 28px) and pill shapes; no hard edges except the page-title card's flat bottom."
     ],
     "rules": [
-      {
-        "name": "The Two Token Files Rule",
-        "body": "Guest and admin share the palette but keep separate files. Guest colours live in `resources/css/stage/tokens.css` and are repeated inside `resources/images/tiles/{bean,cup}.svg`; the guest stage is exempt from `npm run lint:ui`. Admin and UI-kit colours come only from `resources/css/theme.css`. A palette change touches both files and both motifs.",
-        "section": "colors"
-      },
-      {
-        "name": "The Ink On Yellow Rule",
-        "body": "Text on Turmeric is Ink. Text on Tile Green or Cobalt is Glaze White.",
-        "section": "colors"
-      },
-      {
-        "name": "The Three Languages Rule",
-        "body": "Every guest text style must hold Indonesian, English and Japanese: keep the Japanese fallbacks, let Japanese wrap by phrase, and give tiles room to wrap instead of fixing a line.",
-        "section": "typography"
-      },
-      {
-        "name": "The Grout Rule",
-        "body": "Tiles are separated by 3px of grout, never by shadow or floating margin. One-pixel hairlines are for rows inside a tile.",
-        "section": "elevation"
-      }
+      { "name": "The One Orange Rule", "body": "Burnt Orange is the only action colour. Apricot is reserved for the reservation button on the roast header; it never fills a button on cream.", "section": "colors" },
+      { "name": "The Brown Neutral Rule", "body": "Text and borders are roast, mocha or crema; no cool greys.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Serif is for headings and the two big numbers only. Never set UI controls, forms or tables in Young Serif.", "section": "typography" },
+      { "name": "The Muted Caption Rule", "body": "Supporting text is Mocha Muted at 13 to 15px, never lighter.", "section": "typography" },
+      { "name": "The Floating-Only Rule", "body": "A shadow means \"this sits above the page\". Cards inside the page are bordered, never shadowed.", "section": "elevation" }
     ],
     "dos": [
-      "**Do** build a new surface as tiles on grout, one job per tile.",
-      "**Do** keep the conversation on the largest plain glaze tile wherever the chat is docked.",
-      "**Do** use Turmeric for the step forward and Cobalt for focus and the guest's voice.",
-      "**Do** draw new motifs as flat vectors from beans and quarter circles in the five motif colours, and check they join edge to edge.",
-      "**Do** take admin colours from `resources/css/theme.css` and guest colours from `resources/css/stage/tokens.css`.",
-      "**Do** give entrance, turning and looping motion a reduced-motion fallback."
+      "Do keep one primary action in Burnt Orange (#b64718) and use Apricot (#f08a4b) only for the header reservation button.",
+      "Do put Dark Roast (#2b1710) on cream for text, and Mocha Muted (#6b4a3d) for captions.",
+      "Do let an SVG scene fill the hero and page-head band, and set the content card on it.",
+      "Do keep chat the centre: the large input on the home page, the floating roast button elsewhere.",
+      "Do hold touch targets to 40px or more and 16px or larger for inputs on phones.",
+      "Do honour `prefers-reduced-motion`: dot pulses, lifts and pour animations switch off.",
+      "Do give every control a visible 3px Burnt Orange focus outline.",
+      "Do add new admin values as tokens in `theme.css`; guest values live in `site.css`."
     ],
     "donts": [
-      "**Don't** add drop shadows or decorative gradients.",
-      "**Don't** round the corners of a tile.",
-      "**Don't** set Turmeric text on a light surface.",
-      "**Don't** fill the palette out with colours sampled from the inherited illustrations.",
-      "**Don't** reduce the cafe to a hero photo with a chat widget in the corner."
+      "Don't add any tile or pattern motif; atmosphere comes from the scene illustrations only.",
+      "Don't shadow in-page cards; shadows are for floating things.",
+      "Don't use Young Serif for controls, tables or forms.",
+      "Don't use cool greys or pure black.",
+      "Don't introduce a mascot or guide character.",
+      "Don't hide meaning behind hover; every action is visible at rest."
     ]
   }
 }
