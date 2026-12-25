@@ -226,9 +226,11 @@ vendor/bin/pint --dirty
 
 ## Deployment
 
-- Jalankan `npm run build` dan `php artisan migrate --force`.
-- Set `APP_ENV=production` dan `APP_DEBUG=false`.
-- Seeder demo tidak jalan di produksi. Buat akun owner dan kafe Anda sendiri.
+- Produksi memakai image dari `Dockerfile` (FrankenPHP, port 8080, user non-root) dengan `compose.staging.yaml` atau `compose.production.yaml`. Isi `.env` mengikuti `deploy/env.production.example`.
+- Database SQLite ada di volume `/var/lib/dear-coffee`. Container tidak menjalankan migrasi sendiri: buat filenya dan jalankan `php artisan migrate --force` secara manual.
+- Scheduler berjalan di container yang sama dengan web.
+- `php artisan db:seed` tidak mengisi apa pun di produksi. Untuk data demo, jalankan sekali `php artisan cafe:seed-demo`; perintah itu meminta password owner.
+- File nginx dan supervisor di `deploy/` hanya untuk pemasangan VPS tanpa container.
 - Pastikan server aplikasi bisa menjangkau `LOCAL_LLM_BASE_URL`. Pada setup saat ini endpoint LLM diakses lewat Tailscale.
 - Karena ada batas 100 detik dari Cloudflare, jangan menaikkan batas waktu respons barista melebihi 85 detik.
 

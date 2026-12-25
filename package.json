@@ -9,6 +9,8 @@
         "dev": "vite",
         "build": "vite build",
         "sounds": "node scripts/generate-sounds.mjs",
+        "lint": "npm run lint:ui",
+        "test": "npm run test:ui",
         "lint:ui": "node scripts/check-ui-conventions.mjs",
         "test:ui": "node --test \"tests/js/*.test.js\""
     },
