@@ -110,6 +110,10 @@ jobs:
       id-token: write
     uses: Rizz404/platform-workflows/.github/workflows/delivery.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03
     with:
-      policy: ci-only
+      policy: manual
       metadata: ${{ needs.container.outputs.metadata }}
-      records: false
+      records: true
+    secrets:
+      CD_SSH_KEY: ${{ secrets.CD_SSH_KEY }}
+      CD_KNOWN_HOSTS: ${{ secrets.CD_KNOWN_HOSTS }}
+      CD_APP_PRIVATE_KEY: ${{ secrets.CD_APP_PRIVATE_KEY }}
