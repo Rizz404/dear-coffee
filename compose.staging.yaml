@@ -1,0 +1,17 @@
+services:
+  app:
+    image: "${APP_IMAGE:?APP_IMAGE is required}"
+    restart: unless-stopped
+    user: "10001:10001"
+    env_file: [.env]
+    ports:
+      - "127.0.0.1:${APP_PORT:?APP_PORT is required}:8080"
+    volumes:
+      - data:/var/lib/dear-coffee
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  data: {}
