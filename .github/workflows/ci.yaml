@@ -1,0 +1,115 @@
+name: Continuous Integration
+
+# Shared pipeline: https://github.com/Rizz404/platform-workflows (pinned to v0.11.0).
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'platform-cd' }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  plan:
+    name: PR validation plan
+    permissions:
+      contents: read
+      actions: read
+    uses: Rizz404/platform-workflows/.github/workflows/pr-plan.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03
+    with:
+      force-full: true
+      fast-paths: "[]"
+      non-app-paths: "[]"
+
+  backend:
+    name: Backend
+    needs: plan
+    if: ${{ !cancelled() }}
+    uses: Rizz404/platform-workflows/.github/workflows/ci-php.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03
+    with:
+      skip: ${{ needs.plan.result == 'success' && needs.plan.outputs.app-changed == 'false' }}
+      php-version: "8.4"
+      extensions: intl, mbstring, pdo_sqlite, sqlite3
+      # The pages render @vite, so the tests need the built manifest.
+      node-version: "22"
+
+  frontend:
+    name: Frontend
+    needs: plan
+    if: ${{ !cancelled() }}
+    uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03
+    with:
+      skip: ${{ needs.plan.result == 'success' && needs.plan.outputs.app-changed == 'false' }}
+      node-version: "22"
+
+  source-security:
+    name: Source Security
+    needs: plan
+    if: ${{ !cancelled() }}
+    uses: Rizz404/platform-workflows/.github/workflows/source-security.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03
+    with:
+      secrets-only: ${{ needs.plan.result == 'success' && needs.plan.outputs.app-changed == 'false' }}
+
+  container:
+    name: Container
+    needs: [plan, backend, frontend, source-security]
+    if: >-
+      ${{ !cancelled() &&
+          needs.backend.result == 'success' &&
+          needs.frontend.result == 'success' &&
+          needs.source-security.result == 'success' &&
+          needs.plan.result == 'success' &&
+          (github.event_name != 'pull_request' || needs.plan.outputs.container-required == 'true') }}
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    uses: Rizz404/platform-workflows/.github/workflows/container-release.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03
+    with:
+      image-name: docker.io/rizz404/dear-coffee
+      container-port: 8080
+      health-path: /up
+      publish: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      registry-username: ${{ vars.DOCKERHUB_USERNAME }}
+    secrets:
+      registry-token: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.DOCKERHUB_TOKEN || '' }}
+
+  test:
+    name: Build and Test
+    needs: [plan, backend, frontend, source-security, container]
+    if: ${{ always() }}
+    permissions: {}
+    uses: Rizz404/platform-workflows/.github/workflows/ci-gate.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03
+    with:
+      language-results: '["${{ needs.backend.result }}","${{ needs.frontend.result }}"]'
+      security-result: ${{ needs.source-security.result }}
+      plan-result: ${{ needs.plan.result }}
+      container-required: ${{ needs.plan.outputs.container-required }}
+      container-result: ${{ needs.container.result }}
+      app-changed: ${{ needs.plan.outputs.app-changed }}
+
+  delivery:
+    name: Delivery
+    needs: [container, test]
+    if: >-
+      ${{ !cancelled() &&
+          github.event_name == 'push' &&
+          github.ref == 'refs/heads/main' &&
+          needs.container.result == 'success' &&
+          needs.test.result == 'success' }}
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+      id-token: write
+    uses: Rizz404/platform-workflows/.github/workflows/delivery.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03
+    with:
+      policy: ci-only
+      metadata: ${{ needs.container.outputs.metadata }}
+      records: false
