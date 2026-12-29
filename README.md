@@ -234,6 +234,23 @@ vendor/bin/pint --dirty
 - Pastikan server aplikasi bisa menjangkau `LOCAL_LLM_BASE_URL`. Pada setup saat ini endpoint LLM diakses lewat Tailscale.
 - Karena ada batas 100 detik dari Cloudflare, jangan menaikkan batas waktu respons barista melebihi 85 detik.
 
+### Rilis
+
+Merge ke `main` otomatis merilis ke staging, lalu ke production.
+
+**Rilis kilat** untuk perubahan yang sudah benar-benar yakin:
+
+```sh
+gh pr edit <nomor> --add-label flash
+gh pr merge <nomor> --merge --admin
+```
+
+Rilis kilat melewati CI di PR, smoke test, dan staging. Scan image berjalan bersamaan dengan deploy; kalau gagal, rilis sudah live, jadi perbaiki atau jalankan **Rollback production**. Tes, scan secret, backup, dan health check di server tetap berjalan. Kalau versi baru tidak sehat, server memulihkan image lama, tetapi production bisa mati beberapa menit.
+
+Perubahan migration, schema, atau SQL otomatis lewat jalur normal. Jangan pakai rilis kilat untuk perubahan login atau pembayaran.
+
+Pipeline tidak menjalankan migrasi. Rencanakan migrasi database di staging dan production sebelum merge perubahan yang membutuhkannya, karena merge langsung menuju production.
+
 ## Lisensi
 
 Project ini dibangun di atas [Laravel](https://laravel.com), yang berlisensi [MIT](https://opensource.org/licenses/MIT).
