@@ -39,7 +39,7 @@ jobs:
       php-version: "8.4"
       extensions: intl, mbstring, pdo_sqlite, sqlite3
       # The pages render @vite, so the tests need the built manifest.
-      node-version: "22"
+      node-version: "26"
 
   frontend:
     name: Frontend
@@ -48,7 +48,7 @@ jobs:
     uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@b31ff86c743b160a306fe775b62e8c080c4bf74a
     with:
       skip: ${{ needs.plan.result == 'success' && needs.plan.outputs.app-changed == 'false' }}
-      node-version: "22"
+      node-version: "26"
 
   source-security:
     name: Source Security
