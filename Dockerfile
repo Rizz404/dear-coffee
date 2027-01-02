@@ -1,6 +1,6 @@
 FROM docker.io/library/composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer
 
-FROM docker.io/dunglas/frankenphp:php8.4-alpine@sha256:c6dc5464075c8a1bb16d73c33be338990962709586514ac2232a991e585386f6 AS base
+FROM docker.io/dunglas/frankenphp:php8.4-alpine@sha256:45a172ce53969810c6812369ccfe22b9a8d5a1b82edee8e8d7eb09b5f523eeaf AS base
 
 FROM base AS vendor
 WORKDIR /app
